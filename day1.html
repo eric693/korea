@@ -1,0 +1,2070 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Day 1 — 基本母音 十個 · 韓文課程</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@300;400;700&family=Noto+Sans+KR:wght@300;400;500&family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Source+Serif+4:ital,wght@0,300;0,400;0,600;1,300;1,400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ink: #1a1a1a;
+  --paper: #f5f0e8;
+  --red: #c0392b;
+  --paper-dark: #e8e0d0;
+  --paper-mid: #ede8dc;
+  --ink-light: #5a5450;
+  --ink-faint: #9a918a;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: 'Source Serif 4', 'Noto Serif KR', serif;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='400' height='400' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ── TOP NAV ── */
+.topnav {
+  background: var(--ink);
+  padding: 14px 5vw;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  border-bottom: 2px solid #333;
+}
+
+.back-link {
+  color: #888;
+  text-decoration: none;
+  font-size: 11px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  transition: color 0.2s;
+}
+.back-link:hover { color: var(--red); }
+
+.nav-sep { color: #444; font-size: 11px; }
+
+.nav-day {
+  color: var(--red);
+  font-family: 'Playfair Display', serif;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.nav-title {
+  color: #aaa;
+  font-size: 13px;
+  font-style: italic;
+  margin-left: 4px;
+}
+
+.nav-right {
+  margin-left: auto;
+  display: flex;
+  gap: 8px;
+}
+
+.nav-btn {
+  color: #666;
+  text-decoration: none;
+  font-size: 11px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  padding: 6px 14px;
+  border: 1px solid #444;
+  transition: all 0.2s;
+}
+.nav-btn:hover { color: var(--paper); border-color: #888; }
+
+/* ── VOICE SWITCHER ── */
+.voice-switcher {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  border: 1px solid #444;
+  overflow: hidden;
+}
+
+.voice-btn {
+  background: none;
+  border: none;
+  color: #666;
+  font-family: 'Source Serif 4', serif;
+  font-size: 11px;
+  letter-spacing: 2px;
+  padding: 6px 14px;
+  cursor: pointer;
+  transition: all 0.2s;
+  border-right: 1px solid #444;
+  text-transform: uppercase;
+}
+
+.voice-btn:last-of-type { border-right: none; }
+.voice-btn:hover { background: #2a2a2a; color: #ccc; }
+.voice-btn.active { background: var(--red); color: white; }
+
+.voice-status {
+  font-size: 10px;
+  letter-spacing: 1px;
+  color: #555;
+  padding: 0 10px;
+  white-space: nowrap;
+  font-style: italic;
+}
+
+/* ── HEADER ── */
+.day-header {
+  background: var(--ink);
+  padding: 60px 5vw 50px;
+  position: relative;
+  overflow: hidden;
+}
+
+.day-header::after {
+  content: '아';
+  position: absolute;
+  right: 3vw;
+  top: 50%;
+  transform: translateY(-50%);
+  font-family: 'Noto Serif KR', serif;
+  font-size: clamp(120px, 22vw, 280px);
+  font-weight: 700;
+  opacity: 0.05;
+  line-height: 1;
+  pointer-events: none;
+  color: var(--paper);
+}
+
+.header-inner {
+  max-width: 1000px;
+  margin: 0 auto;
+  position: relative;
+}
+
+.day-label {
+  font-size: 11px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: var(--red);
+  margin-bottom: 16px;
+  font-style: italic;
+}
+
+.day-h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(32px, 5vw, 64px);
+  font-weight: 900;
+  color: var(--paper);
+  line-height: 1;
+  letter-spacing: -1px;
+  margin-bottom: 12px;
+}
+
+.day-h1 em {
+  font-style: italic;
+  color: var(--red);
+}
+
+.day-kr-title {
+  font-family: 'Noto Serif KR', serif;
+  font-size: 22px;
+  font-weight: 300;
+  color: #888;
+  margin-bottom: 20px;
+  letter-spacing: 3px;
+}
+
+.day-meta {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.meta-pill {
+  font-size: 11px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  padding: 5px 14px;
+  border: 1px solid #444;
+  color: #888;
+}
+
+.meta-pill.accent { border-color: var(--red); color: var(--red); }
+
+/* ── PROGRESS BAR ── */
+.progress-bar {
+  height: 3px;
+  background: #333;
+  position: relative;
+}
+.progress-fill {
+  height: 100%;
+  width: 5%;
+  background: var(--red);
+  transition: width 0.5s ease;
+}
+
+/* ── MAIN LAYOUT ── */
+.page-body {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 60px 5vw 100px;
+  position: relative;
+  z-index: 1;
+}
+
+/* ── MODULE CONTAINER ── */
+.module {
+  margin-bottom: 70px;
+}
+
+.module-head {
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+  margin-bottom: 32px;
+  padding-bottom: 16px;
+  border-bottom: 2px solid var(--ink);
+}
+
+.module-num {
+  font-family: 'Playfair Display', serif;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--red);
+}
+
+.module-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: -0.3px;
+}
+
+.module-sub {
+  font-size: 13px;
+  color: var(--ink-faint);
+  font-style: italic;
+  margin-left: auto;
+}
+
+/* ── VOWEL GRID ── */
+.vowel-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 1px;
+  background: var(--ink);
+  border: 2px solid var(--ink);
+  margin-bottom: 24px;
+}
+
+.vowel-card {
+  background: var(--paper);
+  padding: 28px 16px 22px;
+  text-align: center;
+  cursor: pointer;
+  transition: background 0.2s;
+  position: relative;
+  user-select: none;
+}
+
+.vowel-card:hover, .vowel-card.playing {
+  background: var(--ink);
+}
+
+.vowel-card:hover .v-char, .vowel-card.playing .v-char { color: var(--paper); }
+.vowel-card:hover .v-roman, .vowel-card.playing .v-roman { color: #aaa; }
+.vowel-card:hover .v-zh, .vowel-card.playing .v-zh { color: #777; }
+
+.v-char {
+  font-family: 'Noto Serif KR', serif;
+  font-size: 52px;
+  font-weight: 300;
+  line-height: 1;
+  margin-bottom: 10px;
+  transition: color 0.2s;
+  display: block;
+}
+
+.v-roman {
+  font-size: 12px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+  margin-bottom: 4px;
+  transition: color 0.2s;
+}
+
+.v-zh {
+  font-size: 13px;
+  color: var(--ink-light);
+  font-style: italic;
+  transition: color 0.2s;
+}
+
+.play-hint {
+  font-size: 10px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+  text-align: center;
+  margin-bottom: 30px;
+  font-style: italic;
+}
+
+/* ── STROKE ORDER ── */
+.stroke-section {
+  background: var(--paper-mid);
+  border: 1px solid var(--paper-dark);
+  padding: 28px 28px 24px;
+  margin-bottom: 30px;
+}
+
+.stroke-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 16px;
+  font-weight: 700;
+  margin-bottom: 20px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--paper-dark);
+}
+
+.stroke-row {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+}
+
+.stroke-char {
+  font-family: 'Noto Serif KR', serif;
+  font-size: 40px;
+  font-weight: 300;
+  width: 60px;
+  text-align: center;
+  flex-shrink: 0;
+}
+
+.stroke-steps {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.stroke-step {
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--paper-dark);
+  background: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Noto Serif KR', serif;
+  font-size: 20px;
+  font-weight: 300;
+  color: var(--ink-light);
+  position: relative;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.stroke-step:hover { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+
+.stroke-num {
+  position: absolute;
+  top: 2px;
+  left: 4px;
+  font-family: 'Source Serif 4', serif;
+  font-size: 8px;
+  color: var(--red);
+  font-style: normal;
+}
+
+.stroke-arrow {
+  color: var(--paper-dark);
+  font-size: 14px;
+}
+
+.stroke-desc {
+  font-size: 13px;
+  color: var(--ink-light);
+  font-style: italic;
+  flex: 1;
+  min-width: 200px;
+  line-height: 1.6;
+}
+
+/* ── PRONUNCIATION TIPS ── */
+.tip-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1px;
+  background: var(--ink);
+  border: 2px solid var(--ink);
+  margin-bottom: 30px;
+}
+
+.tip-card {
+  background: var(--paper-mid);
+  padding: 24px 22px;
+}
+
+.tip-card h4 {
+  font-family: 'Playfair Display', serif;
+  font-size: 15px;
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+
+.tip-card p {
+  font-size: 13px;
+  color: var(--ink-light);
+  line-height: 1.8;
+}
+
+.tip-card .kr {
+  font-family: 'Noto Serif KR', serif;
+  font-size: 20px;
+  font-weight: 300;
+  display: block;
+  margin: 8px 0 4px;
+  cursor: pointer;
+}
+
+.tip-card .kr:hover { color: var(--red); }
+
+/* ── SPEAKING MODULE ── */
+.dialogue-box {
+  border: 2px solid var(--ink);
+  margin-bottom: 20px;
+}
+
+.dialogue-header {
+  background: var(--ink);
+  color: var(--paper);
+  padding: 12px 20px;
+  font-size: 11px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.dialogue-header .dh-label { color: var(--red); }
+
+.dialogue-body {
+  padding: 24px 20px;
+}
+
+.dialogue-line {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  margin-bottom: 20px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--paper-dark);
+}
+
+.dialogue-line:last-child { margin-bottom: 0; padding-bottom: 0; border-bottom: none; }
+
+.dl-role {
+  font-size: 10px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--red);
+  width: 40px;
+  flex-shrink: 0;
+  padding-top: 4px;
+}
+
+.dl-content { flex: 1; }
+
+.dl-kr {
+  font-family: 'Noto Serif KR', serif;
+  font-size: 22px;
+  font-weight: 300;
+  margin-bottom: 4px;
+  cursor: pointer;
+  transition: color 0.2s;
+  display: inline-block;
+}
+
+.dl-kr:hover { color: var(--red); }
+
+.dl-roman {
+  font-size: 12px;
+  color: var(--ink-faint);
+  letter-spacing: 1px;
+  margin-bottom: 4px;
+  font-style: italic;
+}
+
+.dl-zh {
+  font-size: 14px;
+  color: var(--ink-light);
+}
+
+.speak-btn {
+  background: none;
+  border: 1px solid var(--paper-dark);
+  padding: 6px 14px;
+  font-family: 'Source Serif 4', serif;
+  font-size: 11px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  cursor: pointer;
+  color: var(--ink-light);
+  transition: all 0.2s;
+  flex-shrink: 0;
+  margin-top: 4px;
+}
+
+.speak-btn:hover { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.speak-btn.active { background: var(--red); color: white; border-color: var(--red); }
+
+/* ── VOCAB TABLE ── */
+.vocab-intro {
+  font-size: 14px;
+  color: var(--ink-light);
+  line-height: 1.7;
+  margin-bottom: 24px;
+  font-style: italic;
+  padding-left: 16px;
+  border-left: 3px solid var(--red);
+}
+
+.vocab-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1px;
+  background: var(--paper-dark);
+  border: 2px solid var(--ink);
+  margin-bottom: 8px;
+}
+
+.vocab-item {
+  background: var(--paper);
+  padding: 16px 18px;
+  cursor: pointer;
+  transition: background 0.15s;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.vocab-item:hover { background: var(--ink); }
+.vocab-item:hover .vi-kr { color: var(--paper); }
+.vocab-item:hover .vi-zh { color: #aaa; }
+.vocab-item:hover .vi-rom { color: #666; }
+
+.vi-kr {
+  font-family: 'Noto Serif KR', serif;
+  font-size: 22px;
+  font-weight: 300;
+  min-width: 60px;
+  transition: color 0.15s;
+}
+
+.vi-info { flex: 1; }
+
+.vi-zh {
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 2px;
+  transition: color 0.15s;
+}
+
+.vi-rom {
+  font-size: 11px;
+  color: var(--ink-faint);
+  letter-spacing: 1px;
+  font-style: italic;
+  transition: color 0.15s;
+}
+
+.vocab-hint {
+  font-size: 11px;
+  color: var(--ink-faint);
+  text-align: right;
+  font-style: italic;
+  margin-bottom: 30px;
+}
+
+/* ── READING SECTION ── */
+.reading-box {
+  border: 2px solid var(--ink);
+  margin-bottom: 24px;
+}
+
+.reading-header {
+  background: var(--paper-dark);
+  padding: 14px 20px;
+  font-size: 11px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--ink-light);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.reading-body {
+  padding: 28px 24px;
+}
+
+.reading-text {
+  font-family: 'Noto Serif KR', serif;
+  font-size: 26px;
+  font-weight: 300;
+  line-height: 2.2;
+  letter-spacing: 6px;
+  margin-bottom: 20px;
+  cursor: pointer;
+}
+
+.reading-text:hover { color: var(--red); }
+
+.reading-roman {
+  font-size: 13px;
+  color: var(--ink-faint);
+  letter-spacing: 2px;
+  font-style: italic;
+  line-height: 2;
+  margin-bottom: 14px;
+}
+
+.reading-zh {
+  font-size: 14px;
+  color: var(--ink-light);
+  line-height: 1.8;
+  padding-top: 14px;
+  border-top: 1px solid var(--paper-dark);
+}
+
+/* ── WRITING PRACTICE ── */
+.writing-intro {
+  font-size: 14px;
+  color: var(--ink-light);
+  line-height: 1.7;
+  margin-bottom: 24px;
+}
+
+.trace-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 16px;
+  margin-bottom: 30px;
+}
+
+.trace-card {
+  border: 1px solid var(--paper-dark);
+  background: white;
+  padding: 0;
+  text-align: center;
+  overflow: hidden;
+}
+
+.trace-top {
+  background: var(--paper-mid);
+  padding: 12px;
+  border-bottom: 1px solid var(--paper-dark);
+  font-family: 'Noto Serif KR', serif;
+  font-size: 40px;
+  font-weight: 300;
+}
+
+.trace-canvas-wrap {
+  position: relative;
+  padding: 12px;
+}
+
+canvas.trace-canvas {
+  border: 1px dashed var(--paper-dark);
+  width: 100%;
+  height: 100px;
+  cursor: crosshair;
+  touch-action: none;
+  display: block;
+}
+
+.trace-guide {
+  position: absolute;
+  inset: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.trace-guide-char {
+  font-family: 'Noto Serif KR', serif;
+  font-size: 60px;
+  font-weight: 300;
+  color: rgba(200,190,180,0.35);
+  line-height: 1;
+}
+
+.trace-actions {
+  display: flex;
+  gap: 4px;
+  padding: 8px 12px;
+  border-top: 1px solid var(--paper-dark);
+  background: var(--paper-mid);
+}
+
+.trace-btn {
+  flex: 1;
+  background: none;
+  border: 1px solid var(--paper-dark);
+  padding: 5px;
+  font-size: 10px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  cursor: pointer;
+  color: var(--ink-light);
+  transition: all 0.15s;
+}
+
+.trace-btn:hover { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+
+/* ── QUIZ ── */
+.quiz-intro {
+  font-size: 14px;
+  color: var(--ink-light);
+  line-height: 1.7;
+  margin-bottom: 28px;
+  padding: 16px 20px;
+  background: var(--paper-mid);
+  border-left: 3px solid var(--ink);
+}
+
+.quiz-item {
+  border: 2px solid var(--paper-dark);
+  margin-bottom: 20px;
+  transition: border-color 0.2s;
+}
+
+.quiz-item.correct { border-color: #27ae60; }
+.quiz-item.wrong { border-color: var(--red); }
+
+.quiz-q {
+  padding: 20px 22px 16px;
+  background: var(--paper-mid);
+  border-bottom: 1px solid var(--paper-dark);
+}
+
+.quiz-num {
+  font-size: 10px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--red);
+  margin-bottom: 8px;
+}
+
+.quiz-question {
+  font-family: 'Playfair Display', serif;
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.quiz-kr {
+  font-family: 'Noto Serif KR', serif;
+  font-size: 32px;
+  font-weight: 300;
+  margin: 10px 0 0;
+  display: inline-block;
+  cursor: pointer;
+  transition: color 0.2s;
+}
+
+.quiz-kr:hover { color: var(--red); }
+
+.quiz-options {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1px;
+  background: var(--paper-dark);
+}
+
+.quiz-opt {
+  background: var(--paper);
+  padding: 16px 20px;
+  cursor: pointer;
+  font-size: 15px;
+  transition: background 0.15s;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border: none;
+  width: 100%;
+  text-align: left;
+  font-family: 'Source Serif 4', serif;
+  color: var(--ink);
+}
+
+.quiz-opt:hover:not(:disabled) { background: var(--paper-dark); }
+.quiz-opt:disabled { cursor: default; }
+.quiz-opt.selected-correct { background: #eafaf1; }
+.quiz-opt.selected-wrong { background: #fdecea; }
+.quiz-opt.reveal-correct { background: #eafaf1; }
+
+.opt-letter {
+  width: 26px;
+  height: 26px;
+  border: 1px solid var(--paper-dark);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  font-weight: 600;
+  flex-shrink: 0;
+  transition: all 0.15s;
+}
+
+.quiz-opt.selected-correct .opt-letter { background: #27ae60; color: white; border-color: #27ae60; }
+.quiz-opt.selected-wrong .opt-letter { background: var(--red); color: white; border-color: var(--red); }
+.quiz-opt.reveal-correct .opt-letter { background: #27ae60; color: white; border-color: #27ae60; }
+
+.quiz-feedback {
+  padding: 14px 22px;
+  font-size: 13px;
+  line-height: 1.7;
+  display: none;
+  border-top: 1px solid var(--paper-dark);
+}
+
+.quiz-item.correct .quiz-feedback { display: block; background: #eafaf1; color: #1a6b3c; }
+.quiz-item.wrong .quiz-feedback { display: block; background: #fdecea; color: #8b1a1a; }
+
+/* ── SCORE BAR ── */
+.score-display {
+  background: var(--ink);
+  color: var(--paper);
+  padding: 24px 28px;
+  display: none;
+  align-items: center;
+  gap: 24px;
+  margin-top: 24px;
+}
+
+.score-display.show { display: flex; }
+
+.score-num {
+  font-family: 'Playfair Display', serif;
+  font-size: 48px;
+  font-weight: 900;
+  color: var(--red);
+  line-height: 1;
+}
+
+.score-label {
+  font-size: 13px;
+  color: #aaa;
+  line-height: 1.6;
+}
+
+.score-label strong { color: var(--paper); display: block; font-size: 18px; margin-bottom: 4px; }
+
+.retry-btn {
+  margin-left: auto;
+  background: none;
+  border: 1px solid #555;
+  color: #888;
+  padding: 10px 20px;
+  font-family: 'Source Serif 4', serif;
+  font-size: 12px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.retry-btn:hover { border-color: var(--paper); color: var(--paper); }
+
+/* ── BOTTOM NAV ── */
+.bottom-nav {
+  background: var(--ink);
+  padding: 24px 5vw;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: relative;
+  z-index: 1;
+}
+
+.bnav-back {
+  text-decoration: none;
+  color: #666;
+  font-size: 12px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  padding: 10px 20px;
+  border: 1px solid #444;
+  transition: all 0.2s;
+}
+
+.bnav-back:hover { color: var(--paper); border-color: #888; }
+
+.bnav-center {
+  font-size: 11px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #555;
+}
+
+.bnav-next {
+  text-decoration: none;
+  background: var(--red);
+  color: white;
+  font-size: 12px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  padding: 12px 28px;
+  transition: opacity 0.2s;
+}
+
+.bnav-next:hover { opacity: 0.85; }
+
+/* ── SPEAKING RECORDER ── */
+.recorder-box {
+  border: 2px solid var(--paper-dark);
+  padding: 24px;
+  margin-top: 20px;
+  background: var(--paper-mid);
+}
+
+.recorder-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 16px;
+  font-weight: 700;
+  margin-bottom: 14px;
+}
+
+.recorder-controls {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.rec-btn {
+  padding: 10px 20px;
+  border: none;
+  font-family: 'Source Serif 4', serif;
+  font-size: 12px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.rec-btn.record { background: var(--red); color: white; }
+.rec-btn.record.recording { background: #8b0000; }
+.rec-btn.play-rec { background: var(--ink); color: var(--paper); }
+.rec-btn:disabled { opacity: 0.4; cursor: default; }
+
+.rec-status {
+  font-size: 12px;
+  color: var(--ink-faint);
+  font-style: italic;
+}
+
+/* ── ANIMATIONS ── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.module { animation: fadeUp 0.5s ease both; }
+.module:nth-child(1) { animation-delay: 0.1s; }
+.module:nth-child(2) { animation-delay: 0.2s; }
+.module:nth-child(3) { animation-delay: 0.3s; }
+.module:nth-child(4) { animation-delay: 0.4s; }
+.module:nth-child(5) { animation-delay: 0.5s; }
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+.vowel-card.playing { animation: pulse 0.6s ease infinite; }
+
+@media (max-width: 700px) {
+  .vowel-grid { grid-template-columns: repeat(3, 1fr); }
+  .vocab-grid { grid-template-columns: 1fr 1fr; }
+  .quiz-options { grid-template-columns: 1fr; }
+  .tip-grid { grid-template-columns: 1fr; }
+  .trace-grid { grid-template-columns: repeat(3, 1fr); }
+}
+
+@media (max-width: 480px) {
+  .vowel-grid { grid-template-columns: repeat(2, 1fr); }
+  .vocab-grid { grid-template-columns: 1fr; }
+  .trace-grid { grid-template-columns: repeat(2, 1fr); }
+}
+</style>
+</head>
+<body>
+
+<!-- TOP NAV -->
+<nav class="topnav">
+  <a class="back-link" href="index.html">課程首頁</a>
+  <span class="nav-sep">/</span>
+  <span class="nav-day">Day 01</span>
+  <span class="nav-title">— 基本母音 十個</span>
+  <div class="nav-right">
+    <div class="voice-switcher" id="voiceSwitcher">
+      <button class="voice-btn active" id="btnFemale" onclick="setGender('female')">女聲</button>
+      <button class="voice-btn" id="btnMale" onclick="setGender('male')">男聲</button>
+      <span class="voice-status" id="voiceStatus">載入中...</span>
+    </div>
+    <a class="nav-btn" href="day2.html">Day 02</a>
+  </div>
+</nav>
+
+<!-- HEADER -->
+<header class="day-header">
+  <div class="header-inner">
+    <div class="day-label">Day 01 · Foundation · TOPIK I Preparation</div>
+    <h1 class="day-h1">基本<em>母音</em></h1>
+    <div class="day-kr-title">기본 모음 — 열 개</div>
+    <div class="day-meta">
+      <span class="meta-pill accent">詞彙 30 個</span>
+      <span class="meta-pill">聽</span>
+      <span class="meta-pill">說</span>
+      <span class="meta-pill">讀</span>
+      <span class="meta-pill">寫</span>
+      <span class="meta-pill accent">TOPIK 詞彙</span>
+    </div>
+  </div>
+</header>
+
+<div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+
+<main class="page-body">
+
+<!-- ══════════════════════════════
+     MODULE 1 · 聽 — 母音發音
+════════════════════════════════ -->
+<section class="module" id="mod-listen">
+  <div class="module-head">
+    <span class="module-num">01</span>
+    <span class="module-title">聽 — 母音發音表</span>
+    <span class="module-sub">點擊任何母音聆聽發音</span>
+  </div>
+
+  <p class="play-hint">點擊每個母音方格即可收聽標準發音，建議反覆聆聽直到能夠辨別為止</p>
+
+  <div class="vowel-grid" id="vowelGrid">
+    <div class="vowel-card" onclick="speakVowel(this, '아', 'a')">
+      <span class="v-char">아</span>
+      <div class="v-roman">a</div>
+      <div class="v-zh">如「啊」</div>
+    </div>
+    <div class="vowel-card" onclick="speakVowel(this, '야', 'ya')">
+      <span class="v-char">야</span>
+      <div class="v-roman">ya</div>
+      <div class="v-zh">如「呀」</div>
+    </div>
+    <div class="vowel-card" onclick="speakVowel(this, '어', 'eo')">
+      <span class="v-char">어</span>
+      <div class="v-roman">eo</div>
+      <div class="v-zh">如「喔」嘴微開</div>
+    </div>
+    <div class="vowel-card" onclick="speakVowel(this, '여', 'yeo')">
+      <span class="v-char">여</span>
+      <div class="v-roman">yeo</div>
+      <div class="v-zh">如「唷」</div>
+    </div>
+    <div class="vowel-card" onclick="speakVowel(this, '오', 'o')">
+      <span class="v-char">오</span>
+      <div class="v-roman">o</div>
+      <div class="v-zh">如「喔」嘴圓</div>
+    </div>
+    <div class="vowel-card" onclick="speakVowel(this, '요', 'yo')">
+      <span class="v-char">요</span>
+      <div class="v-roman">yo</div>
+      <div class="v-zh">如「唷」嘴圓</div>
+    </div>
+    <div class="vowel-card" onclick="speakVowel(this, '우', 'u')">
+      <span class="v-char">우</span>
+      <div class="v-roman">u</div>
+      <div class="v-zh">如「烏」嘴突出</div>
+    </div>
+    <div class="vowel-card" onclick="speakVowel(this, '유', 'yu')">
+      <span class="v-char">유</span>
+      <div class="v-roman">yu</div>
+      <div class="v-zh">如「魚」</div>
+    </div>
+    <div class="vowel-card" onclick="speakVowel(this, '으', 'eu')">
+      <span class="v-char">으</span>
+      <div class="v-roman">eu</div>
+      <div class="v-zh">嘴平咧發「으」</div>
+    </div>
+    <div class="vowel-card" onclick="speakVowel(this, '이', 'i')">
+      <span class="v-char">이</span>
+      <div class="v-roman">i</div>
+      <div class="v-zh">如「伊」</div>
+    </div>
+  </div>
+
+  <div class="tip-grid">
+    <div class="tip-card">
+      <h4>陽性母音 vs 陰性母音</h4>
+      <p>韓文母音分兩類，影響動詞變化：<br>
+      <strong>陽性：</strong>
+      <span class="kr" onclick="speak('아 야 오 요')">아 야 오 요</span>
+      <strong>陰性：</strong>
+      <span class="kr" onclick="speak('어 여 우 유 으 이')">어 여 우 유 으 이</span>
+      這個分類是韓語語法的核心概念。</p>
+    </div>
+    <div class="tip-card">
+      <h4>「으」的發音技巧</h4>
+      <p>「으」是中文裡沒有的音，嘴唇橫向拉開（像說「伊」），但不圓唇，發喉音。可練習：<br>
+      <span class="kr" onclick="speak('이 이 이 으 으 으')">이 이 이 → 으 으 으</span>
+      保持嘴形不變，放鬆唇角即可。</p>
+    </div>
+    <div class="tip-card">
+      <h4>「어」vs「오」的區別</h4>
+      <p>「오」嘴形圓且突出，「어」嘴形微開但不圓。反覆練習：<br>
+      <span class="kr" onclick="speak('오 어 오 어 오 어')">오 어 오 어 오 어</span>
+      注意嘴形變化的差異。</p>
+    </div>
+    <div class="tip-card">
+      <h4>書寫方向記憶法</h4>
+      <p>豎線母音（아 야 어 여 이）搭配子音時寫在右側；橫線母音（오 요 우 유 으）搭配子音時寫在下方。例：<br>
+      <span class="kr" onclick="speak('가 고')">가 (ㄱ+아) · 고 (ㄱ+오)</span></p>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════
+     MODULE 2 · 說 — 跟讀練習
+════════════════════════════════ -->
+<section class="module" id="mod-speak">
+  <div class="module-head">
+    <span class="module-num">02</span>
+    <span class="module-title">說 — 跟讀練習</span>
+    <span class="module-sub">收聽後跟著朗讀，訓練口說</span>
+  </div>
+
+  <div class="dialogue-box">
+    <div class="dialogue-header">
+      <span class="dh-label">練習一</span>
+      <span>母音連讀 — 自然語速</span>
+    </div>
+    <div class="dialogue-body">
+      <div class="dialogue-line">
+        <div class="dl-role">A</div>
+        <div class="dl-content">
+          <div class="dl-kr" onclick="speak('아야어여오요우유으이')">아야어여오요우유으이</div>
+          <div class="dl-roman">a · ya · eo · yeo · o · yo · u · yu · eu · i</div>
+          <div class="dl-zh">依序唸出十個基本母音</div>
+        </div>
+        <button class="speak-btn" onclick="speak('아야어여오요우유으이')">播放</button>
+      </div>
+      <div class="dialogue-line">
+        <div class="dl-role">A</div>
+        <div class="dl-content">
+          <div class="dl-kr" onclick="speak('아 어 오 우 으')">아 어 오 우 으</div>
+          <div class="dl-roman">a · eo · o · u · eu</div>
+          <div class="dl-zh">單母音組（非 y 開頭）</div>
+        </div>
+        <button class="speak-btn" onclick="speak('아 어 오 우 으')">播放</button>
+      </div>
+      <div class="dialogue-line">
+        <div class="dl-role">A</div>
+        <div class="dl-content">
+          <div class="dl-kr" onclick="speak('야 여 요 유 이')">야 여 요 유 이</div>
+          <div class="dl-roman">ya · yeo · yo · yu · i</div>
+          <div class="dl-zh">y 開頭母音組</div>
+        </div>
+        <button class="speak-btn" onclick="speak('야 여 요 유 이')">播放</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="dialogue-box">
+    <div class="dialogue-header">
+      <span class="dh-label">練習二</span>
+      <span>情境對話 — 初次見面（含母音練習）</span>
+    </div>
+    <div class="dialogue-body">
+      <div class="dialogue-line">
+        <div class="dl-role">A</div>
+        <div class="dl-content">
+          <div class="dl-kr" onclick="speak('아, 이름이 이에요?')">아, 이름이 이에요?</div>
+          <div class="dl-roman">a, ireumi ieyo?</div>
+          <div class="dl-zh">啊，名字是「이」嗎？（練習：아、이）</div>
+        </div>
+        <button class="speak-btn" onclick="speak('아, 이름이 이에요?')">播放</button>
+      </div>
+      <div class="dialogue-line">
+        <div class="dl-role">B</div>
+        <div class="dl-content">
+          <div class="dl-kr" onclick="speak('아니요, 오이에요.')">아니요, 오이에요.</div>
+          <div class="dl-roman">aniyo, oieyo.</div>
+          <div class="dl-zh">不，是「오이（黃瓜）」。（練習：아、오、이）</div>
+        </div>
+        <button class="speak-btn" onclick="speak('아니요, 오이에요.')">播放</button>
+      </div>
+      <div class="dialogue-line">
+        <div class="dl-role">A</div>
+        <div class="dl-content">
+          <div class="dl-kr" onclick="speak('우유 있어요?')">우유 있어요?</div>
+          <div class="dl-roman">uyu isseoyo?</div>
+          <div class="dl-zh">有牛奶嗎？（練習：우、유、어）</div>
+        </div>
+        <button class="speak-btn" onclick="speak('우유 있어요?')">播放</button>
+      </div>
+      <div class="dialogue-line">
+        <div class="dl-role">B</div>
+        <div class="dl-content">
+          <div class="dl-kr" onclick="speak('이유가 없어요.')">이유가 없어요.</div>
+          <div class="dl-roman">iyuga eopseoyo.</div>
+          <div class="dl-zh">沒有理由。（練習：이、유、어）</div>
+        </div>
+        <button class="speak-btn" onclick="speak('이유가 없어요.')">播放</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="recorder-box">
+    <div class="recorder-title">自我錄音練習</div>
+    <p style="font-size:13px;color:var(--ink-light);margin-bottom:16px;line-height:1.7">
+      先點「播放示範」聆聽，再點「開始錄音」跟讀，最後播放錄音與示範對比，找出發音差異。
+    </p>
+    <div class="recorder-controls">
+      <button class="rec-btn record" id="recBtn" onclick="toggleRecord()">開始錄音</button>
+      <button class="rec-btn play-rec" id="playRecBtn" onclick="playRecording()" disabled>播放錄音</button>
+      <button class="speak-btn" onclick="speak('아야어여오요우유으이')">播放示範</button>
+      <span class="rec-status" id="recStatus">尚未錄音</span>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════
+     MODULE 3 · 讀 — 詞彙 30 個
+════════════════════════════════ -->
+<section class="module" id="mod-vocab">
+  <div class="module-head">
+    <span class="module-num">03</span>
+    <span class="module-title">讀 — TOPIK 必考詞彙 30 個</span>
+    <span class="module-sub">點擊每個單字收聽發音</span>
+  </div>
+
+  <p class="vocab-intro">
+    以下 30 個詞彙全由今日學習的母音組成，是 TOPIK 1 級聽力與閱讀的高頻單字。點擊任何一格即可收聽發音，建議每個單字最少聽三遍。
+  </p>
+
+  <div class="vocab-grid" id="vocabGrid">
+    <div class="vocab-item" onclick="speak('아이')">
+      <div class="vi-kr">아이</div>
+      <div class="vi-info"><div class="vi-zh">小孩</div><div class="vi-rom">a-i</div></div>
+    </div>
+    <div class="vocab-item" onclick="speak('어머니')">
+      <div class="vi-kr">어머니</div>
+      <div class="vi-info"><div class="vi-zh">媽媽</div><div class="vi-rom">eo-meo-ni</div></div>
+    </div>
+    <div class="vocab-item" onclick="speak('아버지')">
+      <div class="vi-kr">아버지</div>
+      <div class="vi-info"><div class="vi-zh">爸爸</div><div class="vi-rom">a-beo-ji</div></div>
+    </div>
+    <div class="vocab-item" onclick="speak('우유')">
+      <div class="vi-kr">우유</div>
+      <div class="vi-info"><div class="vi-zh">牛奶</div><div class="vi-rom">u-yu</div></div>
+    </div>
+    <div class="vocab-item" onclick="speak('오이')">
+      <div class="vi-kr">오이</div>
+      <div class="vi-info"><div class="vi-zh">黃瓜</div><div class="vi-rom">o-i</div></div>
+    </div>
+    <div class="vocab-item" onclick="speak('이유')">
+      <div class="vi-kr">이유</div>
+      <div class="vi-info"><div class="vi-zh">理由</div><div class="vi-rom">i-yu</div></div>
+    </div>
+    <div class="vocab-item" onclick="speak('여우')">
+      <div class="vi-kr">여우</div>
+      <div class="vi-info"><div class="vi-zh">狐狸</div><div class="vi-rom">yeo-u</div></div>
+    </div>
+    <div class="vocab-item" onclick="speak('요리')">
+      <div class="vi-kr">요리</div>
+      <div class="vi-info"><div class="vi-zh">料理/烹飪</div><div class="vi-rom">yo-ri</div></div>
+    </div>
+    <div class="vocab-item" onclick="speak('오후')">
+      <div class="vi-kr">오후</div>
+      <div class="vi-info"><div class="vi-zh">下午</div><div class="vi-rom">o-hu</div></div>
+    </div>
+    <div class="vocab-item" onclick="speak('아이유')">
+      <div class="vi-kr">아이유</div>
+      <div class="vi-info"><div class="vi-zh">IU（歌手名）</div><div class="vi-rom">a-i-yu</div></div>
+    </div>
+    <div class="vocab-item" onclick="speak('이야기')">
+      <div class="vi-kr">이야기</div>
+      <div class="vi-info"><div class="vi-zh">故事/話</div><div class="vi-rom">i-ya-gi</div></div>
+    </div>
+    <div class="vocab-item" onclick="speak('어디')">
+      <div class="vi-kr">어디</div>
+      <div class="vi-info"><div class="vi-zh">哪裡</div><div class="vi-rom">eo-di</div></div>
+    </div>
+    <div class="vocab-item" onclick="speak('아니요')">
+      <div class="vi-kr">아니요</div>
+      <div class="vi-info"><div class="vi-zh">不是</div><div class="vi-rom">a-ni-yo</div></div>
+    </div>
+    <div class="vocab-item" onclick="speak('야채')">
+      <div class="vi-kr">야채</div>
+      <div class="vi-info"><div class="vi-zh">蔬菜</div><div class="vi-rom">ya-chae</div></div>
+    </div>
+    <div class="vocab-item" onclick="speak('의자')">
+      <div class="vi-kr">의자</div>
+      <div class="vi-info"><div class="vi-zh">椅子</div><div class="vi-rom">ui-ja</div></div>
+    </div>
+    <div class="vocab-item" onclick="speak('아파트')">
+      <div class="vi-kr">아파트</div>
+      <div class="vi-info"><div class="vi-zh">公寓</div><div class="vi-rom">a-pa-teu</div></div>
+    </div>
+    <div class="vocab-item" onclick="speak('이어폰')">
+      <div class="vi-kr">이어폰</div>
+      <div class="vi-info"><div class="vi-zh">耳機</div><div class="vi-rom">i-eo-pon</div></div>
+    </div>
+    <div class="vocab-item" onclick="speak('여기')">
+      <div class="vi-kr">여기</div>
+      <div class="vi-info"><div class="vi-zh">這裡</div><div class="vi-rom">yeo-gi</div></div>
+    </div>
+    <div class="vocab-item" onclick="speak('이미')">
+      <div class="vi-kr">이미</div>
+      <div class="vi-info"><div class="vi-zh">已經</div><div class="vi-rom">i-mi</div></div>
+    </div>
+    <div class="vocab-item" onclick="speak('아직')">
+      <div class="vi-kr">아직</div>
+      <div class="vi-info"><div class="vi-zh">還/尚未</div><div class="vi-rom">a-jik</div></div>
+    </div>
+    <div class="vocab-item" onclick="speak('오래')">
+      <div class="vi-kr">오래</div>
+      <div class="vi-info"><div class="vi-zh">很久</div><div class="vi-rom">o-rae</div></div>
+    </div>
+    <div class="vocab-item" onclick="speak('유리')">
+      <div class="vi-kr">유리</div>
+      <div class="vi-info"><div class="vi-zh">玻璃</div><div class="vi-rom">yu-ri</div></div>
+    </div>
+    <div class="vocab-item" onclick="speak('우리')">
+      <div class="vi-kr">우리</div>
+      <div class="vi-info"><div class="vi-zh">我們</div><div class="vi-rom">u-ri</div></div>
+    </div>
+    <div class="vocab-item" onclick="speak('어머')">
+      <div class="vi-kr">어머</div>
+      <div class="vi-info"><div class="vi-zh">哎呀！（感嘆詞）</div><div class="vi-rom">eo-meo</div></div>
+    </div>
+    <div class="vocab-item" onclick="speak('아이고')">
+      <div class="vi-kr">아이고</div>
+      <div class="vi-info"><div class="vi-zh">哎呀/天啊</div><div class="vi-rom">a-i-go</div></div>
+    </div>
+    <div class="vocab-item" onclick="speak('요즘')">
+      <div class="vi-kr">요즘</div>
+      <div class="vi-info"><div class="vi-zh">最近</div><div class="vi-rom">yo-jeum</div></div>
+    </div>
+    <div class="vocab-item" onclick="speak('이거')">
+      <div class="vi-kr">이거</div>
+      <div class="vi-info"><div class="vi-zh">這個（口語）</div><div class="vi-rom">i-geo</div></div>
+    </div>
+    <div class="vocab-item" onclick="speak('오늘')">
+      <div class="vi-kr">오늘</div>
+      <div class="vi-info"><div class="vi-zh">今天</div><div class="vi-rom">o-neul</div></div>
+    </div>
+    <div class="vocab-item" onclick="speak('어제')">
+      <div class="vi-kr">어제</div>
+      <div class="vi-info"><div class="vi-zh">昨天</div><div class="vi-rom">eo-je</div></div>
+    </div>
+    <div class="vocab-item" onclick="speak('이름')">
+      <div class="vi-kr">이름</div>
+      <div class="vi-info"><div class="vi-zh">名字</div><div class="vi-rom">i-reum</div></div>
+    </div>
+  </div>
+
+  <p class="vocab-hint">共 30 個詞彙 · 點擊各格收聽發音 · 建議背誦後進行下方閱讀練習</p>
+
+  <!-- Reading passage -->
+  <div class="reading-box">
+    <div class="reading-header">
+      <span>閱讀練習 — 短文理解</span>
+      <button class="speak-btn" onclick="speak('아이가 어디에 있어요? 여기에 있어요. 우유하고 오이가 있어요. 오늘은 요리를 해요.')">播放全文</button>
+    </div>
+    <div class="reading-body">
+      <div class="reading-text" onclick="speak('아이가 어디에 있어요? 여기에 있어요. 우유하고 오이가 있어요. 오늘은 요리를 해요.')">
+        아이가 어디에 있어요?<br>여기에 있어요.<br>우유하고 오이가 있어요.<br>오늘은 요리를 해요.
+      </div>
+      <div class="reading-roman">
+        a-i-ga eo-di-e i-sseo-yo?<br>
+        yeo-gi-e i-sseo-yo.<br>
+        u-yu-ha-go o-i-ga i-sseo-yo.<br>
+        o-neu-reun yo-ri-reul hae-yo.
+      </div>
+      <div class="reading-zh">
+        小孩在哪裡？<br>
+        在這裡。<br>
+        有牛奶和黃瓜。<br>
+        今天做料理。
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════
+     MODULE 4 · 寫 — 筆順練習
+════════════════════════════════ -->
+<section class="module" id="mod-write">
+  <div class="module-head">
+    <span class="module-num">04</span>
+    <span class="module-title">寫 — 筆順與書寫練習</span>
+    <span class="module-sub">在方格內描摹母音，熟悉書寫</span>
+  </div>
+
+  <div class="stroke-section">
+    <div class="stroke-title">十個母音的筆順說明</div>
+
+    <div class="stroke-row">
+      <div class="stroke-char">아</div>
+      <div class="stroke-steps">
+        <div class="stroke-step" onclick="speak('아')"><span class="stroke-num">1</span>ㅣ</div>
+        <span class="stroke-arrow">→</span>
+        <div class="stroke-step" onclick="speak('아')"><span class="stroke-num">2</span>ㅏ</div>
+      </div>
+      <div class="stroke-desc">先畫直線，再畫向右的短橫，合成「ㅏ」形。空白初聲填「ㅇ」。</div>
+    </div>
+
+    <div class="stroke-row">
+      <div class="stroke-char">오</div>
+      <div class="stroke-steps">
+        <div class="stroke-step" onclick="speak('오')"><span class="stroke-num">1</span>ㅡ</div>
+        <span class="stroke-arrow">→</span>
+        <div class="stroke-step" onclick="speak('오')"><span class="stroke-num">2</span>ㅣ</div>
+      </div>
+      <div class="stroke-desc">先畫橫線，再畫向下的直線，合成「ㅗ」形。子音寫在上方。</div>
+    </div>
+
+    <div class="stroke-row">
+      <div class="stroke-char">이</div>
+      <div class="stroke-steps">
+        <div class="stroke-step" onclick="speak('이')"><span class="stroke-num">1</span>ㅣ</div>
+      </div>
+      <div class="stroke-desc">只有一條直線，是最簡單的母音。搭配子音時子音在左。</div>
+    </div>
+
+    <div class="stroke-row">
+      <div class="stroke-char">으</div>
+      <div class="stroke-steps">
+        <div class="stroke-step" onclick="speak('으')"><span class="stroke-num">1</span>ㅡ</div>
+      </div>
+      <div class="stroke-desc">只有一條橫線，是最簡單的橫向母音。子音寫在上方。</div>
+    </div>
+  </div>
+
+  <div class="writing-intro">
+    在下方方格中，對著灰色引導字描摹每個母音。滑鼠拖曳或觸控書寫，完成後可清除重練。
+  </div>
+
+  <div class="trace-grid">
+    <div class="trace-card">
+      <div class="trace-top">아</div>
+      <div class="trace-canvas-wrap">
+        <div class="trace-guide"><span class="trace-guide-char">아</span></div>
+        <canvas class="trace-canvas" data-char="아" width="200" height="100"></canvas>
+      </div>
+      <div class="trace-actions">
+        <button class="trace-btn" onclick="clearCanvas(this)">清除</button>
+        <button class="trace-btn" onclick="speak('아')">發音</button>
+      </div>
+    </div>
+    <div class="trace-card">
+      <div class="trace-top">야</div>
+      <div class="trace-canvas-wrap">
+        <div class="trace-guide"><span class="trace-guide-char">야</span></div>
+        <canvas class="trace-canvas" data-char="야" width="200" height="100"></canvas>
+      </div>
+      <div class="trace-actions">
+        <button class="trace-btn" onclick="clearCanvas(this)">清除</button>
+        <button class="trace-btn" onclick="speak('야')">發音</button>
+      </div>
+    </div>
+    <div class="trace-card">
+      <div class="trace-top">어</div>
+      <div class="trace-canvas-wrap">
+        <div class="trace-guide"><span class="trace-guide-char">어</span></div>
+        <canvas class="trace-canvas" data-char="어" width="200" height="100"></canvas>
+      </div>
+      <div class="trace-actions">
+        <button class="trace-btn" onclick="clearCanvas(this)">清除</button>
+        <button class="trace-btn" onclick="speak('어')">發音</button>
+      </div>
+    </div>
+    <div class="trace-card">
+      <div class="trace-top">여</div>
+      <div class="trace-canvas-wrap">
+        <div class="trace-guide"><span class="trace-guide-char">여</span></div>
+        <canvas class="trace-canvas" data-char="여" width="200" height="100"></canvas>
+      </div>
+      <div class="trace-actions">
+        <button class="trace-btn" onclick="clearCanvas(this)">清除</button>
+        <button class="trace-btn" onclick="speak('여')">發音</button>
+      </div>
+    </div>
+    <div class="trace-card">
+      <div class="trace-top">오</div>
+      <div class="trace-canvas-wrap">
+        <div class="trace-guide"><span class="trace-guide-char">오</span></div>
+        <canvas class="trace-canvas" data-char="오" width="200" height="100"></canvas>
+      </div>
+      <div class="trace-actions">
+        <button class="trace-btn" onclick="clearCanvas(this)">清除</button>
+        <button class="trace-btn" onclick="speak('오')">發音</button>
+      </div>
+    </div>
+    <div class="trace-card">
+      <div class="trace-top">요</div>
+      <div class="trace-canvas-wrap">
+        <div class="trace-guide"><span class="trace-guide-char">요</span></div>
+        <canvas class="trace-canvas" data-char="요" width="200" height="100"></canvas>
+      </div>
+      <div class="trace-actions">
+        <button class="trace-btn" onclick="clearCanvas(this)">清除</button>
+        <button class="trace-btn" onclick="speak('요')">發音</button>
+      </div>
+    </div>
+    <div class="trace-card">
+      <div class="trace-top">우</div>
+      <div class="trace-canvas-wrap">
+        <div class="trace-guide"><span class="trace-guide-char">우</span></div>
+        <canvas class="trace-canvas" data-char="우" width="200" height="100"></canvas>
+      </div>
+      <div class="trace-actions">
+        <button class="trace-btn" onclick="clearCanvas(this)">清除</button>
+        <button class="trace-btn" onclick="speak('우')">發音</button>
+      </div>
+    </div>
+    <div class="trace-card">
+      <div class="trace-top">유</div>
+      <div class="trace-canvas-wrap">
+        <div class="trace-guide"><span class="trace-guide-char">유</span></div>
+        <canvas class="trace-canvas" data-char="유" width="200" height="100"></canvas>
+      </div>
+      <div class="trace-actions">
+        <button class="trace-btn" onclick="clearCanvas(this)">清除</button>
+        <button class="trace-btn" onclick="speak('유')">發音</button>
+      </div>
+    </div>
+    <div class="trace-card">
+      <div class="trace-top">으</div>
+      <div class="trace-canvas-wrap">
+        <div class="trace-guide"><span class="trace-guide-char">으</span></div>
+        <canvas class="trace-canvas" data-char="으" width="200" height="100"></canvas>
+      </div>
+      <div class="trace-actions">
+        <button class="trace-btn" onclick="clearCanvas(this)">清除</button>
+        <button class="trace-btn" onclick="speak('으')">發音</button>
+      </div>
+    </div>
+    <div class="trace-card">
+      <div class="trace-top">이</div>
+      <div class="trace-canvas-wrap">
+        <div class="trace-guide"><span class="trace-guide-char">이</span></div>
+        <canvas class="trace-canvas" data-char="이" width="200" height="100"></canvas>
+      </div>
+      <div class="trace-actions">
+        <button class="trace-btn" onclick="clearCanvas(this)">清除</button>
+        <button class="trace-btn" onclick="speak('이')">發音</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════
+     MODULE 5 · TOPIK 模擬考題
+════════════════════════════════ -->
+<section class="module" id="mod-quiz">
+  <div class="module-head">
+    <span class="module-num">05</span>
+    <span class="module-title">TOPIK 模擬考題</span>
+    <span class="module-sub">5 題 · 四選一選擇題</span>
+  </div>
+
+  <div class="quiz-intro">
+    以下 5 題模擬 TOPIK I 考試題型，包含聽力辨音與閱讀理解。點擊帶底線的韓文可收聽發音。作答完畢後系統自動評分並提供解析。
+  </div>
+
+  <!-- Q1 -->
+  <div class="quiz-item" id="q1">
+    <div class="quiz-q">
+      <div class="quiz-num">第 1 題 · 聽力辨音</div>
+      <div class="quiz-question">點擊收聽，選出你聽到的母音對應的正確中文意思：</div>
+      <div class="quiz-kr" onclick="speak('우유')">우유</div>
+    </div>
+    <div class="quiz-options">
+      <button class="quiz-opt" onclick="answer('q1', this, false, '아이是「小孩」，不是牛奶。')">
+        <span class="opt-letter">A</span> 小孩
+      </button>
+      <button class="quiz-opt" onclick="answer('q1', this, true, '正確！우유 (u-yu) 就是「牛奶」，是 TOPIK 必考詞彙。')">
+        <span class="opt-letter">B</span> 牛奶
+      </button>
+      <button class="quiz-opt" onclick="answer('q1', this, false, '오이是「黃瓜」，注意오和우的嘴形不同。')">
+        <span class="opt-letter">C</span> 黃瓜
+      </button>
+      <button class="quiz-opt" onclick="answer('q1', this, false, '이유是「理由」，與우유音近但不同。')">
+        <span class="opt-letter">D</span> 理由
+      </button>
+    </div>
+    <div class="quiz-feedback" id="q1-fb"></div>
+  </div>
+
+  <!-- Q2 -->
+  <div class="quiz-item" id="q2">
+    <div class="quiz-q">
+      <div class="quiz-num">第 2 題 · 母音識別</div>
+      <div class="quiz-question">下列哪一個是「陽性母音」？（影響動詞變化的分類）</div>
+    </div>
+    <div class="quiz-options">
+      <button class="quiz-opt" onclick="answer('q2', this, false, '이 是陰性母音。')">
+        <span class="opt-letter">A</span> <span onclick="speak('이');event.stopPropagation()">이</span>
+      </button>
+      <button class="quiz-opt" onclick="answer('q2', this, false, '으 是陰性母音，嘴形橫咧。')">
+        <span class="opt-letter">B</span> <span onclick="speak('으');event.stopPropagation()">으</span>
+      </button>
+      <button class="quiz-opt" onclick="answer('q2', this, true, '正確！아 是陽性母音，與 야 오 요 同屬陽性母音組。')">
+        <span class="opt-letter">C</span> <span onclick="speak('아');event.stopPropagation()">아</span>
+      </button>
+      <button class="quiz-opt" onclick="answer('q2', this, false, '어 是陰性母音，與 여 우 유 同屬陰性母音組。')">
+        <span class="opt-letter">D</span> <span onclick="speak('어');event.stopPropagation()">어</span>
+      </button>
+    </div>
+    <div class="quiz-feedback" id="q2-fb"></div>
+  </div>
+
+  <!-- Q3 -->
+  <div class="quiz-item" id="q3">
+    <div class="quiz-q">
+      <div class="quiz-num">第 3 題 · 閱讀理解</div>
+      <div class="quiz-question">閱讀下方句子，選出正確的中文翻譯：</div>
+      <div class="quiz-kr" onclick="speak('오늘 여기에 아이가 있어요.')">오늘 여기에 아이가 있어요.</div>
+    </div>
+    <div class="quiz-options">
+      <button class="quiz-opt" onclick="answer('q3', this, false, '시간이 없어요是「沒有時間」，句中的있어요是「有」而非「沒有」。')">
+        <span class="opt-letter">A</span> 今天這裡沒有小孩。
+      </button>
+      <button class="quiz-opt" onclick="answer('q3', this, true, '正確！오늘=今天，여기=這裡，아이=小孩，있어요=有。句意完全正確。')">
+        <span class="opt-letter">B</span> 今天這裡有小孩。
+      </button>
+      <button class="quiz-opt" onclick="answer('q3', this, false, '어제는 어제(昨天)，句中是오늘(今天)。')">
+        <span class="opt-letter">C</span> 昨天這裡有小孩。
+      </button>
+      <button class="quiz-opt" onclick="answer('q3', this, false, '거기는거기(那裡)，句中是여기(這裡)。')">
+        <span class="opt-letter">D</span> 今天那裡有小孩。
+      </button>
+    </div>
+    <div class="quiz-feedback" id="q3-fb"></div>
+  </div>
+
+  <!-- Q4 -->
+  <div class="quiz-item" id="q4">
+    <div class="quiz-q">
+      <div class="quiz-num">第 4 題 · 聽力辨音</div>
+      <div class="quiz-question">點擊收聽，選出你聽到的韓文單字：</div>
+      <div class="quiz-kr" onclick="speak('어제')">어제</div>
+    </div>
+    <div class="quiz-options">
+      <button class="quiz-opt" onclick="answer('q4', this, false, '오늘是「今天」，音是o-neul，與어제不同。')">
+        <span class="opt-letter">A</span> 今天 (오늘)
+      </button>
+      <button class="quiz-opt" onclick="answer('q4', this, false, '이미是「已經」，音是i-mi，與어제不同。')">
+        <span class="opt-letter">B</span> 已經 (이미)
+      </button>
+      <button class="quiz-opt" onclick="answer('q4', this, true, '正確！어제 (eo-je) 就是「昨天」，注意어的嘴形。')">
+        <span class="opt-letter">C</span> 昨天 (어제)
+      </button>
+      <button class="quiz-opt" onclick="answer('q4', this, false, '아직是「還沒」，音是a-jik，與어제不同。')">
+        <span class="opt-letter">D</span> 還沒 (아직)
+      </button>
+    </div>
+    <div class="quiz-feedback" id="q4-fb"></div>
+  </div>
+
+  <!-- Q5 -->
+  <div class="quiz-item" id="q5">
+    <div class="quiz-q">
+      <div class="quiz-num">第 5 題 · 詞彙應用</div>
+      <div class="quiz-question">選出填入空格最合適的詞彙：「_____ 요리를 해요.（_____ 做料理。）」</div>
+    </div>
+    <div class="quiz-options">
+      <button class="quiz-opt" onclick="answer('q5', this, false, '어제是昨天，句意不符（요리를 해요是現在進行式）。')">
+        <span class="opt-letter">A</span> 어제 （昨天）
+      </button>
+      <button class="quiz-opt" onclick="answer('q5', this, true, '正確！오늘（今天）配합니다/해요的現在式語境最自然。')">
+        <span class="opt-letter">B</span> 오늘 （今天）
+      </button>
+      <button class="quiz-opt" onclick="answer('q5', this, false, '이유是「理由」，是名詞不適合填此空格。')">
+        <span class="opt-letter">C</span> 이유 （理由）
+      </button>
+      <button class="quiz-opt" onclick="answer('q5', this, false, '여기是「這裡」，為地點詞，語意不通順。')">
+        <span class="opt-letter">D</span> 여기 （這裡）
+      </button>
+    </div>
+    <div class="quiz-feedback" id="q5-fb"></div>
+  </div>
+
+  <!-- Score -->
+  <div class="score-display" id="scoreDisplay">
+    <div class="score-num" id="scoreNum">0/5</div>
+    <div class="score-label">
+      <strong id="scoreMsg">測驗完成</strong>
+      <span id="scoreDetail">繼續練習鞏固記憶，前往 Day 2 學習子音！</span>
+    </div>
+    <button class="retry-btn" onclick="retryQuiz()">重新作答</button>
+  </div>
+</section>
+
+</main>
+
+<!-- BOTTOM NAV -->
+<nav class="bottom-nav">
+  <a class="bnav-back" href="index.html">課程首頁</a>
+  <span class="bnav-center">Day 01 / 20</span>
+  <a class="bnav-next" href="day2.html">Day 02 — 子音</a>
+</nav>
+
+<script>
+/* ══════════════════════════════════════
+   VOICE ENGINE — 男聲 / 女聲切換系統
+   Web Speech API getVoices() 回傳系統聲音列表
+   依 gender 關鍵字篩選 ko-KR 語音
+════════════════════════════════════════ */
+let allVoices = [];
+let femaleVoices = [];
+let maleVoices = [];
+let currentGender = 'female'; // 預設女聲
+let currentVoice = null;
+
+/* 常見韓語語音名稱中的性別關鍵字 */
+const FEMALE_KEYWORDS = ['female', 'woman', 'girl', 'heami', 'yuna', 'ji-ho', 'joowon', 'sun hi', 'google 한국의 여성', 'seoyeon', 'yu-ri', 'nari'];
+const MALE_KEYWORDS   = ['male', 'man', 'boy', 'daniel', 'hyun', 'junho', 'google 한국의 남성', 'in-jun', 'ji-hun'];
+
+function classifyVoice(voice) {
+  const n = voice.name.toLowerCase();
+  if (MALE_KEYWORDS.some(k => n.includes(k))) return 'male';
+  if (FEMALE_KEYWORDS.some(k => n.includes(k))) return 'female';
+  return null; // 無法判斷
+}
+
+function loadVoices() {
+  allVoices = window.speechSynthesis.getVoices().filter(v => v.lang.startsWith('ko'));
+
+  femaleVoices = [];
+  maleVoices = [];
+
+  allVoices.forEach(v => {
+    const g = classifyVoice(v);
+    if (g === 'female') femaleVoices.push(v);
+    else if (g === 'male') maleVoices.push(v);
+  });
+
+  /* 若無法分類，用索引猜測：第一個通常是女聲，第二個男聲 */
+  if (femaleVoices.length === 0 && allVoices.length > 0) femaleVoices.push(allVoices[0]);
+  if (maleVoices.length === 0 && allVoices.length > 1) maleVoices.push(allVoices[1]);
+  if (maleVoices.length === 0 && allVoices.length > 0) maleVoices.push(allVoices[0]);
+
+  updateVoiceStatus();
+}
+
+function updateVoiceStatus() {
+  const statusEl = document.getElementById('voiceStatus');
+  if (!statusEl) return;
+
+  const total = allVoices.length;
+  if (total === 0) {
+    statusEl.textContent = '無韓語語音';
+    statusEl.style.color = '#c0392b';
+    return;
+  }
+
+  const fCount = femaleVoices.length;
+  const mCount = maleVoices.length;
+
+  if (currentGender === 'female') {
+    const v = femaleVoices[0];
+    statusEl.textContent = v ? v.name.substring(0, 18) : '預設';
+  } else {
+    const v = maleVoices[0];
+    statusEl.textContent = v ? v.name.substring(0, 18) : '預設';
+  }
+
+  /* 顯示可用語音數 */
+  const btnFemale = document.getElementById('btnFemale');
+  const btnMale = document.getElementById('btnMale');
+  if (btnFemale) btnFemale.textContent = `女聲 (${fCount})`;
+  if (btnMale)   btnMale.textContent   = `男聲 (${mCount})`;
+}
+
+function setGender(gender) {
+  currentGender = gender;
+  document.getElementById('btnFemale').classList.toggle('active', gender === 'female');
+  document.getElementById('btnMale').classList.toggle('active', gender === 'male');
+  updateVoiceStatus();
+  /* 播放示範音讓使用者立即感受差異 */
+  speak('안녕하세요');
+}
+
+/* 初始化 — Chrome 需要等 voiceschanged 事件 */
+if ('speechSynthesis' in window) {
+  if (window.speechSynthesis.getVoices().length > 0) {
+    loadVoices();
+  } else {
+    window.speechSynthesis.addEventListener('voiceschanged', loadVoices);
+    setTimeout(loadVoices, 800); /* 保險起見 */
+  }
+} else {
+  const s = document.getElementById('voiceStatus');
+  if (s) { s.textContent = '不支援語音'; s.style.color = '#c0392b'; }
+}
+
+/* ── 核心 speak 函數 ── */
+function speak(text, rate) {
+  if (!('speechSynthesis' in window)) return;
+  window.speechSynthesis.cancel();
+
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = 'ko-KR';
+  u.rate = rate || 0.82;
+
+  /* 選擇對應性別的聲音 */
+  const pool = currentGender === 'male' ? maleVoices : femaleVoices;
+  if (pool.length > 0) {
+    u.voice = pool[0];
+  }
+
+  /* 男聲音調微調：稍低一點讓效果更明顯 */
+  if (currentGender === 'male') {
+    u.pitch = 0.85;
+  } else {
+    u.pitch = 1.1;
+  }
+
+  window.speechSynthesis.speak(u);
+}
+
+function speakVowel(card, text, roman) {
+  const cards = document.querySelectorAll('.vowel-card');
+  cards.forEach(c => c.classList.remove('playing'));
+  card.classList.add('playing');
+  speak(text);
+  setTimeout(() => card.classList.remove('playing'), 1200);
+}
+
+/* ── CANVAS DRAWING ── */
+let isDrawing = false;
+let currentCanvas = null;
+let lastX = 0, lastY = 0;
+
+function initCanvas(canvas) {
+  const ctx = canvas.getContext('2d');
+  ctx.strokeStyle = '#1a1a1a';
+  ctx.lineWidth = 3;
+  ctx.lineCap = 'round';
+  ctx.lineJoin = 'round';
+
+  const getPos = (e) => {
+    const rect = canvas.getBoundingClientRect();
+    const scaleX = canvas.width / rect.width;
+    const scaleY = canvas.height / rect.height;
+    if (e.touches) {
+      return [(e.touches[0].clientX - rect.left) * scaleX, (e.touches[0].clientY - rect.top) * scaleY];
+    }
+    return [(e.clientX - rect.left) * scaleX, (e.clientY - rect.top) * scaleY];
+  };
+
+  canvas.addEventListener('mousedown', e => {
+    isDrawing = true;
+    [lastX, lastY] = getPos(e);
+  });
+  canvas.addEventListener('mousemove', e => {
+    if (!isDrawing) return;
+    const [x, y] = getPos(e);
+    ctx.beginPath();
+    ctx.moveTo(lastX, lastY);
+    ctx.lineTo(x, y);
+    ctx.stroke();
+    [lastX, lastY] = [x, y];
+  });
+  canvas.addEventListener('mouseup', () => isDrawing = false);
+  canvas.addEventListener('mouseleave', () => isDrawing = false);
+
+  canvas.addEventListener('touchstart', e => {
+    e.preventDefault();
+    isDrawing = true;
+    [lastX, lastY] = getPos(e);
+  }, { passive: false });
+  canvas.addEventListener('touchmove', e => {
+    e.preventDefault();
+    if (!isDrawing) return;
+    const [x, y] = getPos(e);
+    ctx.beginPath();
+    ctx.moveTo(lastX, lastY);
+    ctx.lineTo(x, y);
+    ctx.stroke();
+    [lastX, lastY] = [x, y];
+  }, { passive: false });
+  canvas.addEventListener('touchend', () => isDrawing = false);
+}
+
+function clearCanvas(btn) {
+  const card = btn.closest('.trace-card');
+  const canvas = card.querySelector('canvas');
+  const ctx = canvas.getContext('2d');
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+}
+
+document.querySelectorAll('.trace-canvas').forEach(initCanvas);
+
+/* ── QUIZ ── */
+let answers = {};
+let totalQ = 5;
+
+function answer(qId, btn, isCorrect, explanation) {
+  const item = document.getElementById(qId);
+  if (item.classList.contains('correct') || item.classList.contains('wrong')) return;
+
+  const opts = item.querySelectorAll('.quiz-opt');
+  opts.forEach(o => o.disabled = true);
+
+  if (isCorrect) {
+    item.classList.add('correct');
+    btn.classList.add('selected-correct');
+    answers[qId] = true;
+  } else {
+    item.classList.add('wrong');
+    btn.classList.add('selected-wrong');
+    answers[qId] = false;
+    // Reveal correct
+    opts.forEach(o => {
+      if (o.getAttribute('onclick').includes('true')) {
+        o.classList.add('reveal-correct');
+      }
+    });
+  }
+
+  const fb = document.getElementById(qId + '-fb');
+  fb.textContent = explanation;
+
+  // Update progress bar
+  const answered = Object.keys(answers).length;
+  document.getElementById('progressFill').style.width = (answered / totalQ * 100) + '%';
+
+  if (answered === totalQ) showScore();
+}
+
+function showScore() {
+  const correct = Object.values(answers).filter(Boolean).length;
+  const disp = document.getElementById('scoreDisplay');
+  disp.classList.add('show');
+  document.getElementById('scoreNum').textContent = correct + '/' + totalQ;
+
+  let msg, detail;
+  if (correct === 5) {
+    msg = '滿分！完美表現';
+    detail = '母音掌握紮實，繼續前往 Day 2 學習子音！';
+  } else if (correct >= 3) {
+    msg = '表現良好';
+    detail = '建議複習錯誤題目後再前往 Day 2。';
+  } else {
+    msg = '需要加強練習';
+    detail = '建議重新複習詞彙與發音後再作答。';
+  }
+
+  document.getElementById('scoreMsg').textContent = msg;
+  document.getElementById('scoreDetail').textContent = detail;
+}
+
+function retryQuiz() {
+  answers = {};
+  document.getElementById('progressFill').style.width = '5%';
+  document.getElementById('scoreDisplay').classList.remove('show');
+
+  document.querySelectorAll('.quiz-item').forEach(item => {
+    item.classList.remove('correct', 'wrong');
+    item.querySelectorAll('.quiz-opt').forEach(o => {
+      o.disabled = false;
+      o.classList.remove('selected-correct', 'selected-wrong', 'reveal-correct');
+    });
+    const qId = item.id;
+    const fb = document.getElementById(qId + '-fb');
+    if (fb) fb.textContent = '';
+  });
+}
+
+/* ── RECORDING ── */
+let mediaRecorder = null;
+let audioChunks = [];
+let audioBlob = null;
+
+async function toggleRecord() {
+  const btn = document.getElementById('recBtn');
+  const status = document.getElementById('recStatus');
+
+  if (mediaRecorder && mediaRecorder.state === 'recording') {
+    mediaRecorder.stop();
+    btn.textContent = '開始錄音';
+    btn.classList.remove('recording');
+    status.textContent = '錄音完成，可播放對比';
+    return;
+  }
+
+  try {
+    const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+    audioChunks = [];
+    mediaRecorder = new MediaRecorder(stream);
+    mediaRecorder.ondataavailable = e => audioChunks.push(e.data);
+    mediaRecorder.onstop = () => {
+      audioBlob = new Blob(audioChunks, { type: 'audio/webm' });
+      document.getElementById('playRecBtn').disabled = false;
+      stream.getTracks().forEach(t => t.stop());
+    };
+    mediaRecorder.start();
+    btn.textContent = '停止錄音';
+    btn.classList.add('recording');
+    status.textContent = '錄音中...';
+  } catch(e) {
+    status.textContent = '無法存取麥克風，請確認瀏覽器權限。';
+  }
+}
+
+function playRecording() {
+  if (!audioBlob) return;
+  const url = URL.createObjectURL(audioBlob);
+  const audio = new Audio(url);
+  audio.play();
+}
+
+/* ── INIT PROGRESS ── */
+document.getElementById('progressFill').style.width = '5%';
+</script>
+
+</body>
+</html>

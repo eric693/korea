@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>韓文完整學習課程 — TOPIK 1 級準備</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@300;400;700&family=Playfair+Display:wght@400;700;900&family=Source+Serif+4:ital,wght@0,300;0,400;0,600;1,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1a1a1a;
+    --paper: #f5f0e8;
+    --red: #c0392b;
+    --paper-dark: #e8e0d0;
+    --paper-mid: #ede8dc;
+    --ink-light: #5a5450;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'Source Serif 4', 'Noto Serif KR', serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='400' height='400' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 0;
+  }
+  header {
+    position: relative;
+    padding: 80px 5vw 60px;
+    background: var(--ink);
+    color: var(--paper);
+    overflow: hidden;
+  }
+  header::after {
+    content: '한국어';
+    position: absolute;
+    right: -20px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-family: 'Noto Serif KR', serif;
+    font-size: clamp(80px, 18vw, 220px);
+    font-weight: 700;
+    opacity: 0.06;
+    letter-spacing: -10px;
+    line-height: 1;
+    pointer-events: none;
+  }
+  .header-inner {
+    position: relative;
+    max-width: 1100px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: end;
+    gap: 40px;
+  }
+  .site-label {
+    font-size: 11px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--red);
+    margin-bottom: 20px;
+    font-style: italic;
+  }
+  h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(36px, 6vw, 80px);
+    font-weight: 900;
+    line-height: 0.95;
+    letter-spacing: -2px;
+    color: var(--paper);
+  }
+  h1 span { color: var(--red); display: block; }
+  .header-desc {
+    font-size: 15px;
+    color: #aaa;
+    margin-top: 20px;
+    font-style: italic;
+    line-height: 1.6;
+    max-width: 480px;
+  }
+  .topik-badge {
+    display: inline-block;
+    margin-top: 18px;
+    background: var(--red);
+    color: white;
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    padding: 6px 16px;
+  }
+  .header-stats {
+    text-align: right;
+    border-left: 1px solid #444;
+    padding-left: 40px;
+  }
+  .stat { margin-bottom: 24px; }
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 48px;
+    font-weight: 700;
+    color: var(--paper);
+    line-height: 1;
+  }
+  .stat-label {
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: #888;
+    margin-top: 4px;
+  }
+  .level-strip {
+    background: var(--red);
+    padding: 14px 5vw;
+    display: flex;
+    overflow-x: auto;
+    scrollbar-width: none;
+    position: relative;
+    z-index: 1;
+  }
+  .level-strip::-webkit-scrollbar { display: none; }
+  .level-tab {
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.6);
+    padding: 6px 24px;
+    cursor: pointer;
+    border-right: 1px solid rgba(255,255,255,0.2);
+    white-space: nowrap;
+    transition: color 0.2s;
+    user-select: none;
+  }
+  .level-tab:first-child { padding-left: 0; }
+  .level-tab.active, .level-tab:hover { color: white; }
+  main {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 60px 5vw 100px;
+    position: relative;
+    z-index: 1;
+  }
+  .topik-info {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 1px;
+    background: var(--ink);
+    border: 2px solid var(--ink);
+    margin-bottom: 40px;
+  }
+  .topik-info-card {
+    background: var(--ink);
+    color: var(--paper);
+    padding: 28px 26px;
+  }
+  .topik-info-card h4 {
+    font-family: 'Playfair Display', serif;
+    font-size: 13px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--red);
+    margin-bottom: 12px;
+  }
+  .topik-info-card p { font-size: 13px; color: #bbb; line-height: 1.9; }
+  .topik-info-card strong { color: var(--paper); }
+  .speech-notice {
+    background: var(--ink);
+    color: var(--paper);
+    padding: 20px 28px;
+    margin-bottom: 40px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    font-size: 14px;
+    line-height: 1.6;
+  }
+  .speech-notice strong {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    display: block;
+    margin-bottom: 4px;
+    color: var(--red);
+  }
+  .notice-sep { width: 1px; height: 50px; background: #444; flex-shrink: 0; }
+  .test-speak {
+    margin-left: auto;
+    flex-shrink: 0;
+    background: var(--red);
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    font-family: 'Source Serif 4', serif;
+    font-size: 13px;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: opacity 0.2s;
+  }
+  .test-speak:hover { opacity: 0.8; }
+  .intro-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1px;
+    background: var(--ink);
+    border: 2px solid var(--ink);
+    margin-bottom: 50px;
+  }
+  .intro-card { background: var(--paper-mid); padding: 36px 32px; }
+  .intro-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 16px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--paper-dark);
+  }
+  .intro-card li {
+    font-size: 14px;
+    line-height: 1.9;
+    color: var(--ink-light);
+    list-style: none;
+  }
+  .intro-card li::before { content: '—'; margin-right: 10px; color: var(--red); }
+  .progress-visual { display: flex; gap: 3px; margin: 30px 0 10px; flex-wrap: wrap; }
+  .prog-dot { width: 28px; height: 4px; background: var(--paper-dark); }
+  .prog-dot.p1 { background: var(--ink); }
+  .prog-dot.p2 { background: var(--ink-light); }
+  .prog-dot.p3 { background: var(--red); }
+  .prog-legend {
+    display: flex;
+    gap: 20px;
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--ink-light);
+    margin-bottom: 50px;
+  }
+  .prog-legend span { display: flex; align-items: center; gap: 8px; }
+  .prog-legend .dot { width: 16px; height: 3px; display: inline-block; }
+  .section-head {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 20px;
+    align-items: center;
+    margin-top: 50px;
+    margin-bottom: 32px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--paper-dark);
+  }
+  .section-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 64px;
+    font-weight: 900;
+    color: var(--paper-dark);
+    line-height: 1;
+    user-select: none;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 26px;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+  }
+  .section-sub {
+    font-size: 13px;
+    color: var(--ink-light);
+    font-style: italic;
+    margin-top: 5px;
+    letter-spacing: 1px;
+  }
+  .phase { margin-bottom: 70px; display: none; }
+  .phase.visible { display: block; }
+  .day-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 1px;
+    background: var(--ink);
+    border: 2px solid var(--ink);
+  }
+  .day-card {
+    background: var(--paper);
+    padding: 28px 24px;
+    text-decoration: none;
+    color: var(--ink);
+    display: block;
+    position: relative;
+    overflow: hidden;
+    transition: background 0.2s;
+  }
+  .day-card::before {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 3px;
+    background: var(--red);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.3s ease;
+  }
+  .day-card:hover { background: var(--ink); color: var(--paper); }
+  .day-card:hover::before { transform: scaleX(1); }
+  .day-card:hover .day-num { color: var(--red); }
+  .day-card:hover .vocab-pill { background: #333; color: #ccc; }
+  .day-card:hover .day-kr { color: #aaa; }
+  .day-card:hover .day-desc { color: #bbb; }
+  .day-card:hover .day-tag { border-color: #555; color: #aaa; }
+  .day-card:hover .day-tag.topik-tag { border-color: var(--red); color: var(--red); }
+  .day-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--red);
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: color 0.2s;
+  }
+  .vocab-pill {
+    font-family: 'Source Serif 4', serif;
+    font-size: 10px;
+    letter-spacing: 1px;
+    background: var(--paper-dark);
+    padding: 2px 8px;
+    font-weight: 400;
+    color: var(--ink-light);
+    transition: all 0.2s;
+  }
+  .day-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 17px;
+    font-weight: 700;
+    line-height: 1.3;
+    margin-bottom: 6px;
+  }
+  .day-kr {
+    font-family: 'Noto Serif KR', serif;
+    font-size: 18px;
+    font-weight: 300;
+    color: var(--ink-light);
+    margin-bottom: 12px;
+    letter-spacing: 1px;
+    transition: color 0.2s;
+  }
+  .day-desc {
+    font-size: 13px;
+    color: var(--ink-light);
+    line-height: 1.7;
+    margin-bottom: 14px;
+    transition: color 0.2s;
+  }
+  .day-tags { display: flex; gap: 6px; flex-wrap: wrap; }
+  .day-tag {
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    border: 1px solid var(--paper-dark);
+    padding: 3px 8px;
+    transition: all 0.2s;
+  }
+  .day-tag.topik-tag { border-color: var(--red); color: var(--red); }
+  footer {
+    border-top: 2px solid var(--ink);
+    padding: 30px 5vw;
+    background: var(--ink);
+    color: #555;
+    text-align: center;
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    position: relative;
+    z-index: 1;
+  }
+  footer span { color: var(--red); }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .day-card { animation: fadeUp 0.4s ease both; }
+  .day-card:nth-child(1){animation-delay:.04s}
+  .day-card:nth-child(2){animation-delay:.08s}
+  .day-card:nth-child(3){animation-delay:.12s}
+  .day-card:nth-child(4){animation-delay:.16s}
+  .day-card:nth-child(5){animation-delay:.20s}
+  .day-card:nth-child(6){animation-delay:.24s}
+  .day-card:nth-child(7){animation-delay:.28s}
+  .day-card:nth-child(8){animation-delay:.32s}
+  @media(max-width:900px){
+    .topik-info{grid-template-columns:1fr}
+    .header-inner{grid-template-columns:1fr}
+    .header-stats{display:none}
+    .intro-grid{grid-template-columns:1fr}
+    .day-grid{grid-template-columns:1fr}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div>
+      <div class="site-label">TOPIK I Preparation Course · 20 Days</div>
+      <h1>學習<span>韓文</span></h1>
+      <p class="header-desc">針對 TOPIK 韓語能力測驗 1 級系統設計，從字母到實戰模擬考，掌握 800 個必考詞彙與完整語法結構。</p>
+      <div class="topik-badge">目標 TOPIK 1 級合格 — 80 分以上</div>
+    </div>
+    <div class="header-stats">
+      <div class="stat">
+        <div class="stat-num">20</div>
+        <div class="stat-label">天完整課程</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">800+</div>
+        <div class="stat-label">TOPIK 必考詞彙</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">1</div>
+        <div class="stat-label">TOPIK 目標等級</div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="level-strip">
+  <div class="level-tab active" onclick="showPhase('all',this)">全部課程</div>
+  <div class="level-tab" onclick="showPhase('1',this)">字母基礎 Day 1–5</div>
+  <div class="level-tab" onclick="showPhase('2',this)">生活韓語 Day 6–12</div>
+  <div class="level-tab" onclick="showPhase('3',this)">考試衝刺 Day 13–20</div>
+</div>
+
+<main>
+
+  <div class="topik-info">
+    <div class="topik-info-card">
+      <h4>TOPIK I 考試結構</h4>
+      <p>
+        <strong>聽力</strong> 30 題 · 40 分鐘<br>
+        <strong>閱讀</strong> 40 題 · 60 分鐘<br>
+        全部四選一選擇題，總分 200 分
+      </p>
+    </div>
+    <div class="topik-info-card">
+      <h4>合格標準</h4>
+      <p>
+        <strong>1 級</strong> 總分 80 分以上<br>
+        <strong>2 級</strong> 總分 140 分以上<br><br>
+        本課程以穩定通過 <strong>1 級</strong> 為目標
+      </p>
+    </div>
+    <div class="topik-info-card">
+      <h4>台灣考試資訊</h4>
+      <p>
+        每年 <strong>4 月</strong> 及 <strong>10 月</strong> 各一次<br>
+        考場：台北 · 台中 · 高雄<br>
+        報名費 NT$ 1,100 · 成績有效 <strong>2 年</strong>
+      </p>
+    </div>
+  </div>
+
+  <div class="speech-notice">
+    <div>
+      <strong>語音發音功能</strong>
+      課程內所有韓文均可點擊收聽發音，使用瀏覽器內建語音引擎，建議使用 Chrome 或 Edge 以獲得最佳效果。
+    </div>
+    <div class="notice-sep"></div>
+    <button class="test-speak" onclick="testSpeak()">測試發音 — 안녕하세요</button>
+  </div>
+
+  <div class="intro-grid">
+    <div class="intro-card">
+      <h3>TOPIK 1 級能力指標</h3>
+      <ul>
+        <li>掌握 800–1000 個基礎核心詞彙</li>
+        <li>能理解日常生活相關簡單句子</li>
+        <li>能閱讀告示牌、廣告、簡訊等短文</li>
+        <li>能聽懂日常問候及簡單情境對話</li>
+        <li>了解基本語法結構與助詞用法</li>
+        <li>能辨別相似發音與聽力陷阱</li>
+      </ul>
+    </div>
+    <div class="intro-card">
+      <h3>每日課程包含模組</h3>
+      <ul>
+        <li><strong>發音練習</strong> — 點擊任意韓文即可收聽</li>
+        <li><strong>TOPIK 詞彙庫</strong> — 每天 30–50 個必考單字</li>
+        <li><strong>語法說明</strong> — 圖解規則與大量例句</li>
+        <li><strong>聽說跟讀</strong> — 情境對話模擬練習</li>
+        <li><strong>閱讀訓練</strong> — TOPIK 標準文體理解</li>
+        <li><strong>模擬考題</strong> — 每天至少 5 題選擇題</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="progress-visual">
+    <div class="prog-dot p1"></div><div class="prog-dot p1"></div><div class="prog-dot p1"></div><div class="prog-dot p1"></div><div class="prog-dot p1"></div>
+    <div class="prog-dot p2"></div><div class="prog-dot p2"></div><div class="prog-dot p2"></div><div class="prog-dot p2"></div><div class="prog-dot p2"></div><div class="prog-dot p2"></div><div class="prog-dot p2"></div>
+    <div class="prog-dot p3"></div><div class="prog-dot p3"></div><div class="prog-dot p3"></div><div class="prog-dot p3"></div><div class="prog-dot p3"></div><div class="prog-dot p3"></div><div class="prog-dot p3"></div><div class="prog-dot p3"></div>
+  </div>
+  <div class="prog-legend">
+    <span><span class="dot" style="background:var(--ink)"></span>字母基礎</span>
+    <span><span class="dot" style="background:var(--ink-light)"></span>生活韓語</span>
+    <span><span class="dot" style="background:var(--red)"></span>考試衝刺</span>
+  </div>
+
+  <!-- Phase 1: Day 1-5 -->
+  <div class="phase visible" data-phase="1">
+    <div class="section-head">
+      <div class="section-num">01</div>
+      <div>
+        <div class="section-title">字母基礎 — 한글 建立</div>
+        <div class="section-sub">Day 1–5 · Hangul Alphabet + Pronunciation Rules · 詞彙累積目標 150 個</div>
+      </div>
+    </div>
+    <div class="day-grid">
+      <a class="day-card" href="day1.html">
+        <div class="day-num">Day 01 <span class="vocab-pill">詞彙 30 個</span></div>
+        <div class="day-title">基本母音 十個</div>
+        <div class="day-kr">기본모음 — 아 야 어 여 오 요 우 유 으 이</div>
+        <div class="day-desc">從韓文字母系統的起源出發，學習十個基本母音的形狀、發音要領與書寫筆順，並記憶 30 個 TOPIK 常見單字。</div>
+        <div class="day-tags"><span class="day-tag">聽</span><span class="day-tag">說</span><span class="day-tag">寫</span><span class="day-tag topik-tag">TOPIK 詞彙</span></div>
+      </a>
+      <a class="day-card" href="day2.html">
+        <div class="day-num">Day 02 <span class="vocab-pill">詞彙 30 個</span></div>
+        <div class="day-title">基本子音 十四個</div>
+        <div class="day-kr">기본자음 — ㄱ ㄴ ㄷ ㄹ ㅁ ㅂ ㅅ ㅇ ㅈ ㅎ...</div>
+        <div class="day-desc">學習十四個基本子音，了解發音位置（唇音、齒音、喉音），掌握書寫筆順，開始組合出第一批韓文單字。</div>
+        <div class="day-tags"><span class="day-tag">聽</span><span class="day-tag">說</span><span class="day-tag">寫</span><span class="day-tag topik-tag">TOPIK 詞彙</span></div>
+      </a>
+      <a class="day-card" href="day3.html">
+        <div class="day-num">Day 03 <span class="vocab-pill">詞彙 30 個</span></div>
+        <div class="day-title">複合母音 與音節結構</div>
+        <div class="day-kr">복합모음 — 애 에 의 외 위 와 워 왜 웨 야...</div>
+        <div class="day-desc">學習十一個複合母音，理解韓文音節三層結構：初聲 + 中聲 + 終聲（받침），並開始組合有 받침 的完整單字。</div>
+        <div class="day-tags"><span class="day-tag">聽</span><span class="day-tag">說</span><span class="day-tag">寫</span><span class="day-tag topik-tag">TOPIK 詞彙</span></div>
+      </a>
+      <a class="day-card" href="day4.html">
+        <div class="day-num">Day 04 <span class="vocab-pill">詞彙 30 個</span></div>
+        <div class="day-title">激音 · 雙子音 · 받침 八音</div>
+        <div class="day-kr">격음·쌍자음 — ㅋ ㅌ ㅍ ㅊ / ㄲ ㄸ ㅃ ㅆ ㅉ</div>
+        <div class="day-desc">認識五個激音與五個雙子音，並訓練終聲八種代表音的辨別，這是 TOPIK 聽力最常出現的發音辨別考點。</div>
+        <div class="day-tags"><span class="day-tag">聽</span><span class="day-tag">說</span><span class="day-tag">寫</span><span class="day-tag topik-tag">考點重點</span></div>
+      </a>
+      <a class="day-card" href="day5.html">
+        <div class="day-num">Day 05 <span class="vocab-pill">詞彙 30 個</span></div>
+        <div class="day-title">發音規則 — 連音 · 鼻音化 · 流音化</div>
+        <div class="day-kr">발음규칙 — 연음·비음화·유음화·경음화</div>
+        <div class="day-desc">學習四大發音變化規則，這是 TOPIK 聽力必考基礎。理解規則後，才能聽懂韓國人說話時的自然語速。</div>
+        <div class="day-tags"><span class="day-tag">聽</span><span class="day-tag">說</span><span class="day-tag">讀</span><span class="day-tag topik-tag">高頻考點</span></div>
+      </a>
+    </div>
+  </div>
+
+  <!-- Phase 2: Day 6-12 -->
+  <div class="phase visible" data-phase="2">
+    <div class="section-head">
+      <div class="section-num">02</div>
+      <div>
+        <div class="section-title">生活韓語 — 核心詞彙與句型</div>
+        <div class="section-sub">Day 6–12 · Vocabulary & Grammar Core · 詞彙累積目標 500 個</div>
+      </div>
+    </div>
+    <div class="day-grid">
+      <a class="day-card" href="day6.html">
+        <div class="day-num">Day 06 <span class="vocab-pill">詞彙 50 個</span></div>
+        <div class="day-title">問候 · 自我介紹 · 家族稱謂</div>
+        <div class="day-kr">인사·소개 — 안녕하세요, 저는 ~입니다</div>
+        <div class="day-desc">學習問候、自我介紹及家族稱謂詞彙，TOPIK 閱讀「簡介型文章」的基礎。含 5 題 TOPIK 格式模擬選擇題。</div>
+        <div class="day-tags"><span class="day-tag">聽</span><span class="day-tag">說</span><span class="day-tag">讀</span><span class="day-tag">寫</span><span class="day-tag topik-tag">模擬考題</span></div>
+      </a>
+      <a class="day-card" href="day7.html">
+        <div class="day-num">Day 07 <span class="vocab-pill">詞彙 50 個</span></div>
+        <div class="day-title">數字系統 — 固有語 · 漢字語</div>
+        <div class="day-kr">숫자 — 하나/둘/셋 vs 일/이/삼/사</div>
+        <div class="day-desc">韓文兩套數字系統各有適用場合，這是 TOPIK 聽力中出現頻率最高的考點，必須熟練到能即時反應。</div>
+        <div class="day-tags"><span class="day-tag">聽</span><span class="day-tag">說</span><span class="day-tag">讀</span><span class="day-tag">寫</span><span class="day-tag topik-tag">高頻考點</span></div>
+      </a>
+      <a class="day-card" href="day8.html">
+        <div class="day-num">Day 08 <span class="vocab-pill">詞彙 50 個</span></div>
+        <div class="day-title">時間 · 日期 · 星期</div>
+        <div class="day-kr">시간·날짜 — 몇 시예요? 오늘이 며칠이에요?</div>
+        <div class="day-desc">學習時間、日期、星期的完整表達。TOPIK 聽力「詢問時間地點」是必考情境，本課提供大量對話模擬練習。</div>
+        <div class="day-tags"><span class="day-tag">聽</span><span class="day-tag">說</span><span class="day-tag">讀</span><span class="day-tag">寫</span><span class="day-tag topik-tag">情境對話</span></div>
+      </a>
+      <a class="day-card" href="day9.html">
+        <div class="day-num">Day 09 <span class="vocab-pill">詞彙 50 個</span></div>
+        <div class="day-title">核心句型 — 이다 · 있다 · 없다</div>
+        <div class="day-kr">기본문형 — ~이에요/예요, ~있어요, ~없어요</div>
+        <div class="day-desc">學習韓文三大核心謂語並掌握格式體與非格式體的切換，TOPIK 閱讀出現頻率最高的基礎句型，全力熟記。</div>
+        <div class="day-tags"><span class="day-tag">聽</span><span class="day-tag">說</span><span class="day-tag">讀</span><span class="day-tag">寫</span><span class="day-tag topik-tag">高頻句型</span></div>
+      </a>
+      <a class="day-card" href="day10.html">
+        <div class="day-num">Day 10 <span class="vocab-pill">詞彙 50 個</span></div>
+        <div class="day-title">場所 · 方向 · 位置詞彙</div>
+        <div class="day-kr">장소·위치 — 어디에 있어요? 위/아래/옆/앞</div>
+        <div class="day-desc">學習場所名稱與方向位置詞彙。TOPIK 聽力「看圖選句子」題型必考場景，本課搭配圖示閱讀理解訓練。</div>
+        <div class="day-tags"><span class="day-tag">聽</span><span class="day-tag">說</span><span class="day-tag">讀</span><span class="day-tag topik-tag">圖片題型</span></div>
+      </a>
+      <a class="day-card" href="day11.html">
+        <div class="day-num">Day 11 <span class="vocab-pill">詞彙 50 個</span></div>
+        <div class="day-title">購物 · 點餐 · 大眾交通</div>
+        <div class="day-kr">쇼핑·주문·교통 — 얼마예요? 어디서 타요?</div>
+        <div class="day-desc">三大日常情境合一：超市、餐廳、地鐵與公車的實用對話，TOPIK 聽力情境題的核心場景，一次全部掌握。</div>
+        <div class="day-tags"><span class="day-tag">聽</span><span class="day-tag">說</span><span class="day-tag">讀</span><span class="day-tag">寫</span><span class="day-tag topik-tag">情境對話</span></div>
+      </a>
+      <a class="day-card" href="day12.html">
+        <div class="day-num">Day 12 <span class="vocab-pill">詞彙 50 個</span></div>
+        <div class="day-title">動詞活用 — 現在式 · 否定句</div>
+        <div class="day-kr">동사활용 — 해요, 가요 / 안 해요, 못 해요</div>
+        <div class="day-desc">學習動詞現在式活用規則、안 與 못 否定句型。練習 TOPIK 閱讀「選出符合內容的選項」解題技巧。</div>
+        <div class="day-tags"><span class="day-tag">聽</span><span class="day-tag">說</span><span class="day-tag">讀</span><span class="day-tag">寫</span><span class="day-tag topik-tag">模擬考題</span></div>
+      </a>
+    </div>
+  </div>
+
+  <!-- Phase 3: Day 13-20 -->
+  <div class="phase visible" data-phase="3">
+    <div class="section-head">
+      <div class="section-num">03</div>
+      <div>
+        <div class="section-title">考試衝刺 — TOPIK 實戰訓練</div>
+        <div class="section-sub">Day 13–20 · TOPIK I Exam Drills · 詞彙累積目標 800+ 個</div>
+      </div>
+    </div>
+    <div class="day-grid">
+      <a class="day-card" href="day13.html">
+        <div class="day-num">Day 13 <span class="vocab-pill">詞彙 40 個</span></div>
+        <div class="day-title">時態 — 過去式 · 未來式 · 進行式</div>
+        <div class="day-kr">시제 — 했어요 / 할 거예요 / 하고 있어요</div>
+        <div class="day-desc">學習三種時態並透過大量例句熟練應用。TOPIK 閱讀常透過時態判斷事件順序，是閱讀理解的核心能力。</div>
+        <div class="day-tags"><span class="day-tag">聽</span><span class="day-tag">說</span><span class="day-tag">讀</span><span class="day-tag">寫</span><span class="day-tag topik-tag">模擬考題</span></div>
+      </a>
+      <a class="day-card" href="day14.html">
+        <div class="day-num">Day 14 <span class="vocab-pill">詞彙 40 個</span></div>
+        <div class="day-title">形容詞 · 比較 · 狀態描述</div>
+        <div class="day-kr">형용사 — 크다/작다, 더, 가장, 너무, 아주</div>
+        <div class="day-desc">學習高頻形容詞與比較句型。TOPIK 閱讀「選出與內容一致的選項」常需要精確判斷形容詞程度與含義。</div>
+        <div class="day-tags"><span class="day-tag">聽</span><span class="day-tag">說</span><span class="day-tag">讀</span><span class="day-tag">寫</span><span class="day-tag topik-tag">模擬考題</span></div>
+      </a>
+      <a class="day-card" href="day15.html">
+        <div class="day-num">Day 15 <span class="vocab-pill">詞彙 40 個</span></div>
+        <div class="day-title">助詞系統 — TOPIK 核心語法</div>
+        <div class="day-kr">조사 — 은/는, 이/가, 을/를, 에서, 로/으로</div>
+        <div class="day-desc">助詞是 TOPIK 聽力與閱讀理解的核心。本課集中訓練八大助詞的選用規則，並進行大量語境填空練習。</div>
+        <div class="day-tags"><span class="day-tag">聽</span><span class="day-tag">說</span><span class="day-tag">讀</span><span class="day-tag">寫</span><span class="day-tag topik-tag">高頻語法</span></div>
+      </a>
+      <a class="day-card" href="day16.html">
+        <div class="day-num">Day 16 <span class="vocab-pill">詞彙 40 個</span></div>
+        <div class="day-title">連接語尾 · 複合句型</div>
+        <div class="day-kr">연결어미 — -고, -아서/어서, -지만, -(으)면</div>
+        <div class="day-desc">學習連接句型表達因果、條件、對比，TOPIK 閱讀「選出中心思想」常考這些連接詞的邏輯判斷能力。</div>
+        <div class="day-tags"><span class="day-tag">聽</span><span class="day-tag">說</span><span class="day-tag">讀</span><span class="day-tag">寫</span><span class="day-tag topik-tag">模擬考題</span></div>
+      </a>
+      <a class="day-card" href="day17.html">
+        <div class="day-num">Day 17 <span class="vocab-pill">聽力專項</span></div>
+        <div class="day-title">TOPIK 聽力 — 三大題型專訓</div>
+        <div class="day-kr">듣기 훈련 — 그림·대화·안내방송 고르기</div>
+        <div class="day-desc">針對 TOPIK 聽力三大題型：看圖選句子、短對話選答案、廣播獨白理解，進行完整的題型策略與模擬訓練。</div>
+        <div class="day-tags"><span class="day-tag">聽</span><span class="day-tag">說</span><span class="day-tag topik-tag">聽力專項</span></div>
+      </a>
+      <a class="day-card" href="day18.html">
+        <div class="day-num">Day 18 <span class="vocab-pill">閱讀專項</span></div>
+        <div class="day-title">TOPIK 閱讀 — 五大文體專訓</div>
+        <div class="day-kr">읽기 훈련 — 안내문·광고·메모·일기·설명문</div>
+        <div class="day-desc">集中訓練 TOPIK 閱讀五大文體：告示牌、廣告傳單、簡訊便條、日記、說明文的閱讀策略與答題技巧。</div>
+        <div class="day-tags"><span class="day-tag">讀</span><span class="day-tag">寫</span><span class="day-tag topik-tag">閱讀專項</span></div>
+      </a>
+      <a class="day-card" href="day19.html">
+        <div class="day-num">Day 19 <span class="vocab-pill">弱點補強</span></div>
+        <div class="day-title">總複習 — 詞彙 · 語法 · 弱點診斷</div>
+        <div class="day-kr">총복습 — 어휘·문법 정리 및 약점 보완</div>
+        <div class="day-desc">系統整理 800 個核心詞彙與重要語法點，透過互動診斷測驗找出個人弱點，為隔天正式模擬考做最終準備。</div>
+        <div class="day-tags"><span class="day-tag">聽</span><span class="day-tag">讀</span><span class="day-tag">寫</span><span class="day-tag topik-tag">弱點補強</span></div>
+      </a>
+      <a class="day-card" href="day20.html">
+        <div class="day-num">Day 20 <span class="vocab-pill">完整模擬考</span></div>
+        <div class="day-title">TOPIK I 完整模擬考試</div>
+        <div class="day-kr">모의고사 — TOPIK I 최종 실전 모의시험</div>
+        <div class="day-desc">完整重現 TOPIK I 考試：聽力 30 題（40 分鐘）+ 閱讀 40 題（60 分鐘），自動評分並提供每題詳解與建議。</div>
+        <div class="day-tags"><span class="day-tag">聽</span><span class="day-tag">讀</span><span class="day-tag topik-tag">完整模擬考</span></div>
+      </a>
+    </div>
+  </div>
+
+</main>
+
+<footer>
+  <span>한국어</span> TOPIK I Preparation Course · 20 Days · 800+ Vocabulary · Web Speech API Pronunciation
+</footer>
+
+<script>
+  function testSpeak() {
+    if ('speechSynthesis' in window) {
+      const u = new SpeechSynthesisUtterance('안녕하세요');
+      u.lang = 'ko-KR';
+      u.rate = 0.85;
+      window.speechSynthesis.speak(u);
+    } else {
+      alert('您的瀏覽器不支援語音功能，建議使用 Chrome 或 Edge。');
+    }
+  }
+
+  function showPhase(phase, el) {
+    document.querySelectorAll('.level-tab').forEach(t => t.classList.remove('active'));
+    el.classList.add('active');
+    document.querySelectorAll('.phase').forEach(p => p.classList.remove('visible'));
+    if (phase === 'all') {
+      document.querySelectorAll('.phase').forEach(p => p.classList.add('visible'));
+    } else {
+      const target = document.querySelector(`.phase[data-phase="${phase}"]`);
+      if (target) target.classList.add('visible');
+    }
+  }
+</script>
+
+</body>
+</html>
