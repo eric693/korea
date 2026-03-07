@@ -1,0 +1,1297 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Day 14 — 場所與位置 · 韓文課程</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@300;400;700&family=Noto+Sans+KR:wght@300;400;500&family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Source+Serif+4:ital,wght@0,300;0,400;0,600;1,300;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#1a1a1a;--paper:#f5f0e8;--red:#c0392b;
+  --paper-dark:#e8e0d0;--paper-mid:#ede8dc;
+  --ink-light:#5a5450;--ink-faint:#9a918a;
+  --loc-above:#1a2e4a;
+  --loc-below:#3a1a1a;
+  --loc-front:#1a3a1a;
+  --loc-behind:#2a1a3a;
+  --loc-side:#3a2a10;
+  --loc-inside:#1a3a3a;
+  --loc-outside:#3a3a1a;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{background:var(--paper);color:var(--ink);font-family:'Source Serif 4','Noto Serif KR',serif;min-height:100vh;overflow-x:hidden;}
+body::before{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='400' height='400' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");pointer-events:none;z-index:0;}
+
+/* NAV */
+.topnav{background:var(--ink);padding:14px 5vw;display:flex;align-items:center;gap:16px;position:sticky;top:0;z-index:100;border-bottom:2px solid #333;}
+.back-link{color:#888;text-decoration:none;font-size:11px;letter-spacing:3px;text-transform:uppercase;transition:color .2s;}
+.back-link:hover{color:var(--red);}
+.nav-sep{color:#444;}
+.nav-day{color:var(--red);font-family:'Playfair Display',serif;font-size:13px;font-weight:700;letter-spacing:2px;}
+.nav-title{color:#aaa;font-size:13px;font-style:italic;margin-left:4px;}
+.nav-right{margin-left:auto;display:flex;gap:8px;align-items:center;}
+.nav-btn{color:#666;text-decoration:none;font-size:11px;letter-spacing:2px;text-transform:uppercase;padding:6px 14px;border:1px solid #444;transition:all .2s;}
+.nav-btn:hover{color:var(--paper);border-color:#888;}
+.voice-switcher{display:flex;align-items:center;border:1px solid #444;overflow:hidden;}
+.voice-btn{background:none;border:none;color:#666;font-family:'Source Serif 4',serif;font-size:11px;letter-spacing:2px;padding:6px 14px;cursor:pointer;transition:all .2s;border-right:1px solid #444;text-transform:uppercase;}
+.voice-btn:last-of-type{border-right:none;}
+.voice-btn:hover{background:#2a2a2a;color:#ccc;}
+.voice-btn.active{background:var(--red);color:white;}
+.voice-status{font-size:10px;letter-spacing:1px;color:#555;padding:0 10px;white-space:nowrap;font-style:italic;}
+
+/* HEADER */
+.day-header{background:var(--ink);padding:60px 5vw 50px;position:relative;overflow:hidden;}
+.day-header::after{content:'어디에';position:absolute;right:1vw;top:50%;transform:translateY(-50%);font-family:'Noto Serif KR',serif;font-size:clamp(40px,9vw,120px);font-weight:700;opacity:.05;line-height:1;pointer-events:none;color:var(--paper);white-space:nowrap;}
+.header-inner{max-width:1000px;margin:0 auto;position:relative;}
+.day-label{font-size:11px;letter-spacing:4px;text-transform:uppercase;color:var(--red);margin-bottom:16px;font-style:italic;}
+.day-h1{font-family:'Playfair Display',serif;font-size:clamp(32px,5vw,64px);font-weight:900;color:var(--paper);line-height:1;letter-spacing:-1px;margin-bottom:12px;}
+.day-h1 em{font-style:italic;color:var(--red);}
+.day-kr-title{font-family:'Noto Serif KR',serif;font-size:22px;font-weight:300;color:#888;margin-bottom:20px;letter-spacing:2px;}
+.day-meta{display:flex;gap:10px;flex-wrap:wrap;}
+.meta-pill{font-size:11px;letter-spacing:2px;text-transform:uppercase;padding:5px 14px;border:1px solid #444;color:#888;}
+.meta-pill.accent{border-color:var(--red);color:var(--red);}
+
+/* PROGRESS */
+.progress-bar{height:3px;background:#333;}
+.progress-fill{height:100%;background:var(--red);transition:width .5s ease;}
+
+/* LAYOUT */
+.page-body{max-width:1000px;margin:0 auto;padding:60px 5vw 100px;position:relative;z-index:1;}
+.module{margin-bottom:70px;animation:fadeUp .5s ease both;}
+.module:nth-child(1){animation-delay:.08s}.module:nth-child(2){animation-delay:.16s}
+.module:nth-child(3){animation-delay:.24s}.module:nth-child(4){animation-delay:.32s}
+.module:nth-child(5){animation-delay:.40s}
+.module-head{display:flex;align-items:baseline;gap:16px;margin-bottom:32px;padding-bottom:16px;border-bottom:2px solid var(--ink);}
+.module-num{font-family:'Playfair Display',serif;font-size:13px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--red);}
+.module-title{font-family:'Playfair Display',serif;font-size:24px;font-weight:700;}
+.module-sub{font-size:13px;color:var(--ink-faint);font-style:italic;margin-left:auto;}
+
+/* ── VISUAL ROOM SCENE ── */
+.room-scene{
+  border:2px solid var(--ink);background:var(--paper-mid);
+  padding:28px;margin-bottom:32px;
+  display:grid;grid-template-columns:1fr 1fr;gap:24px;
+}
+.room-title{grid-column:1/-1;font-family:'Playfair Display',serif;font-size:16px;font-weight:700;margin-bottom:4px;}
+.room-sub{grid-column:1/-1;font-size:13px;color:var(--ink-faint);font-style:italic;margin-bottom:18px;}
+.room-diagram{
+  background:white;border:2px solid var(--ink);
+  position:relative;height:280px;overflow:hidden;
+}
+/* Room elements */
+.room-el{position:absolute;display:flex;flex-direction:column;align-items:center;cursor:pointer;transition:opacity .15s;}
+.room-el:hover{opacity:.7;}
+.room-el .el-shape{border:2px solid var(--ink);background:var(--paper-dark);display:flex;align-items:center;justify-content:center;font-family:'Noto Serif KR',serif;font-weight:300;}
+.room-el .el-label{font-size:10px;letter-spacing:1px;margin-top:4px;text-transform:uppercase;color:var(--ink-faint);}
+/* furniture */
+.desk{top:20px;left:50%;transform:translateX(-50%);width:100px;height:50px;}
+.desk .el-shape{width:100px;height:50px;font-size:13px;background:#d4c8b8;}
+.chair{top:76px;left:50%;transform:translateX(-50%);width:38px;height:36px;}
+.chair .el-shape{width:38px;height:36px;font-size:11px;background:#c8bca8;border-radius:4px;}
+.cat{top:96px;left:72%;width:34px;height:28px;}
+.cat .el-shape{width:34px;height:28px;font-size:18px;background:none;border:none;}
+.bag{top:20px;left:10%;width:36px;height:36px;}
+.bag .el-shape{width:36px;height:36px;font-size:20px;background:none;border:none;}
+.book{top:22px;left:80%;width:28px;height:40px;}
+.book .el-shape{width:28px;height:40px;font-size:10px;background:#b8a898;writing-mode:vertical-rl;}
+.box{bottom:30px;left:12%;width:48px;height:40px;}
+.box .el-shape{width:48px;height:40px;font-size:11px;background:#c8bca8;}
+.flower{bottom:28px;right:12%;width:36px;height:48px;}
+.flower .el-shape{width:36px;height:48px;font-size:22px;background:none;border:none;}
+.floor-line{position:absolute;bottom:0;left:0;right:0;height:3px;background:var(--ink);}
+
+/* Location labels overlay */
+.loc-label{
+  position:absolute;font-size:11px;letter-spacing:1.5px;text-transform:uppercase;
+  padding:3px 8px;border:1px solid;font-weight:700;cursor:pointer;transition:opacity .15s;
+}
+.loc-label:hover{opacity:.7;}
+.loc-above{top:4px;left:50%;transform:translateX(-50%);border-color:#1a4a7a;color:#1a4a7a;background:#e8f0f8;}
+.loc-below{bottom:4px;left:50%;transform:translateX(-50%);border-color:#7a1a1a;color:#7a1a1a;background:#f5e8e8;}
+.loc-left{top:50%;transform:translateY(-50%);left:2px;border-color:#1a5a30;color:#1a5a30;background:#e8f5ee;}
+.loc-right{top:50%;transform:translateY(-50%);right:2px;border-color:#4a1a7a;color:#4a1a7a;background:#f0e8f8;}
+.loc-front{bottom:36px;left:50%;transform:translateX(-50%);border-color:#5a3a10;color:#5a3a10;background:#f5ece0;}
+
+/* location cards beside diagram */
+.loc-cards{display:flex;flex-direction:column;gap:8px;}
+.loc-card{
+  display:grid;grid-template-columns:44px 1fr auto;
+  border:1px solid var(--paper-dark);background:var(--paper);
+  cursor:pointer;transition:background .15s;
+}
+.loc-card:hover{background:var(--paper-dark);}
+.lc-icon{
+  display:flex;align-items:center;justify-content:center;
+  font-size:20px;border-right:1px solid var(--paper-dark);
+  background:var(--paper-mid);
+}
+.lc-body{padding:8px 12px;}
+.lc-kr{font-family:'Noto Serif KR',serif;font-size:20px;font-weight:300;display:block;line-height:1.3;}
+.lc-alt{font-size:11px;color:var(--ink-faint);font-style:italic;}
+.lc-zh{font-size:12px;color:var(--ink-light);font-weight:600;}
+.lc-play{display:flex;align-items:center;padding:0 10px;}
+.mini-play{background:none;border:1px solid var(--paper-dark);padding:4px 10px;font-size:10px;letter-spacing:1px;text-transform:uppercase;cursor:pointer;color:var(--ink-faint);transition:all .15s;font-family:'Source Serif 4',serif;}
+.mini-play:hover{background:var(--ink);color:var(--paper);border-color:var(--ink);}
+
+/* ── POSITION GRID (full 10 words) ── */
+.pos-grid{
+  display:grid;grid-template-columns:repeat(5,1fr);
+  gap:1px;background:var(--ink);border:2px solid var(--ink);margin-bottom:28px;
+}
+.pos-card{padding:20px 14px;cursor:pointer;transition:opacity .15s;background:var(--paper-mid);}
+.pos-card:hover{opacity:.8;}
+.pos-card:nth-child(odd){background:var(--paper);}
+.pc-icon{font-size:32px;display:block;margin-bottom:8px;line-height:1;}
+.pc-kr{font-family:'Noto Serif KR',serif;font-size:22px;font-weight:300;display:block;margin-bottom:3px;}
+.pc-alt{font-size:11px;color:var(--ink-faint);font-style:italic;display:block;margin-bottom:4px;}
+.pc-zh{font-size:13px;font-weight:600;color:var(--ink-light);}
+.pc-ex{font-family:'Noto Serif KR',serif;font-size:12px;font-weight:300;color:var(--ink-faint);margin-top:5px;line-height:1.5;}
+
+/* ── 있다/없다 BOX ── */
+.exist-box{border:2px solid var(--ink);margin-bottom:28px;overflow:hidden;}
+.eb-head{background:var(--ink);color:var(--paper);padding:14px 22px;font-size:11px;letter-spacing:3px;text-transform:uppercase;}
+.eb-head span{color:var(--red);}
+.eb-grid{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--paper-dark);}
+.eb-col{background:var(--paper);padding:22px 20px;}
+.eb-col-title{font-size:10px;letter-spacing:3px;text-transform:uppercase;margin-bottom:14px;}
+.eb-col.yes-col .eb-col-title{color:#1a5a30;}
+.eb-col.no-col  .eb-col-title{color:var(--red);}
+.eb-item{margin-bottom:16px;border-bottom:1px solid var(--paper-dark);padding-bottom:12px;}
+.eb-item:last-child{border-bottom:none;padding-bottom:0;margin-bottom:0;}
+.eb-kr{font-family:'Noto Serif KR',serif;font-size:21px;font-weight:300;cursor:pointer;transition:color .15s;display:inline-block;margin-bottom:3px;}
+.eb-kr:hover{color:var(--red);}
+.eb-rom{font-size:11px;color:var(--ink-faint);font-style:italic;margin-bottom:2px;}
+.eb-zh{font-size:13px;color:var(--ink-light);font-weight:600;}
+.eb-note{font-size:11px;color:var(--ink-faint);margin-top:2px;}
+
+/* ── LOCATION QUIZ GAME ── */
+.locgame-box{border:2px solid var(--ink);margin-bottom:28px;overflow:hidden;}
+.lg-head{background:var(--ink);color:var(--paper);padding:14px 22px;font-size:11px;letter-spacing:3px;text-transform:uppercase;display:flex;justify-content:space-between;}
+.lg-head span{color:var(--red);}
+.lg-body{padding:26px 22px;}
+.lg-scene{
+  background:var(--paper-mid);border:2px solid var(--paper-dark);
+  padding:20px;margin-bottom:20px;
+  display:grid;grid-template-columns:1fr auto;gap:20px;align-items:center;
+}
+.lg-desc{font-family:'Noto Serif KR',serif;font-size:28px;font-weight:300;line-height:1.6;cursor:pointer;transition:color .2s;}
+.lg-desc:hover{color:var(--red);}
+.lg-desc .blank{
+  display:inline-block;min-width:80px;height:36px;
+  border-bottom:3px solid var(--ink);vertical-align:bottom;
+  text-align:center;color:var(--red);font-weight:700;
+}
+.lg-zh{font-size:14px;color:var(--ink-light);margin-top:10px;line-height:1.7;}
+.lg-img{font-size:60px;text-align:center;line-height:1;}
+.lg-opts{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:14px;}
+.lg-opt{
+  background:none;border:2px solid var(--paper-dark);
+  padding:10px;font-family:'Noto Serif KR',serif;font-size:19px;font-weight:300;
+  cursor:pointer;color:var(--ink);transition:all .18s;text-align:center;
+}
+.lg-opt:hover:not(:disabled){background:var(--paper-dark);}
+.lg-opt:disabled{cursor:default;}
+.lg-opt.correct{background:#eafaf1;border-color:#27ae60;color:#1a6b3c;}
+.lg-opt.wrong{background:#fdecea;border-color:var(--red);color:#8b1a1a;}
+.lg-feedback{font-size:13px;min-height:20px;color:var(--ink-faint);font-style:italic;margin-bottom:14px;}
+.lg-nav{display:flex;gap:10px;}
+.lg-btn{background:none;border:1px solid var(--paper-dark);padding:8px 18px;font-family:'Source Serif 4',serif;font-size:11px;letter-spacing:2px;text-transform:uppercase;cursor:pointer;color:var(--ink-light);transition:all .15s;}
+.lg-btn:hover{background:var(--ink);color:var(--paper);border-color:var(--ink);}
+.lg-score{font-size:12px;color:var(--ink-faint);font-style:italic;}
+
+/* ── DIALOGUE ── */
+.dialogue-box{border:2px solid var(--ink);margin-bottom:24px;}
+.dialogue-header{background:var(--ink);color:var(--paper);padding:12px 20px;font-size:11px;letter-spacing:3px;text-transform:uppercase;display:flex;align-items:center;gap:12px;}
+.dh-label{color:var(--red);}
+.dh-desc{color:#888;font-style:italic;}
+.dialogue-line{display:grid;grid-template-columns:56px 1fr auto;border-bottom:1px solid var(--paper-dark);}
+.dialogue-line:last-child{border-bottom:none;}
+.dl-speaker{background:var(--paper-mid);border-right:1px solid var(--paper-dark);padding:16px 10px;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--ink-faint);text-align:center;}
+.sp-dot{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Noto Serif KR',serif;font-size:13px;font-weight:300;margin-bottom:4px;}
+.sp-dot.a{background:var(--ink);color:var(--paper);}
+.sp-dot.b{background:var(--red);color:white;}
+.dl-content{padding:14px 20px;}
+.dl-tag{font-size:9px;letter-spacing:2px;text-transform:uppercase;padding:2px 8px;margin-bottom:6px;display:inline-block;border:1px solid var(--paper-dark);color:var(--ink-faint);background:var(--paper-mid);}
+.dl-kr{font-family:'Noto Serif KR',serif;font-size:19px;font-weight:300;margin-bottom:4px;cursor:pointer;transition:color .2s;display:inline-block;line-height:1.7;}
+.dl-kr:hover{color:var(--red);}
+.dl-loc{font-weight:700;color:#1a4a7a;}
+.dl-rom{font-size:11px;color:var(--ink-faint);font-style:italic;margin-bottom:3px;}
+.dl-zh{font-size:13px;color:var(--ink-light);}
+.dl-play{padding:14px 14px;display:flex;align-items:flex-start;}
+.speak-btn{background:none;border:1px solid var(--paper-dark);padding:6px 14px;font-family:'Source Serif 4',serif;font-size:11px;letter-spacing:2px;text-transform:uppercase;cursor:pointer;color:var(--ink-light);transition:all .2s;white-space:nowrap;}
+.speak-btn:hover{background:var(--ink);color:var(--paper);border-color:var(--ink);}
+
+/* ── VOCAB ── */
+.vocab-intro{font-size:14px;color:var(--ink-light);line-height:1.7;margin-bottom:24px;font-style:italic;padding-left:16px;border-left:3px solid var(--red);}
+.vocab-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--paper-dark);border:2px solid var(--ink);margin-bottom:8px;}
+.vocab-item{background:var(--paper);padding:14px 16px;cursor:pointer;transition:background .15s;}
+.vocab-item:hover{background:var(--ink);}
+.vocab-item:hover .vi-kr,.vocab-item:hover .vi-zh,.vocab-item:hover .vi-rom{color:var(--paper);}
+.vocab-item:hover .vi-tag{color:var(--red);}
+.vi-kr{font-family:'Noto Serif KR',serif;font-size:20px;font-weight:300;display:block;margin-bottom:3px;transition:color .15s;line-height:1.4;}
+.vi-zh{font-size:13px;font-weight:600;margin-bottom:2px;transition:color .15s;}
+.vi-rom{font-size:11px;color:var(--ink-faint);font-style:italic;transition:color .15s;}
+.vi-tag{font-size:10px;letter-spacing:1px;text-transform:uppercase;margin-top:3px;transition:color .15s;color:var(--red);}
+.vocab-hint{font-size:11px;color:var(--ink-faint);text-align:right;font-style:italic;margin-bottom:30px;}
+
+/* ── READING ── */
+.reading-box{border:2px solid var(--ink);margin-bottom:24px;}
+.reading-header{background:var(--paper-dark);padding:14px 20px;font-size:11px;letter-spacing:3px;text-transform:uppercase;color:var(--ink-light);display:flex;justify-content:space-between;align-items:center;}
+.reading-body{padding:28px 24px;}
+.reading-text{font-family:'Noto Serif KR',serif;font-size:20px;font-weight:300;line-height:2.8;letter-spacing:1px;margin-bottom:18px;cursor:pointer;}
+.reading-text:hover{color:var(--red);}
+.r-loc{font-weight:700;color:#1a4a7a;}
+.r-exist{font-weight:700;color:#1a5a30;}
+.r-nexist{font-weight:700;color:#7a1a1a;}
+.reading-rom{font-size:12px;color:var(--ink-faint);font-style:italic;line-height:2.2;margin-bottom:14px;}
+.reading-zh{font-size:14px;color:var(--ink-light);line-height:2;padding-top:14px;border-top:1px solid var(--paper-dark);}
+
+/* ── WRITING ── */
+.writing-intro{font-size:14px;color:var(--ink-light);line-height:1.7;margin-bottom:24px;}
+.trace-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:14px;margin-bottom:30px;}
+.trace-card{border:1px solid var(--paper-dark);background:white;text-align:center;overflow:hidden;}
+.trace-top{background:var(--paper-mid);padding:10px;border-bottom:1px solid var(--paper-dark);font-family:'Noto Serif KR',serif;font-size:13px;font-weight:300;line-height:1.6;}
+.trace-canvas-wrap{position:relative;padding:10px;}
+canvas.trace-canvas{border:1px dashed var(--paper-dark);width:100%;height:88px;cursor:crosshair;touch-action:none;display:block;}
+.trace-guide{position:absolute;inset:10px;display:flex;align-items:center;justify-content:center;pointer-events:none;}
+.trace-guide-char{font-family:'Noto Serif KR',serif;font-size:38px;font-weight:300;color:rgba(200,190,180,.3);line-height:1;}
+.trace-actions{display:flex;gap:4px;padding:6px 10px;border-top:1px solid var(--paper-dark);background:var(--paper-mid);}
+.trace-btn{flex:1;background:none;border:1px solid var(--paper-dark);padding:5px;font-size:10px;letter-spacing:1px;text-transform:uppercase;cursor:pointer;color:var(--ink-light);transition:all .15s;}
+.trace-btn:hover{background:var(--ink);color:var(--paper);border-color:var(--ink);}
+
+/* ── RECORDER ── */
+.recorder-box{border:2px solid var(--paper-dark);padding:24px;margin-top:20px;background:var(--paper-mid);}
+.recorder-title{font-family:'Playfair Display',serif;font-size:16px;font-weight:700;margin-bottom:14px;}
+.recorder-controls{display:flex;gap:10px;align-items:center;flex-wrap:wrap;}
+.rec-btn{padding:10px 20px;border:none;font-family:'Source Serif 4',serif;font-size:12px;letter-spacing:2px;text-transform:uppercase;cursor:pointer;transition:all .2s;}
+.rec-btn.record{background:var(--red);color:white;}
+.rec-btn.record.recording{background:#8b0000;}
+.rec-btn.play-rec{background:var(--ink);color:var(--paper);}
+.rec-btn:disabled{opacity:.4;cursor:default;}
+.rec-status{font-size:12px;color:var(--ink-faint);font-style:italic;}
+
+/* ── QUIZ ── */
+.quiz-intro{font-size:14px;color:var(--ink-light);line-height:1.7;margin-bottom:28px;padding:16px 20px;background:var(--paper-mid);border-left:3px solid var(--ink);}
+.quiz-item{border:2px solid var(--paper-dark);margin-bottom:20px;}
+.quiz-item.correct{border-color:#27ae60;}
+.quiz-item.wrong{border-color:var(--red);}
+.quiz-q{padding:20px 22px 16px;background:var(--paper-mid);border-bottom:1px solid var(--paper-dark);}
+.quiz-num{font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--red);margin-bottom:8px;}
+.quiz-question{font-family:'Playfair Display',serif;font-size:17px;font-weight:700;line-height:1.4;}
+.quiz-kr{font-family:'Noto Serif KR',serif;font-size:24px;font-weight:300;margin:10px 0 0;display:inline-block;cursor:pointer;transition:color .2s;}
+.quiz-kr:hover{color:var(--red);}
+.quiz-options{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--paper-dark);}
+.quiz-opt{background:var(--paper);padding:16px 20px;cursor:pointer;font-size:14px;transition:background .15s;display:flex;align-items:center;gap:12px;border:none;width:100%;text-align:left;font-family:'Source Serif 4',serif;color:var(--ink);}
+.quiz-opt:hover:not(:disabled){background:var(--paper-dark);}
+.quiz-opt:disabled{cursor:default;}
+.quiz-opt.selected-correct{background:#eafaf1;}
+.quiz-opt.selected-wrong{background:#fdecea;}
+.quiz-opt.reveal-correct{background:#eafaf1;}
+.opt-letter{width:26px;height:26px;border:1px solid var(--paper-dark);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:600;flex-shrink:0;}
+.quiz-opt.selected-correct .opt-letter{background:#27ae60;color:white;border-color:#27ae60;}
+.quiz-opt.selected-wrong  .opt-letter{background:var(--red);color:white;border-color:var(--red);}
+.quiz-opt.reveal-correct  .opt-letter{background:#27ae60;color:white;border-color:#27ae60;}
+.quiz-opt-kr{font-family:'Noto Serif KR',serif;font-size:18px;font-weight:300;margin-right:6px;}
+.quiz-feedback{padding:14px 22px;font-size:13px;line-height:1.7;display:none;border-top:1px solid var(--paper-dark);}
+.quiz-item.correct .quiz-feedback{display:block;background:#eafaf1;color:#1a6b3c;}
+.quiz-item.wrong  .quiz-feedback{display:block;background:#fdecea;color:#8b1a1a;}
+.score-display{background:var(--ink);color:var(--paper);padding:24px 28px;display:none;align-items:center;gap:24px;margin-top:24px;}
+.score-display.show{display:flex;}
+.score-num{font-family:'Playfair Display',serif;font-size:48px;font-weight:900;color:var(--red);line-height:1;}
+.score-label strong{color:var(--paper);display:block;font-size:18px;margin-bottom:4px;}
+.score-label{font-size:13px;color:#aaa;line-height:1.6;}
+.retry-btn{margin-left:auto;background:none;border:1px solid #555;color:#888;padding:10px 20px;font-family:'Source Serif 4',serif;font-size:12px;letter-spacing:2px;text-transform:uppercase;cursor:pointer;transition:all .2s;}
+.retry-btn:hover{border-color:var(--paper);color:var(--paper);}
+
+/* BOTTOM NAV */
+.bottom-nav{background:var(--ink);padding:24px 5vw;display:flex;align-items:center;justify-content:space-between;position:relative;z-index:1;}
+.bnav-back{text-decoration:none;color:#666;font-size:12px;letter-spacing:2px;text-transform:uppercase;padding:10px 20px;border:1px solid #444;transition:all .2s;}
+.bnav-back:hover{color:var(--paper);border-color:#888;}
+.bnav-center{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#555;}
+.bnav-next{text-decoration:none;background:var(--red);color:white;font-size:12px;letter-spacing:2px;text-transform:uppercase;padding:12px 28px;transition:opacity .2s;}
+.bnav-next:hover{opacity:.85;}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:780px){
+  .room-scene{grid-template-columns:1fr;}
+  .room-diagram{height:220px;}
+  .pos-grid{grid-template-columns:repeat(3,1fr);}
+  .eb-grid{grid-template-columns:1fr;}
+  .lg-opts{grid-template-columns:repeat(2,1fr);}
+  .vocab-grid{grid-template-columns:1fr 1fr;}
+  .quiz-options{grid-template-columns:1fr;}
+  .dialogue-line{grid-template-columns:44px 1fr;}
+  .dl-play{display:none;}
+}
+@media(max-width:480px){
+  .pos-grid{grid-template-columns:repeat(2,1fr);}
+  .vocab-grid{grid-template-columns:1fr;}
+  .lg-scene{grid-template-columns:1fr;}
+  .lg-img{display:none;}
+}
+</style>
+</head>
+<body>
+
+<nav class="topnav">
+  <a class="back-link" href="index.html">課程首頁</a>
+  <span class="nav-sep">/</span>
+  <span class="nav-day">Day 14</span>
+  <span class="nav-title">— 場所與位置</span>
+  <div class="nav-right">
+    <div class="voice-switcher">
+      <button class="voice-btn active" id="btnFemale" onclick="setGender('female')">女聲</button>
+      <button class="voice-btn" id="btnMale" onclick="setGender('male')">男聲</button>
+      <span class="voice-status" id="voiceStatus">載入中...</span>
+    </div>
+    <a class="nav-btn" href="day13.html">Day 13</a>
+    <a class="nav-btn" href="day15.html">Day 15</a>
+  </div>
+</nav>
+
+<header class="day-header">
+  <div class="header-inner">
+    <div class="day-label">Day 14 · Vocabulary · TOPIK I Preparation</div>
+    <h1 class="day-h1">場所<em>與位置</em></h1>
+    <div class="day-kr-title">위·아래·앞·뒤·옆·안·밖·사이 + 있다/없다</div>
+    <div class="day-meta">
+      <span class="meta-pill accent">詞彙 30 個</span>
+      <span class="meta-pill">聽</span><span class="meta-pill">說</span>
+      <span class="meta-pill">讀</span><span class="meta-pill">寫</span>
+      <span class="meta-pill accent">位置詞10個</span>
+      <span class="meta-pill accent">位置遊戲</span>
+    </div>
+  </div>
+</header>
+<div class="progress-bar"><div class="progress-fill" id="progressFill" style="width:70%"></div></div>
+
+<main class="page-body">
+
+<!-- ══════════════════════════════
+     MODULE 1 · 聽
+════════════════════════════════ -->
+<section class="module">
+  <div class="module-head">
+    <span class="module-num">01</span>
+    <span class="module-title">聽 — 位置詞與있다/없다</span>
+    <span class="module-sub">10大位置詞 · 存在動詞 · 助詞搭配</span>
+  </div>
+
+  <p style="font-size:14px;color:var(--ink-light);line-height:1.8;margin-bottom:28px;padding-left:16px;border-left:3px solid var(--red)">
+    位置詞（위치명사）是 TOPIK I 閱讀「地圖/平面圖」題和聽力「場所描述」題的必考詞彙。核心公式：
+    <strong>사물/장소 + 에 + 있어요/없어요</strong>（某物在某處/不在某處）。位置詞後方接助詞
+    <strong>에</strong>（靜態位置）或 <strong>에서</strong>（動作發生的場所）。
+  </p>
+
+  <!-- 視覺化房間場景 -->
+  <div class="room-scene">
+    <div class="room-title">방 안 물건 찾기（找找房間裡的東西）</div>
+    <div class="room-sub">點擊位置標籤收聽發音，觀察物品與位置詞的對應關係</div>
+
+    <div class="room-diagram">
+      <!-- furniture -->
+      <div class="room-el desk" onclick="speak('책상')">
+        <div class="el-shape">책상</div>
+        <span class="el-label">桌子</span>
+      </div>
+      <div class="room-el chair" onclick="speak('의자')">
+        <div class="el-shape">의자</div>
+      </div>
+      <div class="room-el cat" onclick="speak('고양이가 책상 위에 있어요')">
+        <div class="el-shape">고양이</div>
+        <span class="el-label">고양이</span>
+      </div>
+      <div class="room-el bag" onclick="speak('가방이 의자 옆에 있어요')">
+        <div class="el-shape">가방</div>
+        <span class="el-label">가방</span>
+      </div>
+      <div class="room-el book" onclick="speak('책이 책상 위에 있어요')">
+        <div class="el-shape">책</div>
+      </div>
+      <div class="room-el box" onclick="speak('상자가 책상 아래에 있어요')">
+        <div class="el-shape">상자</div>
+        <span class="el-label">상자</span>
+      </div>
+      <div class="room-el flower" onclick="speak('꽃이 창문 앞에 있어요')">
+        <div class="el-shape">꽃</div>
+        <span class="el-label">꽃</span>
+      </div>
+      <!-- location labels -->
+      <div class="loc-label loc-above" onclick="speak('위에')">위에</div>
+      <div class="loc-label loc-below" onclick="speak('아래에')">아래에</div>
+      <div class="loc-label loc-left"  onclick="speak('왼쪽에')">왼쪽</div>
+      <div class="loc-label loc-right" onclick="speak('오른쪽에')">오른쪽</div>
+      <div class="floor-line"></div>
+    </div>
+
+    <div class="loc-cards">
+      <div class="loc-card" onclick="speak('고양이가 책상 위에 있어요')">
+        <div class="lc-icon">고양이</div>
+        <div class="lc-body">
+          <span class="lc-kr">책상 위에 있어요</span>
+          <span class="lc-alt">책상 위에 있어요</span>
+          <span class="lc-zh">在桌子上面</span>
+        </div>
+        <div class="lc-play"><button class="mini-play" onclick="event.stopPropagation();speak('고양이가 책상 위에 있어요')">▶</button></div>
+      </div>
+      <div class="loc-card" onclick="speak('상자가 책상 아래에 있어요')">
+        <div class="lc-icon">상자</div>
+        <div class="lc-body">
+          <span class="lc-kr">책상 아래에 있어요</span>
+          <span class="lc-alt">책상 아래에</span>
+          <span class="lc-zh">在桌子下面</span>
+        </div>
+        <div class="lc-play"><button class="mini-play" onclick="event.stopPropagation();speak('상자가 책상 아래에 있어요')">▶</button></div>
+      </div>
+      <div class="loc-card" onclick="speak('가방이 의자 옆에 있어요')">
+        <div class="lc-icon">가방</div>
+        <div class="lc-body">
+          <span class="lc-kr">의자 옆에 있어요</span>
+          <span class="lc-alt">옆에 = 旁邊</span>
+          <span class="lc-zh">在椅子旁邊</span>
+        </div>
+        <div class="lc-play"><button class="mini-play" onclick="event.stopPropagation();speak('가방이 의자 옆에 있어요')">▶</button></div>
+      </div>
+      <div class="loc-card" onclick="speak('꽃이 창문 앞에 있어요')">
+        <div class="lc-icon">꽃</div>
+        <div class="lc-body">
+          <span class="lc-kr">창문 앞에 있어요</span>
+          <span class="lc-alt">앞에 = 前面</span>
+          <span class="lc-zh">在窗戶前面</span>
+        </div>
+        <div class="lc-play"><button class="mini-play" onclick="event.stopPropagation();speak('꽃이 창문 앞에 있어요')">▶</button></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 10大位置詞全覽 -->
+  <div class="pos-grid">
+    <div class="pos-card" onclick="speak('위에 있어요')">
+      <span class="pc-icon">↑</span>
+      <span class="pc-kr">위</span>
+      <span class="pc-alt">위에 / 위쪽</span>
+      <div class="pc-zh">上面</div>
+      <div class="pc-ex">책상 위에<br>在桌子上面</div>
+    </div>
+    <div class="pos-card" onclick="speak('아래에 있어요')">
+      <span class="pc-icon">↓</span>
+      <span class="pc-kr">아래</span>
+      <span class="pc-alt">아래에 / 밑에</span>
+      <div class="pc-zh">下面</div>
+      <div class="pc-ex">의자 아래에<br>在椅子下面</div>
+    </div>
+    <div class="pos-card" onclick="speak('앞에 있어요')">
+      <span class="pc-icon">↑</span>
+      <span class="pc-kr">앞</span>
+      <span class="pc-alt">앞에 / 앞쪽</span>
+      <div class="pc-zh">前面</div>
+      <div class="pc-ex">학교 앞에<br>在學校前面</div>
+    </div>
+    <div class="pos-card" onclick="speak('뒤에 있어요')">
+      <span class="pc-icon">↓</span>
+      <span class="pc-kr">뒤</span>
+      <span class="pc-alt">뒤에 / 뒤쪽</span>
+      <div class="pc-zh">後面</div>
+      <div class="pc-ex">문 뒤에<br>在門後面</div>
+    </div>
+    <div class="pos-card" onclick="speak('옆에 있어요')">
+      <span class="pc-icon">↔</span>
+      <span class="pc-kr">옆</span>
+      <span class="pc-alt">옆에 / 곁에</span>
+      <div class="pc-zh">旁邊</div>
+      <div class="pc-ex">은행 옆에<br>在銀行旁邊</div>
+    </div>
+    <div class="pos-card" onclick="speak('안에 있어요')">
+      <span class="pc-icon">안</span>
+      <span class="pc-kr">안</span>
+      <span class="pc-alt">안에 / 속에</span>
+      <div class="pc-zh">裡面</div>
+      <div class="pc-ex">가방 안에<br>在包包裡面</div>
+    </div>
+    <div class="pos-card" onclick="speak('밖에 있어요')">
+      <span class="pc-icon">밖</span>
+      <span class="pc-kr">밖</span>
+      <span class="pc-alt">밖에 / 바깥에</span>
+      <div class="pc-zh">外面</div>
+      <div class="pc-ex">집 밖에<br>在家外面</div>
+    </div>
+    <div class="pos-card" onclick="speak('사이에 있어요')">
+      <span class="pc-icon">↕</span>
+      <span class="pc-kr">사이</span>
+      <span class="pc-alt">사이에 / 중간에</span>
+      <div class="pc-zh">之間</div>
+      <div class="pc-ex">은행과 학교 사이에<br>在銀行和學校之間</div>
+    </div>
+    <div class="pos-card" onclick="speak('왼쪽에 있어요')">
+      <span class="pc-icon">←</span>
+      <span class="pc-kr">왼쪽</span>
+      <span class="pc-alt">왼쪽에 / 좌측에</span>
+      <div class="pc-zh">左邊</div>
+      <div class="pc-ex">문 왼쪽에<br>在門的左邊</div>
+    </div>
+    <div class="pos-card" onclick="speak('오른쪽에 있어요')">
+      <span class="pc-icon">→</span>
+      <span class="pc-kr">오른쪽</span>
+      <span class="pc-alt">오른쪽에 / 우측에</span>
+      <div class="pc-zh">右邊</div>
+      <div class="pc-ex">계단 오른쪽에<br>在樓梯右邊</div>
+    </div>
+  </div>
+
+  <!-- 있다/없다 -->
+  <div class="exist-box">
+    <div class="eb-head">있다 vs 없다 — 存在動詞的四種用法 <span>TOPIK 必考</span></div>
+    <div class="eb-grid">
+      <div class="eb-col yes-col">
+        <div class="eb-col-title">있어요（有·在）</div>
+        <div class="eb-item">
+          <div class="eb-kr" onclick="speak('고양이가 있어요')">고양이가 있어요.</div>
+          <div class="eb-rom">go-yang-i-ga i-sseo-yo.</div>
+          <div class="eb-zh">有貓。（有/存在）</div>
+          <div class="eb-note">→ 존재 유무（有無）</div>
+        </div>
+        <div class="eb-item">
+          <div class="eb-kr" onclick="speak('책상 위에 있어요')">책상 위에 있어요.</div>
+          <div class="eb-rom">chaek-sang wi-e i-sseo-yo.</div>
+          <div class="eb-zh">在桌子上面。（位置）</div>
+          <div class="eb-note">→ 위치 표현（位置表達）</div>
+        </div>
+        <div class="eb-item">
+          <div class="eb-kr" onclick="speak('시간이 있어요?')">시간이 있어요?</div>
+          <div class="eb-rom">si-ga-ni i-sseo-yo?</div>
+          <div class="eb-zh">有時間嗎？（擁有）</div>
+          <div class="eb-note">→ 소유（所有/擁有）</div>
+        </div>
+        <div class="eb-item">
+          <div class="eb-kr" onclick="speak('재미있어요')">재미있어요.</div>
+          <div class="eb-rom">jae-mi-i-sseo-yo.</div>
+          <div class="eb-zh">很有趣。（複合詞）</div>
+          <div class="eb-note">→ 재미+있다 複合形容詞</div>
+        </div>
+      </div>
+      <div class="eb-col no-col">
+        <div class="eb-col-title">없어요（沒有·不在）</div>
+        <div class="eb-item">
+          <div class="eb-kr" onclick="speak('고양이가 없어요')">고양이가 없어요.</div>
+          <div class="eb-rom">go-yang-i-ga eop-seo-yo.</div>
+          <div class="eb-zh">沒有貓。（不存在）</div>
+          <div class="eb-note">→ 존재 부재（不存在）</div>
+        </div>
+        <div class="eb-item">
+          <div class="eb-kr" onclick="speak('여기에 없어요')">여기에 없어요.</div>
+          <div class="eb-rom">yeo-gi-e eop-seo-yo.</div>
+          <div class="eb-zh">不在這裡。（不在）</div>
+          <div class="eb-note">→ 위치 부재（不在該處）</div>
+        </div>
+        <div class="eb-item">
+          <div class="eb-kr" onclick="speak('돈이 없어요')">돈이 없어요.</div>
+          <div class="eb-rom">do-ni eop-seo-yo.</div>
+          <div class="eb-zh">沒有錢。（不擁有）</div>
+          <div class="eb-note">→ 비소유（不擁有）</div>
+        </div>
+        <div class="eb-item">
+          <div class="eb-kr" onclick="speak('재미없어요')">재미없어요.</div>
+          <div class="eb-rom">jae-mi-eop-seo-yo.</div>
+          <div class="eb-zh">沒趣味。（複合詞）</div>
+          <div class="eb-note">→ 재미+없다 複合形容詞</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════
+     MODULE 2 · 說
+════════════════════════════════ -->
+<section class="module">
+  <div class="module-head">
+    <span class="module-num">02</span>
+    <span class="module-title">說 — 位置問答對話與互動遊戲</span>
+    <span class="module-sub">咖啡廳找人對話 + 位置詞填空遊戲</span>
+  </div>
+
+  <div class="dialogue-box">
+    <div class="dialogue-header">
+      <span class="dh-label">情境</span>
+      <span class="dh-desc">在咖啡廳，互相描述位置，找到朋友</span>
+    </div>
+    <div class="dialogue-body">
+      <div class="dialogue-line">
+        <div class="dl-speaker"><div class="sp-dot a">A</div>민준</div>
+        <div class="dl-content">
+          <span class="dl-tag">위치 확인</span>
+          <div class="dl-kr" onclick="speak('어디에 있어요? 카페 안에 있어요?')">어디에 있어요? 카페 <span class="dl-loc">안에</span> 있어요?</div>
+          <div class="dl-rom">eo-di-e i-sseo-yo? ka-pe a-ne i-sseo-yo?</div>
+          <div class="dl-zh">你在哪裡？在咖啡廳裡面嗎？</div>
+        </div>
+        <div class="dl-play"><button class="speak-btn" onclick="speak('어디에 있어요? 카페 안에 있어요?')">播放</button></div>
+      </div>
+      <div class="dialogue-line">
+        <div class="dl-speaker"><div class="sp-dot b">B</div>나나</div>
+        <div class="dl-content">
+          <span class="dl-tag">위치 설명</span>
+          <div class="dl-kr" onclick="speak('네, 카페 안에 있어요. 계산대 옆에 창문 앞에 앉았어요.')">네, 카페 <span class="dl-loc">안에</span> 있어요. 계산대 <span class="dl-loc">옆에</span> 창문 <span class="dl-loc">앞에</span> 앉았어요.</div>
+          <div class="dl-rom">ne, ka-pe a-ne i-sseo-yo. gye-san-dae yeo-pe chang-mun a-pe an-ja-sseo-yo.</div>
+          <div class="dl-zh">是的，在咖啡廳裡面。坐在收銀台旁邊、窗戶前面。</div>
+        </div>
+        <div class="dl-play"><button class="speak-btn" onclick="speak('네, 카페 안에 있어요. 계산대 옆에 창문 앞에 앉았어요.')">播放</button></div>
+      </div>
+      <div class="dialogue-line">
+        <div class="dl-speaker"><div class="sp-dot a">A</div>민준</div>
+        <div class="dl-content">
+          <span class="dl-tag">위치 질문</span>
+          <div class="dl-kr" onclick="speak('입구는 어디에 있어요? 건물 왼쪽에 있어요?')">입구는 어디에 있어요? 건물 <span class="dl-loc">왼쪽에</span> 있어요?</div>
+          <div class="dl-rom">ip-gu-neun eo-di-e i-sseo-yo? geon-mul oen-jjo-ge i-sseo-yo?</div>
+          <div class="dl-zh">入口在哪裡？在建築物左邊嗎？</div>
+        </div>
+        <div class="dl-play"><button class="speak-btn" onclick="speak('입구는 어디에 있어요? 건물 왼쪽에 있어요?')">播放</button></div>
+      </div>
+      <div class="dialogue-line">
+        <div class="dl-speaker"><div class="sp-dot b">B</div>나나</div>
+        <div class="dl-content">
+          <span class="dl-tag">방향 안내</span>
+          <div class="dl-kr" onclick="speak('아니요, 오른쪽이에요. 편의점 옆에 있어요. 계단 바로 앞이에요.')">아니요, <span class="dl-loc">오른쪽</span>이에요. 편의점 <span class="dl-loc">옆에</span> 있어요. 계단 바로 <span class="dl-loc">앞</span>이에요.</div>
+          <div class="dl-rom">a-ni-yo, o-reun-jjo-gi-e-yo. pyeo-ni-jeom yeo-pe i-sseo-yo. gye-dan ba-ro a-pi-e-yo.</div>
+          <div class="dl-zh">不，是右邊。在便利商店旁邊。就在樓梯正前方。</div>
+        </div>
+        <div class="dl-play"><button class="speak-btn" onclick="speak('아니요, 오른쪽이에요. 편의점 옆에 있어요. 계단 바로 앞이에요.')">播放</button></div>
+      </div>
+      <div class="dialogue-line">
+        <div class="dl-speaker"><div class="sp-dot a">A</div>민준</div>
+        <div class="dl-content">
+          <span class="dl-tag">확인 질문</span>
+          <div class="dl-kr" onclick="speak('지하철역은 카페 근처에 있어요?')">지하철역은 카페 <span class="dl-loc">근처에</span> 있어요?</div>
+          <div class="dl-rom">ji-ha-cheol-yeok-eun ka-pe geun-cheo-e i-sseo-yo?</div>
+          <div class="dl-zh">地鐵站在咖啡廳附近嗎？</div>
+        </div>
+        <div class="dl-play"><button class="speak-btn" onclick="speak('지하철역은 카페 근처에 있어요?')">播放</button></div>
+      </div>
+      <div class="dialogue-line">
+        <div class="dl-speaker"><div class="sp-dot b">B</div>나나</div>
+        <div class="dl-content">
+          <span class="dl-tag">위치 확인</span>
+          <div class="dl-kr" onclick="speak('네, 카페 바로 뒤에 역이 있어요! 걸어서 2분이에요.')">네, 카페 바로 <span class="dl-loc">뒤에</span> 역이 있어요! 걸어서 2분이에요.</div>
+          <div class="dl-rom">ne, ka-pe ba-ro dwi-e yeok-i i-sseo-yo! geo-reo-seo i-bu-ni-e-yo.</div>
+          <div class="dl-zh">是的，在咖啡廳正後方有車站！走路兩分鐘。</div>
+        </div>
+        <div class="dl-play"><button class="speak-btn" onclick="speak('네, 카페 바로 뒤에 역이 있어요! 걸어서 2분이에요.')">播放</button></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 位置詞遊戲 -->
+  <div class="locgame-box">
+    <div class="lg-head">
+      <div>位置詞填空遊戲 — 看圖選出正確位置詞</div>
+      <span id="lg-count">1 / 10</span>
+    </div>
+    <div class="lg-body">
+      <div class="lg-scene">
+        <div>
+          <div class="lg-desc" id="lg-desc" onclick="speakLgDesc()">
+            고양이가 소파 <span class="blank" id="lg-blank">　　</span>에 있어요.
+          </div>
+          <div class="lg-zh" id="lg-zh">貓在沙發＿＿。</div>
+        </div>
+        <div class="lg-img" id="lg-img">고양이/소파</div>
+      </div>
+      <div class="lg-opts" id="lg-opts"></div>
+      <div class="lg-feedback" id="lg-feedback">選擇位置詞完成句子</div>
+      <div class="lg-nav">
+        <button class="lg-btn" onclick="nextLg()">下一題</button>
+        <button class="lg-btn" onclick="speakLgDesc()">朗讀問題</button>
+        <span class="lg-score" id="lg-score">得分：0 / 0</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="recorder-box">
+    <div class="recorder-title">位置描述跟讀練習</div>
+    <p style="font-size:13px;color:var(--ink-light);margin-bottom:16px;line-height:1.7">播放示範後跟讀位置描述句，感受助詞「에」的自然語流，以及「위/아래/앞/뒤/옆/안/밖」七個核心位置詞的發音節奏。</p>
+    <div class="recorder-controls">
+      <button class="rec-btn record" id="recBtn" onclick="toggleRecord()">開始錄音</button>
+      <button class="rec-btn play-rec" id="playRecBtn" onclick="playRecording()" disabled>播放錄音</button>
+      <button class="speak-btn" onclick="speak('책이 책상 위에 있어요. 가방이 의자 옆에 있어요. 고양이가 소파 아래에 있어요.')">播放示範</button>
+      <span class="rec-status" id="recStatus">尚未錄音</span>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════
+     MODULE 3 · 讀
+════════════════════════════════ -->
+<section class="module">
+  <div class="module-head">
+    <span class="module-num">03</span>
+    <span class="module-title">讀 — 場所與位置詞彙 30 個</span>
+    <span class="module-sub">位置詞 · 場所名詞 · 있다/없다複合詞</span>
+  </div>
+
+  <p class="vocab-intro">
+    以下 30 個詞彙涵蓋核心位置詞、生活場所名詞（가게/역/학교/카페 等），以及重要的있다/없다複合詞。TOPIK I 閱讀中，能快速識別位置助詞與位置詞的搭配，是解答地圖題的關鍵。
+  </p>
+
+  <div class="vocab-grid">
+    <div class="vocab-item" onclick="speak('위에')">
+      <span class="vi-kr">위 / 위에</span><div class="vi-zh">上面 / 在上面</div>
+      <div class="vi-rom">wi / wi-e</div><div class="vi-tag">위치명사</div>
+    </div>
+    <div class="vocab-item" onclick="speak('아래에')">
+      <span class="vi-kr">아래 / 밑</span><div class="vi-zh">下面</div>
+      <div class="vi-rom">a-rae / mit</div><div class="vi-tag">위치명사</div>
+    </div>
+    <div class="vocab-item" onclick="speak('앞에')">
+      <span class="vi-kr">앞 / 앞에</span><div class="vi-zh">前面 / 在前面</div>
+      <div class="vi-rom">ap / a-pe</div><div class="vi-tag">위치명사</div>
+    </div>
+    <div class="vocab-item" onclick="speak('뒤에')">
+      <span class="vi-kr">뒤 / 뒤에</span><div class="vi-zh">後面 / 在後面</div>
+      <div class="vi-rom">dwi / dwi-e</div><div class="vi-tag">위치명사</div>
+    </div>
+    <div class="vocab-item" onclick="speak('옆에')">
+      <span class="vi-kr">옆 / 옆에</span><div class="vi-zh">旁邊 / 在旁邊</div>
+      <div class="vi-rom">yeop / yeo-pe</div><div class="vi-tag">위치명사</div>
+    </div>
+    <div class="vocab-item" onclick="speak('안에')">
+      <span class="vi-kr">안 / 안에</span><div class="vi-zh">裡面 / 在裡面</div>
+      <div class="vi-rom">an / a-ne</div><div class="vi-tag">위치명사</div>
+    </div>
+    <div class="vocab-item" onclick="speak('밖에')">
+      <span class="vi-kr">밖 / 밖에</span><div class="vi-zh">外面 / 在外面</div>
+      <div class="vi-rom">bak / ba-ke</div><div class="vi-tag">위치명사</div>
+    </div>
+    <div class="vocab-item" onclick="speak('사이에')">
+      <span class="vi-kr">사이 / 사이에</span><div class="vi-zh">之間 / 在之間</div>
+      <div class="vi-rom">sa-i / sa-i-e</div><div class="vi-tag">위치명사</div>
+    </div>
+    <div class="vocab-item" onclick="speak('왼쪽에')">
+      <span class="vi-kr">왼쪽</span><div class="vi-zh">左邊</div>
+      <div class="vi-rom">oen-jjok</div><div class="vi-tag">방향</div>
+    </div>
+    <div class="vocab-item" onclick="speak('오른쪽에')">
+      <span class="vi-kr">오른쪽</span><div class="vi-zh">右邊</div>
+      <div class="vi-rom">o-reun-jjok</div><div class="vi-tag">방향</div>
+    </div>
+    <div class="vocab-item" onclick="speak('근처에')">
+      <span class="vi-kr">근처</span><div class="vi-zh">附近</div>
+      <div class="vi-rom">geun-cheo</div><div class="vi-tag">위치명사</div>
+    </div>
+    <div class="vocab-item" onclick="speak('맞은편에')">
+      <span class="vi-kr">맞은편</span><div class="vi-zh">對面</div>
+      <div class="vi-rom">ma-jeun-pyeon</div><div class="vi-tag">위치명사</div>
+    </div>
+    <div class="vocab-item" onclick="speak('있어요')">
+      <span class="vi-kr">있어요</span><div class="vi-zh">有 / 在（現在）</div>
+      <div class="vi-rom">i-sseo-yo</div><div class="vi-tag">존재동사</div>
+    </div>
+    <div class="vocab-item" onclick="speak('없어요')">
+      <span class="vi-kr">없어요</span><div class="vi-zh">沒有 / 不在</div>
+      <div class="vi-rom">eop-seo-yo</div><div class="vi-tag">존재동사</div>
+    </div>
+    <div class="vocab-item" onclick="speak('있었어요')">
+      <span class="vi-kr">있었어요</span><div class="vi-zh">有了 / 曾經在</div>
+      <div class="vi-rom">i-sseo-sseo-yo</div><div class="vi-tag">존재동사 과거</div>
+    </div>
+    <div class="vocab-item" onclick="speak('재미있어요')">
+      <span class="vi-kr">재미있어요</span><div class="vi-zh">有趣</div>
+      <div class="vi-rom">jae-mi-i-sseo-yo</div><div class="vi-tag">복합형용사</div>
+    </div>
+    <div class="vocab-item" onclick="speak('맛있어요')">
+      <span class="vi-kr">맛있어요</span><div class="vi-zh">好吃</div>
+      <div class="vi-rom">ma-si-sseo-yo</div><div class="vi-tag">복합형용사</div>
+    </div>
+    <div class="vocab-item" onclick="speak('재미없어요')">
+      <span class="vi-kr">재미없어요</span><div class="vi-zh">無聊</div>
+      <div class="vi-rom">jae-mi-eop-seo-yo</div><div class="vi-tag">복합형용사</div>
+    </div>
+    <div class="vocab-item" onclick="speak('맛없어요')">
+      <span class="vi-kr">맛없어요</span><div class="vi-zh">難吃</div>
+      <div class="vi-rom">ma-deop-seo-yo</div><div class="vi-tag">복합형용사</div>
+    </div>
+    <div class="vocab-item" onclick="speak('편의점')">
+      <span class="vi-kr">편의점</span><div class="vi-zh">便利商店</div>
+      <div class="vi-rom">pyeo-ni-jeom</div><div class="vi-tag">장소</div>
+    </div>
+    <div class="vocab-item" onclick="speak('약국')">
+      <span class="vi-kr">약국</span><div class="vi-zh">藥局</div>
+      <div class="vi-rom">yak-guk</div><div class="vi-tag">장소</div>
+    </div>
+    <div class="vocab-item" onclick="speak('은행')">
+      <span class="vi-kr">은행</span><div class="vi-zh">銀行</div>
+      <div class="vi-rom">eun-haeng</div><div class="vi-tag">장소</div>
+    </div>
+    <div class="vocab-item" onclick="speak('우체국')">
+      <span class="vi-kr">우체국</span><div class="vi-zh">郵局</div>
+      <div class="vi-rom">u-che-guk</div><div class="vi-tag">장소</div>
+    </div>
+    <div class="vocab-item" onclick="speak('병원')">
+      <span class="vi-kr">병원</span><div class="vi-zh">醫院</div>
+      <div class="vi-rom">byeong-won</div><div class="vi-tag">장소</div>
+    </div>
+    <div class="vocab-item" onclick="speak('도서관')">
+      <span class="vi-kr">도서관</span><div class="vi-zh">圖書館</div>
+      <div class="vi-rom">do-seo-gwan</div><div class="vi-tag">장소</div>
+    </div>
+    <div class="vocab-item" onclick="speak('지하철역')">
+      <span class="vi-kr">지하철역</span><div class="vi-zh">地鐵站</div>
+      <div class="vi-rom">ji-ha-cheol-yeok</div><div class="vi-tag">장소</div>
+    </div>
+    <div class="vocab-item" onclick="speak('버스 정류장')">
+      <span class="vi-kr">버스 정류장</span><div class="vi-zh">公車站</div>
+      <div class="vi-rom">beo-seu jeong-nyu-jang</div><div class="vi-tag">장소</div>
+    </div>
+    <div class="vocab-item" onclick="speak('바로 앞에')">
+      <span class="vi-kr">바로 앞에</span><div class="vi-zh">就在正前方</div>
+      <div class="vi-rom">ba-ro a-pe</div><div class="vi-tag">강조 위치</div>
+    </div>
+    <div class="vocab-item" onclick="speak('여기')">
+      <span class="vi-kr">여기 / 저기 / 거기</span><div class="vi-zh">這裡/那裡/那邊</div>
+      <div class="vi-rom">yeo-gi / jeo-gi / geo-gi</div><div class="vi-tag">지시 위치</div>
+    </div>
+    <div class="vocab-item" onclick="speak('어디에 있어요')">
+      <span class="vi-kr">어디에 있어요?</span><div class="vi-zh">在哪裡？</div>
+      <div class="vi-rom">eo-di-e i-sseo-yo?</div><div class="vi-tag">핵심 질문</div>
+    </div>
+  </div>
+  <p class="vocab-hint">共 30 個詞彙 · 位置詞 + 存在動詞 + 複合形容詞 + 場所名詞 · TOPIK 地圖題必備</p>
+
+  <div class="reading-box">
+    <div class="reading-header">
+      <span>閱讀練習 — 學校平面圖說明（TOPIK 閱讀題型）</span>
+      <button class="speak-btn" onclick="speak('우리 학교를 소개할게요. 학교 정문으로 들어오면 왼쪽에 도서관이 있어요. 도서관 바로 옆에는 학생 식당이 있어요. 정문 오른쪽에는 체육관이 있고, 체육관 뒤에 주차장이 있어요. 교무실은 본관 2층에 있어요. 학교 안에 편의점도 있어요. 지하철역은 학교 정문 바로 앞에 있어서 정말 편해요!')">播放全文</button>
+    </div>
+    <div class="reading-body">
+      <div class="reading-text" onclick="speak('우리 학교를 소개할게요. 학교 정문으로 들어오면 왼쪽에 도서관이 있어요. 도서관 바로 옆에는 학생 식당이 있어요. 정문 오른쪽에는 체육관이 있고, 체육관 뒤에 주차장이 있어요. 교무실은 본관 2층에 있어요. 학교 안에 편의점도 있어요. 지하철역은 학교 정문 바로 앞에 있어서 정말 편해요!')">
+        우리 학교를 소개할게요.<br>
+        학교 정문으로 들어오면 <span class="r-loc">왼쪽에</span> 도서관이 <span class="r-exist">있어요</span>.<br>
+        도서관 바로 <span class="r-loc">옆에는</span> 학생 식당이 <span class="r-exist">있어요</span>.<br>
+        정문 <span class="r-loc">오른쪽에는</span> 체육관이 있고, 체육관 <span class="r-loc">뒤에</span> 주차장이 <span class="r-exist">있어요</span>.<br>
+        교무실은 본관 2층에 <span class="r-exist">있어요</span>.<br>
+        학교 <span class="r-loc">안에</span> 편의점도 <span class="r-exist">있어요</span>.<br>
+        지하철역은 학교 정문 바로 <span class="r-loc">앞에</span> 있어서 정말 편해요!
+      </div>
+      <div class="reading-rom">
+        u-ri hak-gyo-reul so-gae-hal-ge-yo.<br>
+        hak-gyo jeong-mu-neu-ro deu-reo-o-myeon oen-jjo-ge do-seo-gwa-ni i-sseo-yo.<br>
+        do-seo-gwan ba-ro yeo-pe-neun hak-saeng sik-dang-i i-sseo-yo.<br>
+        jeong-mun o-reun-jjo-ge-neun che-yuk-gwa-ni it-go, che-yuk-gwan dwi-e ju-cha-jang-i i-sseo-yo.<br>
+        gyo-mu-si-reun bon-gwan i-cheung-e i-sseo-yo.<br>
+        hak-gyo a-ne pyeo-ni-jeom-do i-sseo-yo.<br>
+        ji-ha-cheol-yeok-eun hak-gyo jeong-mun ba-ro a-pe i-sseo-seo jeong-mal pyeon-hae-yo!
+      </div>
+      <div class="reading-zh">
+        介紹一下我們學校。<br>
+        從學校正門進來，左邊有圖書館。<br>
+        圖書館正旁邊是學生食堂。<br>
+        正門右邊有體育館，體育館後面有停車場。<br>
+        教務室在主棟2樓。<br>
+        學校裡面也有便利商店。<br>
+        地鐵站就在學校正門正前方，真的很方便！
+        <div style="margin-top:10px;font-size:12px;color:var(--red)">
+          ▸ <span style="color:#1a4a7a">深藍位置詞</span>：왼쪽/옆/오른쪽/뒤/안/앞 六個核心位置詞<br>
+          ▸ <span style="color:#1a5a30">深綠있어요</span>：反覆出現，是描述位置的核心動詞 · 注意 있어서（因為在）= 있다+아서
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════
+     MODULE 4 · 寫
+════════════════════════════════ -->
+<section class="module">
+  <div class="module-head">
+    <span class="module-num">04</span>
+    <span class="module-title">寫 — 位置詞與存在句描摹</span>
+    <span class="module-sub">8組完整位置句，強化字形與助詞記憶</span>
+  </div>
+  <div class="writing-intro">
+    每張卡片都是一個完整的位置描述句。描摹時特別注意助詞「에」（위에/아래에/앞에/뒤에/옆에）的書寫位置，以及있어요/없어요的字形差異（있 vs 없）。
+  </div>
+
+  <div class="trace-grid">
+    <div class="trace-card">
+      <div class="trace-top">위에 있어요<br><span style="font-size:10px;color:var(--ink-faint)">在上面</span></div>
+      <div class="trace-canvas-wrap"><div class="trace-guide"><span class="trace-guide-char" style="font-size:26px">위에</span></div><canvas class="trace-canvas" width="200" height="88"></canvas></div>
+      <div class="trace-actions"><button class="trace-btn" onclick="clearCanvas(this)">清除</button><button class="trace-btn" onclick="speak('위에 있어요')">發音</button></div>
+    </div>
+    <div class="trace-card">
+      <div class="trace-top">아래에 없어요<br><span style="font-size:10px;color:var(--ink-faint)">不在下面</span></div>
+      <div class="trace-canvas-wrap"><div class="trace-guide"><span class="trace-guide-char" style="font-size:22px">아래</span></div><canvas class="trace-canvas" width="200" height="88"></canvas></div>
+      <div class="trace-actions"><button class="trace-btn" onclick="clearCanvas(this)">清除</button><button class="trace-btn" onclick="speak('아래에 없어요')">發音</button></div>
+    </div>
+    <div class="trace-card">
+      <div class="trace-top">앞에 있어요<br><span style="font-size:10px;color:var(--ink-faint)">在前面</span></div>
+      <div class="trace-canvas-wrap"><div class="trace-guide"><span class="trace-guide-char" style="font-size:28px">앞에</span></div><canvas class="trace-canvas" width="200" height="88"></canvas></div>
+      <div class="trace-actions"><button class="trace-btn" onclick="clearCanvas(this)">清除</button><button class="trace-btn" onclick="speak('앞에 있어요')">發音</button></div>
+    </div>
+    <div class="trace-card">
+      <div class="trace-top">뒤에 없어요<br><span style="font-size:10px;color:var(--ink-faint)">不在後面</span></div>
+      <div class="trace-canvas-wrap"><div class="trace-guide"><span class="trace-guide-char" style="font-size:28px">뒤에</span></div><canvas class="trace-canvas" width="200" height="88"></canvas></div>
+      <div class="trace-actions"><button class="trace-btn" onclick="clearCanvas(this)">清除</button><button class="trace-btn" onclick="speak('뒤에 없어요')">發音</button></div>
+    </div>
+    <div class="trace-card">
+      <div class="trace-top">옆에 있어요<br><span style="font-size:10px;color:var(--ink-faint)">在旁邊</span></div>
+      <div class="trace-canvas-wrap"><div class="trace-guide"><span class="trace-guide-char" style="font-size:28px">옆에</span></div><canvas class="trace-canvas" width="200" height="88"></canvas></div>
+      <div class="trace-actions"><button class="trace-btn" onclick="clearCanvas(this)">清除</button><button class="trace-btn" onclick="speak('옆에 있어요')">發音</button></div>
+    </div>
+    <div class="trace-card">
+      <div class="trace-top">안에 있어요<br><span style="font-size:10px;color:var(--ink-faint)">在裡面</span></div>
+      <div class="trace-canvas-wrap"><div class="trace-guide"><span class="trace-guide-char" style="font-size:28px">안에</span></div><canvas class="trace-canvas" width="200" height="88"></canvas></div>
+      <div class="trace-actions"><button class="trace-btn" onclick="clearCanvas(this)">清除</button><button class="trace-btn" onclick="speak('안에 있어요')">發音</button></div>
+    </div>
+    <div class="trace-card">
+      <div class="trace-top">왼쪽에 있어요<br><span style="font-size:10px;color:var(--ink-faint)">在左邊</span></div>
+      <div class="trace-canvas-wrap"><div class="trace-guide"><span class="trace-guide-char" style="font-size:20px">왼쪽</span></div><canvas class="trace-canvas" width="200" height="88"></canvas></div>
+      <div class="trace-actions"><button class="trace-btn" onclick="clearCanvas(this)">清除</button><button class="trace-btn" onclick="speak('왼쪽에 있어요')">發音</button></div>
+    </div>
+    <div class="trace-card">
+      <div class="trace-top">사이에 있어요<br><span style="font-size:10px;color:var(--ink-faint)">在之間</span></div>
+      <div class="trace-canvas-wrap"><div class="trace-guide"><span class="trace-guide-char" style="font-size:22px">사이에</span></div><canvas class="trace-canvas" width="200" height="88"></canvas></div>
+      <div class="trace-actions"><button class="trace-btn" onclick="clearCanvas(this)">清除</button><button class="trace-btn" onclick="speak('사이에 있어요')">發音</button></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════
+     MODULE 5 · TOPIK 模擬
+════════════════════════════════ -->
+<section class="module">
+  <div class="module-head">
+    <span class="module-num">05</span>
+    <span class="module-title">TOPIK 模擬考題</span>
+    <span class="module-sub">5 題 · 位置詞選擇 · 있다/없다 · 地圖閱讀</span>
+  </div>
+
+  <div class="quiz-intro">
+    位置詞是 TOPIK I 閱讀「地圖/平面圖說明」題的必考項目。解題策略：① 熟悉 위/아래/앞/뒤/옆/안/밖/사이 八個核心詞；② 注意助詞搭配：位置詞 + 에 + 있어요；③ 특히 왼쪽/오른쪽（左/右）常在地圖題中考驗方向感。
+  </div>
+
+  <div class="quiz-item" id="q1">
+    <div class="quiz-q">
+      <div class="quiz-num">第 1 題 · 位置詞選擇</div>
+      <div class="quiz-question">「책이 가방 ___에 있어요.（書在包包裡面。）」空格應填？</div>
+    </div>
+    <div class="quiz-options">
+      <button class="quiz-opt" onclick="answer('q1',this,false,'위는上面，책이 가방 위에 있어요는書在包包上面（包包外側的上方），不是包包裡面。')">
+        <span class="opt-letter">A</span><span class="quiz-opt-kr">위</span>（上面）
+      </button>
+      <button class="quiz-opt" onclick="answer('q1',this,true,'正確！안（裡面）：책이 가방 안에 있어요 = 書在包包裡面。안+에→안에，표示在封閉空間內部。')">
+        <span class="opt-letter">B</span><span class="quiz-opt-kr">안</span>（裡面）
+      </button>
+      <button class="quiz-opt" onclick="answer('q1',this,false,'앞은前面，책이 가방 앞에 있어요는書在包包前面（包包外部前方），不是裡面。')">
+        <span class="opt-letter">C</span><span class="quiz-opt-kr">앞</span>（前面）
+      </button>
+      <button class="quiz-opt" onclick="answer('q1',this,false,'옆은旁邊，책이 가방 옆에 있어요는書在包包旁邊（包包旁側），不是裡面。')">
+        <span class="opt-letter">D</span><span class="quiz-opt-kr">옆</span>（旁邊）
+      </button>
+    </div>
+    <div class="quiz-feedback" id="q1-fb"></div>
+  </div>
+
+  <div class="quiz-item" id="q2">
+    <div class="quiz-q">
+      <div class="quiz-num">第 2 題 · 있다/없다 用法</div>
+      <div class="quiz-question">「지금 돈이 없어서 못 사요.」這句中없다的用法是？</div>
+      <div class="quiz-kr" onclick="speak('지금 돈이 없어서 못 사요.')">지금 돈이 없어서 못 사요.</div>
+    </div>
+    <div class="quiz-options">
+      <button class="quiz-opt" onclick="answer('q2',this,false,'위치 부재（不在某處）是指某人或某物的位置，如고양이가 여기 없어요（貓不在這裡）。這句是錢的所有問題，不是位置。')">
+        <span class="opt-letter">A</span>位置不在（不在某處）
+      </button>
+      <button class="quiz-opt" onclick="answer('q2',this,false,'복합형용사（複合形容詞）的없다是재미없다/맛없다等固定詞彙，돈이 없다不是複合形容詞。')">
+        <span class="opt-letter">B</span>複合形容詞用法
+      </button>
+      <button class="quiz-opt" onclick="answer('q2',this,true,'正確！돈이 없어요是비소유（不擁有）的用法：沒有錢。없어서（沒有，所以）= 없다+아서，表示「因為沒有錢，所以不能買」。')">
+        <span class="opt-letter">C</span>不擁有（沒有某物）
+      </button>
+      <button class="quiz-opt" onclick="answer('q2',this,false,'존재 부재（不存在）指某人某物不存在，如상점이 없어요（沒有商店）。돈이 없다是所有問題，語境偏向「我沒有錢」，是不擁有。')">
+        <span class="opt-letter">D</span>不存在（某事物不存在）
+      </button>
+    </div>
+    <div class="quiz-feedback" id="q2-fb"></div>
+  </div>
+
+  <div class="quiz-item" id="q3">
+    <div class="quiz-q">
+      <div class="quiz-num">第 3 題 · 地圖閱讀</div>
+      <div class="quiz-question">閱讀說明，判斷藥局在哪裡？</div>
+      <div class="quiz-kr" onclick="speak('은행 왼쪽에 약국이 있어요. 약국 바로 앞에 버스 정류장이 있어요.')">은행 왼쪽에 약국이 있어요.<br>약국 바로 앞에 버스 정류장이 있어요.</div>
+    </div>
+    <div class="quiz-options">
+      <button class="quiz-opt" onclick="answer('q3',this,false,'은행 오른쪽은 텍스트에서 言及되지 않았습니다，說明是왼쪽（左邊），不是右邊。')">
+        <span class="opt-letter">A</span>銀行右邊
+      </button>
+      <button class="quiz-opt" onclick="answer('q3',this,false,'버스 정류장 왼쪽은 反過來了，약국은 은행 왼쪽이고，버스 정류장은 약국 앞이에요。')">
+        <span class="opt-letter">B</span>公車站左邊
+      </button>
+      <button class="quiz-opt" onclick="answer('q3',this,true,'正確！은행 왼쪽에 약국이 있어요 = 藥局在銀行左邊。위치 확인：약국은 은행의 왼쪽，버스 정류장은 약국의 앞。')">
+        <span class="opt-letter">C</span>銀行左邊
+      </button>
+      <button class="quiz-opt" onclick="answer('q3',this,false,'은행 뒤는 언급되지 않았어요，뒤（後面）는 이 설명에서 나오지 않아요。')">
+        <span class="opt-letter">D</span>銀行後面
+      </button>
+    </div>
+    <div class="quiz-feedback" id="q3-fb"></div>
+  </div>
+
+  <div class="quiz-item" id="q4">
+    <div class="quiz-q">
+      <div class="quiz-num">第 4 題 · 여기/거기/저기 指示詞</div>
+      <div class="quiz-question">「A: 화장실이 어디에 있어요? B: ___에 있어요. 저 건물 안으로 들어가세요.」空格最適合填？</div>
+    </div>
+    <div class="quiz-options">
+      <button class="quiz-opt" onclick="answer('q4',this,false,'여기是「這裡」（說話者所在位置），如果化妝室就在說話者旁邊才用여기，但題目說「進入那棟建築物」，說明距離較遠，不是여기。')">
+        <span class="opt-letter">A</span><span class="quiz-opt-kr">여기</span>（這裡）
+      </button>
+      <button class="quiz-opt" onclick="answer('q4',this,false,'거기是「那裡」（聽話者附近或前面提過的地方），指相對於聽話者近的地方，不是指遠方建築物。')">
+        <span class="opt-letter">B</span><span class="quiz-opt-kr">거기</span>（那裡）
+      </button>
+      <button class="quiz-opt" onclick="answer('q4',this,true,'正確！저기是「那邊/那裡」（說話者和聽話者都看得到但較遠的地方）。「저 건물 안」（那棟建築物裡面）暗示指遠方，저기最合適。')">
+        <span class="opt-letter">C</span><span class="quiz-opt-kr">저기</span>（那邊）
+      </button>
+      <button class="quiz-opt" onclick="answer('q4',this,false,'어디是疑問詞「哪裡」，不是回答問題的指示詞，不能用來回答位置。')">
+        <span class="opt-letter">D</span><span class="quiz-opt-kr">어디</span>（哪裡）
+      </button>
+    </div>
+    <div class="quiz-feedback" id="q4-fb"></div>
+  </div>
+
+  <div class="quiz-item" id="q5">
+    <div class="quiz-q">
+      <div class="quiz-num">第 5 題 · 綜合閱讀</div>
+      <div class="quiz-question">根據以下說明，편의점（便利商店）在哪裡？</div>
+      <div class="quiz-kr" onclick="speak('우체국 바로 옆에 편의점이 있어요. 편의점 앞에 주차장이 있고, 뒤에는 공원이 있어요.')">우체국 바로 옆에 편의점이 있어요.<br>편의점 앞에 주차장이 있고, 뒤에는 공원이 있어요.</div>
+    </div>
+    <div class="quiz-options">
+      <button class="quiz-opt" onclick="answer('q5',this,false,'우체국 앞은 언급되지 않았습니다，說明是편의점이 우체국 옆에（旁邊），不是前面。')">
+        <span class="opt-letter">A</span>郵局前面
+      </button>
+      <button class="quiz-opt" onclick="answer('q5',this,true,'正確！우체국 바로 옆에 편의점이 있어요 = 便利商店就在郵局旁邊。바로（正/就）加強語氣。편의점의 위치：郵局旁邊，前方是停車場，後方是公園。')">
+        <span class="opt-letter">B</span>郵局旁邊
+      </button>
+      <button class="quiz-opt" onclick="answer('q5',this,false,'주차장 뒤는 公園才是편의점 뒤，주차장是편의점 앞，兩者位置相反。')">
+        <span class="opt-letter">C</span>停車場後面
+      </button>
+      <button class="quiz-opt" onclick="answer('q5',this,false,'공원 앞은 편의점 뒤에 공원이 있다고 했으므로，공원은편의점後面，公園前面是편의점。但問的是편의점的位置。')">
+        <span class="opt-letter">D</span>公園前面
+      </button>
+    </div>
+    <div class="quiz-feedback" id="q5-fb"></div>
+  </div>
+
+  <div class="score-display" id="scoreDisplay">
+    <div class="score-num" id="scoreNum">0/5</div>
+    <div class="score-label">
+      <strong id="scoreMsg">測驗完成</strong>
+      <span id="scoreDetail">Day 15 將學習交通與出行（地鐵/公車/計程車+乘坐動詞），TOPIK 必考生活情境！</span>
+    </div>
+    <button class="retry-btn" onclick="retryQuiz()">重新作答</button>
+  </div>
+</section>
+
+</main>
+
+<nav class="bottom-nav">
+  <a class="bnav-back" href="day13.html">Day 13 — 意願與計畫</a>
+  <span class="bnav-center">Day 14 / 20</span>
+  <a class="bnav-next" href="day15.html">Day 15 — 交通與出行</a>
+</nav>
+
+<script>
+/* ══ VOICE ══ */
+let allVoices=[],femaleVoices=[],maleVoices=[],currentGender='female';
+const FKW=['female','woman','girl','heami','yuna','ji-ho','joowon','sun hi','google 한국의 여성','seoyeon','yu-ri','nari'];
+const MKW=['male','man','boy','daniel','hyun','junho','google 한국의 남성','in-jun','ji-hun'];
+function cv(v){const n=v.name.toLowerCase();if(MKW.some(k=>n.includes(k)))return'male';if(FKW.some(k=>n.includes(k)))return'female';return null;}
+function loadVoices(){
+  allVoices=window.speechSynthesis.getVoices().filter(v=>v.lang.startsWith('ko'));
+  femaleVoices=[];maleVoices=[];
+  allVoices.forEach(v=>{const g=cv(v);if(g==='female')femaleVoices.push(v);else if(g==='male')maleVoices.push(v);});
+  if(!femaleVoices.length&&allVoices.length)femaleVoices.push(allVoices[0]);
+  if(!maleVoices.length&&allVoices.length>1)maleVoices.push(allVoices[1]);
+  if(!maleVoices.length&&allVoices.length)maleVoices.push(allVoices[0]);
+  updateVoiceStatus();
+}
+function updateVoiceStatus(){
+  const el=document.getElementById('voiceStatus');if(!el)return;
+  if(!allVoices.length){el.textContent='無韓語語音';el.style.color='#c0392b';return;}
+  const pool=currentGender==='female'?femaleVoices:maleVoices;
+  el.textContent=pool[0]?pool[0].name.substring(0,18):'預設';
+  document.getElementById('btnFemale').textContent=`女聲 (${femaleVoices.length})`;
+  document.getElementById('btnMale').textContent=`男聲 (${maleVoices.length})`;
+}
+function setGender(g){
+  currentGender=g;
+  document.getElementById('btnFemale').classList.toggle('active',g==='female');
+  document.getElementById('btnMale').classList.toggle('active',g==='male');
+  updateVoiceStatus();speak('안녕하세요');
+}
+if('speechSynthesis'in window){
+  window.speechSynthesis.getVoices().length?loadVoices():window.speechSynthesis.addEventListener('voiceschanged',loadVoices);
+  setTimeout(loadVoices,800);
+}
+function speak(text,rate){
+  if(!('speechSynthesis'in window))return;
+  window.speechSynthesis.cancel();
+  const u=new SpeechSynthesisUtterance(text);
+  u.lang='ko-KR';u.rate=rate||0.82;
+  const pool=currentGender==='male'?maleVoices:femaleVoices;
+  if(pool.length)u.voice=pool[0];
+  u.pitch=currentGender==='male'?0.85:1.1;
+  window.speechSynthesis.speak(u);
+}
+
+/* ══ LOCATION GAME ══ */
+const lgData=[
+  {desc:'고양이가 소파 __에 있어요.',blank:'위',img:'고양이/소파',zh:'貓在沙發上面。',
+   opts:['위','아래','뒤','밖'],ans:'위',ansZh:'위 = 上面'},
+  {desc:'가방이 의자 __에 있어요.',blank:'아래',img:'가방/의자',zh:'包包在椅子下面。',
+   opts:['위','아래','앞','안'],ans:'아래',ansZh:'아래 = 下面'},
+  {desc:'꽃이 창문 __에 있어요.',blank:'앞',img:'꽃/창문',zh:'花在窗戶前面。',
+   opts:['뒤','앞','옆','위'],ans:'앞',ansZh:'앞 = 前面'},
+  {desc:'우산이 문 __에 있어요.',blank:'뒤',img:'우산/문',zh:'雨傘在門後面。',
+   opts:['앞','위','뒤','안'],ans:'뒤',ansZh:'뒤 = 後面'},
+  {desc:'책이 노트 __에 있어요.',blank:'옆',img:'책/노트',zh:'書在筆記本旁邊。',
+   opts:['안','옆','위','밖'],ans:'옆',ansZh:'옆 = 旁邊'},
+  {desc:'지갑이 가방 __에 있어요.',blank:'안',img:'지갑/가방',zh:'錢包在包包裡面。',
+   opts:['앞','밖','안','위'],ans:'안',ansZh:'안 = 裡面'},
+  {desc:'고양이가 집 __에 있어요.',blank:'밖',img:'고양이/집',zh:'貓在家外面。',
+   opts:['안','밖','위','뒤'],ans:'밖',ansZh:'밖 = 外面'},
+  {desc:'카페가 은행과 약국 __에 있어요.',blank:'사이',img:'카페/은행/약국',zh:'咖啡廳在銀行和藥局之間。',
+   opts:['앞','옆','사이','뒤'],ans:'사이',ansZh:'사이 = 之間'},
+  {desc:'편의점이 학교 __에 있어요.',blank:'왼쪽',img:'편의점/학교',zh:'便利商店在學校左邊。',
+   opts:['뒤','오른쪽','왼쪽','앞'],ans:'왼쪽',ansZh:'왼쪽 = 左邊'},
+  {desc:'약국이 병원 __에 있어요.',blank:'오른쪽',img:'약국/병원',zh:'藥局在醫院右邊。',
+   opts:['왼쪽','오른쪽','안','뒤'],ans:'오른쪽',ansZh:'오른쪽 = 右邊'},
+];
+let lgIdx=0,lgCorrect=0,lgTotal=0;
+
+function renderLg(){
+  const d=lgData[lgIdx];
+  const desc=d.desc.replace('__',`<span class="blank" id="lg-blank">　　</span>`);
+  document.getElementById('lg-desc').innerHTML=desc;
+  document.getElementById('lg-zh').textContent=d.zh.replace('＿＿','___');
+  document.getElementById('lg-img').textContent=d.img;
+  document.getElementById('lg-count').textContent=`${lgIdx+1} / ${lgData.length}`;
+  document.getElementById('lg-feedback').textContent='選擇位置詞完成句子';
+  // shuffle options
+  const opts=[...d.opts].sort(()=>Math.random()-.5);
+  const container=document.getElementById('lg-opts');
+  container.innerHTML='';
+  opts.forEach(o=>{
+    const btn=document.createElement('button');
+    btn.className='lg-opt';
+    btn.textContent=o;
+    btn.onclick=()=>checkLg(o,d.ans,d.ansZh,btn);
+    container.appendChild(btn);
+  });
+}
+
+function checkLg(chosen,correct,ansZh,btn){
+  const allBtns=document.querySelectorAll('.lg-opt');
+  allBtns.forEach(b=>b.disabled=true);
+  lgTotal++;
+  if(chosen===correct){
+    btn.classList.add('correct');
+    document.getElementById('lg-blank').textContent=correct;
+    document.getElementById('lg-feedback').textContent=`정답! ${ansZh}`;
+    lgCorrect++;
+    speak(document.getElementById('lg-desc').textContent.replace('　　',correct));
+  } else {
+    btn.classList.add('wrong');
+    allBtns.forEach(b=>{if(b.textContent===correct)b.classList.add('correct');});
+    document.getElementById('lg-blank').textContent=correct;
+    document.getElementById('lg-feedback').textContent=`오답. 정답: ${correct}（${ansZh}）`;
+    speak(correct);
+  }
+  document.getElementById('lg-score').textContent=`得分：${lgCorrect} / ${lgTotal}`;
+}
+
+function nextLg(){
+  lgIdx=(lgIdx+1)%lgData.length;
+  renderLg();
+}
+function speakLgDesc(){
+  const txt=document.getElementById('lg-desc').textContent;
+  speak(txt.replace('　　',''));
+}
+renderLg();
+
+/* ══ CANVAS ══ */
+let isDrawing=false,lastX=0,lastY=0;
+function initCanvas(canvas){
+  const ctx=canvas.getContext('2d');
+  ctx.strokeStyle='#1a1a1a';ctx.lineWidth=3;ctx.lineCap='round';ctx.lineJoin='round';
+  const gp=e=>{const r=canvas.getBoundingClientRect(),sx=canvas.width/r.width,sy=canvas.height/r.height;return e.touches?[(e.touches[0].clientX-r.left)*sx,(e.touches[0].clientY-r.top)*sy]:[(e.clientX-r.left)*sx,(e.clientY-r.top)*sy];};
+  const draw=e=>{if(!isDrawing)return;const[x,y]=gp(e);ctx.beginPath();ctx.moveTo(lastX,lastY);ctx.lineTo(x,y);ctx.stroke();[lastX,lastY]=[x,y];};
+  canvas.addEventListener('mousedown',e=>{isDrawing=true;[lastX,lastY]=gp(e);});
+  canvas.addEventListener('mousemove',draw);
+  canvas.addEventListener('mouseup',()=>isDrawing=false);
+  canvas.addEventListener('mouseleave',()=>isDrawing=false);
+  canvas.addEventListener('touchstart',e=>{e.preventDefault();isDrawing=true;[lastX,lastY]=gp(e);},{passive:false});
+  canvas.addEventListener('touchmove',e=>{e.preventDefault();draw(e);},{passive:false});
+  canvas.addEventListener('touchend',()=>isDrawing=false);
+}
+function clearCanvas(btn){const c=btn.closest('.trace-card').querySelector('canvas');c.getContext('2d').clearRect(0,0,c.width,c.height);}
+document.querySelectorAll('.trace-canvas').forEach(initCanvas);
+
+/* ══ QUIZ ══ */
+let answers={};
+const totalQ=5;
+function answer(qId,btn,isCorrect,explanation){
+  const item=document.getElementById(qId);
+  if(item.classList.contains('correct')||item.classList.contains('wrong'))return;
+  item.querySelectorAll('.quiz-opt').forEach(o=>o.disabled=true);
+  if(isCorrect){item.classList.add('correct');btn.classList.add('selected-correct');answers[qId]=true;}
+  else{item.classList.add('wrong');btn.classList.add('selected-wrong');answers[qId]=false;
+    item.querySelectorAll('.quiz-opt').forEach(o=>{if(o.getAttribute('onclick')?.includes('true'))o.classList.add('reveal-correct');});}
+  document.getElementById(qId+'-fb').textContent=explanation;
+  document.getElementById('progressFill').style.width=(70+Object.keys(answers).length/totalQ*30)+'%';
+  if(Object.keys(answers).length===totalQ)showScore();
+}
+function showScore(){
+  const c=Object.values(answers).filter(Boolean).length;
+  document.getElementById('scoreDisplay').classList.add('show');
+  document.getElementById('scoreNum').textContent=c+'/'+totalQ;
+  const m=[
+    ['需要加強','建議重新複習위/아래/앞/뒤/옆/안/밖/사이八個核心位置詞，以及있다的三種用法（位置/存在/所有）。'],
+    ['需要加強','地圖閱讀題和여기/거기/저기指示詞差異需要多練習。'],
+    ['有所進步','不錯！왼쪽/오른쪽的方向感和사이（之間）的搭配再加強。'],
+    ['掌握基礎','很好！位置詞體系掌握得不錯，TOPIK地圖題有信心！'],
+    ['表現良好','棒！位置詞和있다/없다幾乎完全掌握，閱讀理解得分穩定！'],
+    ['滿分！完美','完美！十大位置詞、있다/없다用法、地圖閱讀全部精通！']
+  ];
+  document.getElementById('scoreMsg').textContent=m[c][0];
+  document.getElementById('scoreDetail').textContent=m[c][1];
+}
+function retryQuiz(){
+  answers={};
+  document.getElementById('progressFill').style.width='70%';
+  document.getElementById('scoreDisplay').classList.remove('show');
+  document.querySelectorAll('.quiz-item').forEach(item=>{
+    item.classList.remove('correct','wrong');
+    item.querySelectorAll('.quiz-opt').forEach(o=>{o.disabled=false;o.classList.remove('selected-correct','selected-wrong','reveal-correct');});
+    const fb=document.getElementById(item.id+'-fb');if(fb)fb.textContent='';
+  });
+}
+
+/* ══ RECORDER ══ */
+let mediaRecorder=null,audioChunks=[],audioBlob=null;
+async function toggleRecord(){
+  const btn=document.getElementById('recBtn'),st=document.getElementById('recStatus');
+  if(mediaRecorder?.state==='recording'){mediaRecorder.stop();btn.textContent='開始錄音';btn.classList.remove('recording');st.textContent='錄音完成，可播放對比';return;}
+  try{
+    const stream=await navigator.mediaDevices.getUserMedia({audio:true});
+    audioChunks=[];
+    mediaRecorder=new MediaRecorder(stream);
+    mediaRecorder.ondataavailable=e=>audioChunks.push(e.data);
+    mediaRecorder.onstop=()=>{audioBlob=new Blob(audioChunks,{type:'audio/webm'});document.getElementById('playRecBtn').disabled=false;stream.getTracks().forEach(t=>t.stop());};
+    mediaRecorder.start();btn.textContent='停止錄音';btn.classList.add('recording');st.textContent='錄音中...';
+  }catch(e){st.textContent='無法存取麥克風，請確認瀏覽器權限。';}
+}
+function playRecording(){if(audioBlob)new Audio(URL.createObjectURL(audioBlob)).play();}
+</script>
+</body>
+</html>

@@ -1,0 +1,1380 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Day 16 — 購物與點餐 · 韓文課程</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@300;400;700&family=Noto+Sans+KR:wght@300;400;500&family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Source+Serif+4:ital,wght@0,300;0,400;0,600;1,300;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#1a1a1a;--paper:#f5f0e8;--red:#c0392b;
+  --paper-dark:#e8e0d0;--paper-mid:#ede8dc;
+  --ink-light:#5a5450;--ink-faint:#9a918a;
+  --shop:#1a2e4a;
+  --rest:#1a3a1a;
+  --price:#3a2a10;
+  --req:#2a1a3a;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{background:var(--paper);color:var(--ink);font-family:'Source Serif 4','Noto Serif KR',serif;min-height:100vh;overflow-x:hidden;}
+body::before{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='400' height='400' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");pointer-events:none;z-index:0;}
+
+/* NAV */
+.topnav{background:var(--ink);padding:14px 5vw;display:flex;align-items:center;gap:16px;position:sticky;top:0;z-index:100;border-bottom:2px solid #333;}
+.back-link{color:#888;text-decoration:none;font-size:11px;letter-spacing:3px;text-transform:uppercase;transition:color .2s;}
+.back-link:hover{color:var(--red);}
+.nav-sep{color:#444;}
+.nav-day{color:var(--red);font-family:'Playfair Display',serif;font-size:13px;font-weight:700;letter-spacing:2px;}
+.nav-title{color:#aaa;font-size:13px;font-style:italic;margin-left:4px;}
+.nav-right{margin-left:auto;display:flex;gap:8px;align-items:center;}
+.nav-btn{color:#666;text-decoration:none;font-size:11px;letter-spacing:2px;text-transform:uppercase;padding:6px 14px;border:1px solid #444;transition:all .2s;}
+.nav-btn:hover{color:var(--paper);border-color:#888;}
+.voice-switcher{display:flex;align-items:center;border:1px solid #444;overflow:hidden;}
+.voice-btn{background:none;border:none;color:#666;font-family:'Source Serif 4',serif;font-size:11px;letter-spacing:2px;padding:6px 14px;cursor:pointer;transition:all .2s;border-right:1px solid #444;text-transform:uppercase;}
+.voice-btn:last-of-type{border-right:none;}
+.voice-btn:hover{background:#2a2a2a;color:#ccc;}
+.voice-btn.active{background:var(--red);color:white;}
+.voice-status{font-size:10px;letter-spacing:1px;color:#555;padding:0 10px;white-space:nowrap;font-style:italic;}
+
+/* HEADER */
+.day-header{background:var(--ink);padding:60px 5vw 50px;position:relative;overflow:hidden;}
+.day-header::after{content:'얼마예요';position:absolute;right:-1vw;top:50%;transform:translateY(-50%);font-family:'Noto Serif KR',serif;font-size:clamp(36px,8vw,110px);font-weight:700;opacity:.05;line-height:1;pointer-events:none;color:var(--paper);white-space:nowrap;}
+.header-inner{max-width:1000px;margin:0 auto;position:relative;}
+.day-label{font-size:11px;letter-spacing:4px;text-transform:uppercase;color:var(--red);margin-bottom:16px;font-style:italic;}
+.day-h1{font-family:'Playfair Display',serif;font-size:clamp(32px,5vw,64px);font-weight:900;color:var(--paper);line-height:1;letter-spacing:-1px;margin-bottom:12px;}
+.day-h1 em{font-style:italic;color:var(--red);}
+.day-kr-title{font-family:'Noto Serif KR',serif;font-size:20px;font-weight:300;color:#888;margin-bottom:20px;letter-spacing:2px;}
+.day-meta{display:flex;gap:10px;flex-wrap:wrap;}
+.meta-pill{font-size:11px;letter-spacing:2px;text-transform:uppercase;padding:5px 14px;border:1px solid #444;color:#888;}
+.meta-pill.accent{border-color:var(--red);color:var(--red);}
+
+/* PROGRESS */
+.progress-bar{height:3px;background:#333;}
+.progress-fill{height:100%;background:var(--red);transition:width .5s ease;}
+
+/* LAYOUT */
+.page-body{max-width:1000px;margin:0 auto;padding:60px 5vw 100px;position:relative;z-index:1;}
+.module{margin-bottom:70px;animation:fadeUp .5s ease both;}
+.module:nth-child(1){animation-delay:.08s}.module:nth-child(2){animation-delay:.16s}
+.module:nth-child(3){animation-delay:.24s}.module:nth-child(4){animation-delay:.32s}
+.module:nth-child(5){animation-delay:.40s}
+.module-head{display:flex;align-items:baseline;gap:16px;margin-bottom:32px;padding-bottom:16px;border-bottom:2px solid var(--ink);}
+.module-num{font-family:'Playfair Display',serif;font-size:13px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--red);}
+.module-title{font-family:'Playfair Display',serif;font-size:24px;font-weight:700;}
+.module-sub{font-size:13px;color:var(--ink-faint);font-style:italic;margin-left:auto;}
+
+/* ── SITUATION OVERVIEW ── */
+.situation-grid{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--ink);border:2px solid var(--ink);margin-bottom:32px;}
+.sit-panel{padding:28px 22px;}
+.sit-panel.shopping{background:var(--shop);}
+.sit-panel.restaurant{background:var(--rest);}
+.sit-tag{font-size:10px;letter-spacing:3px;text-transform:uppercase;margin-bottom:10px;}
+.shopping .sit-tag{color:#6ea8df;}
+.restaurant .sit-tag{color:#8ad8a8;}
+.sit-title{font-family:'Playfair Display',serif;font-size:22px;font-weight:700;color:var(--paper);margin-bottom:14px;}
+.sit-phrases{}
+.sit-phrase{
+  font-family:'Noto Serif KR',serif;font-size:18px;font-weight:300;
+  color:var(--paper);display:block;margin-bottom:6px;cursor:pointer;
+  transition:opacity .15s;line-height:1.5;
+}
+.sit-phrase:hover{opacity:.7;}
+.sit-phrase-zh{font-size:12px;margin-bottom:12px;}
+.shopping .sit-phrase-zh{color:#6ea8df;}
+.restaurant .sit-phrase-zh{color:#8ad8a8;}
+
+/* ── PRICE PANEL ── */
+.price-box{border:2px solid var(--ink);margin-bottom:28px;overflow:hidden;}
+.pb-head{background:var(--ink);color:var(--paper);padding:14px 22px;font-size:11px;letter-spacing:3px;text-transform:uppercase;}
+.pb-head span{color:var(--red);}
+.price-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--paper-dark);}
+.price-card{background:var(--paper);padding:18px 14px;cursor:pointer;transition:background .15s;}
+.price-card:hover{background:var(--paper-dark);}
+.pc-won{font-family:'Playfair Display',serif;font-size:22px;font-weight:900;color:var(--ink);display:block;margin-bottom:4px;}
+.pc-kr{font-family:'Noto Serif KR',serif;font-size:20px;font-weight:300;display:block;margin-bottom:3px;}
+.pc-rom{font-size:11px;color:var(--ink-faint);font-style:italic;margin-bottom:3px;}
+.pc-zh{font-size:12px;color:var(--ink-light);font-weight:600;}
+
+/* ── COUNTER PANEL ── */
+.counter-box{border:2px solid var(--ink);margin-bottom:28px;overflow:hidden;}
+.cb-head{background:var(--ink);color:var(--paper);padding:14px 22px;font-size:11px;letter-spacing:3px;text-transform:uppercase;}
+.cb-head span{color:var(--red);}
+.counter-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--paper-dark);}
+.counter-card{background:var(--paper);padding:18px 16px;}
+.cc-tag{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--red);margin-bottom:8px;}
+.cc-formula{font-family:'Noto Serif KR',serif;font-size:19px;font-weight:300;display:block;margin-bottom:6px;cursor:pointer;transition:color .15s;}
+.cc-formula:hover{color:var(--red);}
+.cc-zh{font-size:13px;color:var(--ink-light);font-weight:600;margin-bottom:4px;}
+.cc-note{font-size:12px;color:var(--ink-faint);line-height:1.7;}
+
+/* ── REQUEST PATTERNS ── */
+.req-grid{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--ink);border:2px solid var(--ink);margin-bottom:28px;}
+.req-card{background:var(--paper-mid);padding:22px 20px;}
+.rc-badge{font-size:10px;letter-spacing:2px;text-transform:uppercase;padding:3px 10px;border:1px solid var(--paper-dark);color:var(--ink-faint);margin-bottom:10px;display:inline-block;}
+.rc-kr{font-family:'Noto Serif KR',serif;font-size:26px;font-weight:300;display:block;margin-bottom:6px;cursor:pointer;transition:color .15s;line-height:1.3;}
+.rc-kr:hover{color:var(--red);}
+.rc-zh{font-size:13px;font-weight:700;color:var(--ink-light);margin-bottom:6px;}
+.rc-rule{font-size:13px;color:var(--ink-light);line-height:1.8;margin-bottom:10px;}
+.rc-examples{}
+.rc-ex{font-family:'Noto Serif KR',serif;font-size:16px;font-weight:300;cursor:pointer;transition:color .15s;display:block;margin-bottom:3px;line-height:1.6;}
+.rc-ex:hover{color:var(--red);}
+.rc-ex-zh{font-size:12px;color:var(--ink-faint);margin-bottom:8px;}
+
+/* ── SHOPPING SIMULATOR ── */
+.sim-box{border:2px solid var(--ink);margin-bottom:28px;overflow:hidden;}
+.sim-head{background:var(--ink);color:var(--paper);padding:14px 22px;font-size:11px;letter-spacing:3px;text-transform:uppercase;display:flex;justify-content:space-between;}
+.sim-head span{color:var(--red);}
+.sim-body{padding:26px 22px;}
+.sim-shelf{
+  display:grid;grid-template-columns:repeat(4,1fr);
+  gap:1px;background:var(--paper-dark);border:1px solid var(--paper-dark);
+  margin-bottom:20px;
+}
+.sim-item{
+  background:var(--paper);padding:16px 12px;cursor:pointer;
+  transition:background .15s;border:2px solid transparent;
+  text-align:center;
+}
+.sim-item:hover{background:var(--paper-dark);}
+.sim-item.in-cart{border-color:var(--red);background:#fdf8f5;}
+.si-name{font-family:'Noto Serif KR',serif;font-size:18px;font-weight:300;display:block;margin-bottom:4px;}
+.si-zh{font-size:12px;color:var(--ink-faint);margin-bottom:6px;}
+.si-price{font-family:'Playfair Display',serif;font-size:16px;font-weight:700;color:var(--red);}
+.si-unit{font-size:11px;color:var(--ink-faint);}
+.sim-cart{
+  border:2px solid var(--paper-dark);padding:18px;
+  background:var(--paper-mid);margin-bottom:16px;min-height:80px;
+}
+.sim-cart-title{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--ink-faint);margin-bottom:12px;}
+.sim-cart-items{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px;min-height:36px;}
+.cart-pill{
+  background:var(--ink);color:var(--paper);
+  padding:5px 12px;font-family:'Noto Serif KR',serif;font-size:14px;font-weight:300;
+  display:flex;align-items:center;gap:8px;
+}
+.cart-remove{background:none;border:none;color:#888;cursor:pointer;font-size:14px;line-height:1;padding:0;}
+.cart-remove:hover{color:var(--red);}
+.sim-total{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--paper-dark);padding-top:12px;}
+.sim-total-label{font-size:13px;color:var(--ink-light);}
+.sim-total-amt{font-family:'Playfair Display',serif;font-size:24px;font-weight:900;color:var(--red);}
+.sim-sentence{
+  font-family:'Noto Serif KR',serif;font-size:22px;font-weight:300;
+  text-align:center;padding:16px;background:var(--paper-mid);border:1px solid var(--paper-dark);
+  margin-bottom:12px;min-height:60px;cursor:pointer;transition:color .2s;line-height:1.6;
+}
+.sim-sentence:hover{color:var(--red);}
+.sim-sentence-zh{text-align:center;font-size:13px;color:var(--ink-light);margin-bottom:14px;}
+.sim-btns{display:flex;gap:10px;justify-content:center;}
+.sim-btn{background:none;border:1px solid var(--paper-dark);padding:8px 18px;font-family:'Source Serif 4',serif;font-size:11px;letter-spacing:2px;text-transform:uppercase;cursor:pointer;color:var(--ink-light);transition:all .15s;}
+.sim-btn:hover{background:var(--ink);color:var(--paper);border-color:var(--ink);}
+.sim-btn.primary{background:var(--red);color:white;border-color:var(--red);}
+.sim-btn.primary:hover{opacity:.85;}
+
+/* ── DIALOGUE ── */
+.dialogue-box{border:2px solid var(--ink);margin-bottom:24px;}
+.dialogue-header{background:var(--ink);color:var(--paper);padding:12px 20px;font-size:11px;letter-spacing:3px;text-transform:uppercase;display:flex;align-items:center;gap:12px;}
+.dh-label{color:var(--red);}
+.dh-desc{color:#888;font-style:italic;}
+.dialogue-line{display:grid;grid-template-columns:56px 1fr auto;border-bottom:1px solid var(--paper-dark);}
+.dialogue-line:last-child{border-bottom:none;}
+.dl-speaker{background:var(--paper-mid);border-right:1px solid var(--paper-dark);padding:16px 10px;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--ink-faint);text-align:center;}
+.sp-dot{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Noto Serif KR',serif;font-size:13px;font-weight:300;margin-bottom:4px;}
+.sp-dot.a{background:var(--ink);color:var(--paper);}
+.sp-dot.b{background:var(--red);color:white;}
+.sp-dot.c{background:#555;color:white;}
+.dl-content{padding:14px 20px;}
+.dl-tag{font-size:9px;letter-spacing:2px;text-transform:uppercase;padding:2px 8px;margin-bottom:6px;display:inline-block;border:1px solid var(--paper-dark);color:var(--ink-faint);background:var(--paper-mid);}
+.dl-kr{font-family:'Noto Serif KR',serif;font-size:19px;font-weight:300;margin-bottom:4px;cursor:pointer;transition:color .2s;display:inline-block;line-height:1.7;}
+.dl-kr:hover{color:var(--red);}
+.dl-hl{font-weight:700;color:#1a4a7a;}
+.dl-rom{font-size:11px;color:var(--ink-faint);font-style:italic;margin-bottom:3px;}
+.dl-zh{font-size:13px;color:var(--ink-light);}
+.dl-play{padding:14px 14px;display:flex;align-items:flex-start;}
+.speak-btn{background:none;border:1px solid var(--paper-dark);padding:6px 14px;font-family:'Source Serif 4',serif;font-size:11px;letter-spacing:2px;text-transform:uppercase;cursor:pointer;color:var(--ink-light);transition:all .2s;white-space:nowrap;}
+.speak-btn:hover{background:var(--ink);color:var(--paper);border-color:var(--ink);}
+
+/* ── VOCAB ── */
+.vocab-intro{font-size:14px;color:var(--ink-light);line-height:1.7;margin-bottom:24px;font-style:italic;padding-left:16px;border-left:3px solid var(--red);}
+.vocab-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--paper-dark);border:2px solid var(--ink);margin-bottom:8px;}
+.vocab-item{background:var(--paper);padding:14px 16px;cursor:pointer;transition:background .15s;}
+.vocab-item:hover{background:var(--ink);}
+.vocab-item:hover .vi-kr,.vocab-item:hover .vi-zh,.vocab-item:hover .vi-rom{color:var(--paper);}
+.vocab-item:hover .vi-tag{color:var(--red);}
+.vi-kr{font-family:'Noto Serif KR',serif;font-size:19px;font-weight:300;display:block;margin-bottom:3px;transition:color .15s;line-height:1.4;}
+.vi-zh{font-size:13px;font-weight:600;margin-bottom:2px;transition:color .15s;}
+.vi-rom{font-size:11px;color:var(--ink-faint);font-style:italic;transition:color .15s;}
+.vi-tag{font-size:10px;letter-spacing:1px;text-transform:uppercase;margin-top:3px;transition:color .15s;color:var(--red);}
+.vocab-hint{font-size:11px;color:var(--ink-faint);text-align:right;font-style:italic;margin-bottom:30px;}
+
+/* ── READING ── */
+.reading-box{border:2px solid var(--ink);margin-bottom:24px;}
+.reading-header{background:var(--paper-dark);padding:14px 20px;font-size:11px;letter-spacing:3px;text-transform:uppercase;color:var(--ink-light);display:flex;justify-content:space-between;align-items:center;}
+.reading-body{padding:28px 24px;}
+.reading-text{font-family:'Noto Serif KR',serif;font-size:20px;font-weight:300;line-height:2.8;letter-spacing:1px;margin-bottom:18px;cursor:pointer;}
+.reading-text:hover{color:var(--red);}
+.r-shop{font-weight:700;color:#1a4a7a;}
+.r-price{font-weight:700;color:#7a3a10;}
+.r-req{font-weight:700;color:#3a1a7a;}
+.reading-rom{font-size:12px;color:var(--ink-faint);font-style:italic;line-height:2.2;margin-bottom:14px;}
+.reading-zh{font-size:14px;color:var(--ink-light);line-height:2;padding-top:14px;border-top:1px solid var(--paper-dark);}
+
+/* ── WRITING ── */
+.writing-intro{font-size:14px;color:var(--ink-light);line-height:1.7;margin-bottom:24px;}
+.trace-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:14px;margin-bottom:30px;}
+.trace-card{border:1px solid var(--paper-dark);background:white;text-align:center;overflow:hidden;}
+.trace-top{background:var(--paper-mid);padding:10px;border-bottom:1px solid var(--paper-dark);font-family:'Noto Serif KR',serif;font-size:13px;font-weight:300;line-height:1.6;}
+.trace-canvas-wrap{position:relative;padding:10px;}
+canvas.trace-canvas{border:1px dashed var(--paper-dark);width:100%;height:88px;cursor:crosshair;touch-action:none;display:block;}
+.trace-guide{position:absolute;inset:10px;display:flex;align-items:center;justify-content:center;pointer-events:none;}
+.trace-guide-char{font-family:'Noto Serif KR',serif;font-size:32px;font-weight:300;color:rgba(200,190,180,.3);line-height:1;}
+.trace-actions{display:flex;gap:4px;padding:6px 10px;border-top:1px solid var(--paper-dark);background:var(--paper-mid);}
+.trace-btn{flex:1;background:none;border:1px solid var(--paper-dark);padding:5px;font-size:10px;letter-spacing:1px;text-transform:uppercase;cursor:pointer;color:var(--ink-light);transition:all .15s;}
+.trace-btn:hover{background:var(--ink);color:var(--paper);border-color:var(--ink);}
+
+/* ── RECORDER ── */
+.recorder-box{border:2px solid var(--paper-dark);padding:24px;margin-top:20px;background:var(--paper-mid);}
+.recorder-title{font-family:'Playfair Display',serif;font-size:16px;font-weight:700;margin-bottom:14px;}
+.recorder-controls{display:flex;gap:10px;align-items:center;flex-wrap:wrap;}
+.rec-btn{padding:10px 20px;border:none;font-family:'Source Serif 4',serif;font-size:12px;letter-spacing:2px;text-transform:uppercase;cursor:pointer;transition:all .2s;}
+.rec-btn.record{background:var(--red);color:white;}
+.rec-btn.record.recording{background:#8b0000;}
+.rec-btn.play-rec{background:var(--ink);color:var(--paper);}
+.rec-btn:disabled{opacity:.4;cursor:default;}
+.rec-status{font-size:12px;color:var(--ink-faint);font-style:italic;}
+
+/* ── QUIZ ── */
+.quiz-intro{font-size:14px;color:var(--ink-light);line-height:1.7;margin-bottom:28px;padding:16px 20px;background:var(--paper-mid);border-left:3px solid var(--ink);}
+.quiz-item{border:2px solid var(--paper-dark);margin-bottom:20px;}
+.quiz-item.correct{border-color:#27ae60;}
+.quiz-item.wrong{border-color:var(--red);}
+.quiz-q{padding:20px 22px 16px;background:var(--paper-mid);border-bottom:1px solid var(--paper-dark);}
+.quiz-num{font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--red);margin-bottom:8px;}
+.quiz-question{font-family:'Playfair Display',serif;font-size:17px;font-weight:700;line-height:1.4;}
+.quiz-kr{font-family:'Noto Serif KR',serif;font-size:22px;font-weight:300;margin:10px 0 0;display:inline-block;cursor:pointer;transition:color .2s;line-height:1.6;}
+.quiz-kr:hover{color:var(--red);}
+.quiz-options{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--paper-dark);}
+.quiz-opt{background:var(--paper);padding:16px 20px;cursor:pointer;font-size:14px;transition:background .15s;display:flex;align-items:center;gap:12px;border:none;width:100%;text-align:left;font-family:'Source Serif 4',serif;color:var(--ink);}
+.quiz-opt:hover:not(:disabled){background:var(--paper-dark);}
+.quiz-opt:disabled{cursor:default;}
+.quiz-opt.selected-correct{background:#eafaf1;}
+.quiz-opt.selected-wrong  {background:#fdecea;}
+.quiz-opt.reveal-correct  {background:#eafaf1;}
+.opt-letter{width:26px;height:26px;border:1px solid var(--paper-dark);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:600;flex-shrink:0;}
+.quiz-opt.selected-correct .opt-letter{background:#27ae60;color:white;border-color:#27ae60;}
+.quiz-opt.selected-wrong   .opt-letter{background:var(--red);color:white;border-color:var(--red);}
+.quiz-opt.reveal-correct   .opt-letter{background:#27ae60;color:white;border-color:#27ae60;}
+.quiz-opt-kr{font-family:'Noto Serif KR',serif;font-size:17px;font-weight:300;margin-right:6px;}
+.quiz-feedback{padding:14px 22px;font-size:13px;line-height:1.7;display:none;border-top:1px solid var(--paper-dark);}
+.quiz-item.correct .quiz-feedback{display:block;background:#eafaf1;color:#1a6b3c;}
+.quiz-item.wrong   .quiz-feedback{display:block;background:#fdecea;color:#8b1a1a;}
+.score-display{background:var(--ink);color:var(--paper);padding:24px 28px;display:none;align-items:center;gap:24px;margin-top:24px;}
+.score-display.show{display:flex;}
+.score-num{font-family:'Playfair Display',serif;font-size:48px;font-weight:900;color:var(--red);line-height:1;}
+.score-label strong{color:var(--paper);display:block;font-size:18px;margin-bottom:4px;}
+.score-label{font-size:13px;color:#aaa;line-height:1.6;}
+.retry-btn{margin-left:auto;background:none;border:1px solid #555;color:#888;padding:10px 20px;font-family:'Source Serif 4',serif;font-size:12px;letter-spacing:2px;text-transform:uppercase;cursor:pointer;transition:all .2s;}
+.retry-btn:hover{border-color:var(--paper);color:var(--paper);}
+
+/* BOTTOM NAV */
+.bottom-nav{background:var(--ink);padding:24px 5vw;display:flex;align-items:center;justify-content:space-between;position:relative;z-index:1;}
+.bnav-back{text-decoration:none;color:#666;font-size:12px;letter-spacing:2px;text-transform:uppercase;padding:10px 20px;border:1px solid #444;transition:all .2s;}
+.bnav-back:hover{color:var(--paper);border-color:#888;}
+.bnav-center{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#555;}
+.bnav-next{text-decoration:none;background:var(--red);color:white;font-size:12px;letter-spacing:2px;text-transform:uppercase;padding:12px 28px;transition:opacity .2s;}
+.bnav-next:hover{opacity:.85;}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:760px){
+  .situation-grid{grid-template-columns:1fr;}
+  .price-grid{grid-template-columns:1fr 1fr;}
+  .counter-grid{grid-template-columns:1fr 1fr;}
+  .req-grid{grid-template-columns:1fr;}
+  .sim-shelf{grid-template-columns:1fr 1fr;}
+  .vocab-grid{grid-template-columns:1fr 1fr;}
+  .quiz-options{grid-template-columns:1fr;}
+  .dialogue-line{grid-template-columns:44px 1fr;}
+  .dl-play{display:none;}
+}
+@media(max-width:480px){
+  .price-grid{grid-template-columns:1fr 1fr;}
+  .sim-shelf{grid-template-columns:1fr 1fr;}
+  .vocab-grid{grid-template-columns:1fr;}
+}
+</style>
+</head>
+<body>
+
+<nav class="topnav">
+  <a class="back-link" href="index.html">課程首頁</a>
+  <span class="nav-sep">/</span>
+  <span class="nav-day">Day 16</span>
+  <span class="nav-title">— 購物與點餐</span>
+  <div class="nav-right">
+    <div class="voice-switcher">
+      <button class="voice-btn active" id="btnFemale" onclick="setGender('female')">女聲</button>
+      <button class="voice-btn" id="btnMale" onclick="setGender('male')">男聲</button>
+      <span class="voice-status" id="voiceStatus">載入中...</span>
+    </div>
+    <a class="nav-btn" href="day15.html">Day 15</a>
+    <a class="nav-btn" href="day17.html">Day 17</a>
+  </div>
+</nav>
+
+<header class="day-header">
+  <div class="header-inner">
+    <div class="day-label">Day 16 · Vocabulary & Conversation · TOPIK I Preparation</div>
+    <h1 class="day-h1">購物<em>與點餐</em></h1>
+    <div class="day-kr-title">얼마예요 · 주세요 · 드릴까요 · 개/잔/그릇 + 결제</div>
+    <div class="day-meta">
+      <span class="meta-pill accent">詞彙 30 個</span>
+      <span class="meta-pill">聽</span><span class="meta-pill">說</span>
+      <span class="meta-pill">讀</span><span class="meta-pill">寫</span>
+      <span class="meta-pill accent">購物模擬器</span>
+      <span class="meta-pill accent">雙情境對話</span>
+    </div>
+  </div>
+</header>
+<div class="progress-bar"><div class="progress-fill" id="progressFill" style="width:80%"></div></div>
+
+<main class="page-body">
+
+<!-- ══════════════════════════════
+     MODULE 1 · 聽
+════════════════════════════════ -->
+<section class="module">
+  <div class="module-head">
+    <span class="module-num">01</span>
+    <span class="module-title">聽 — 購物與點餐核心句型</span>
+    <span class="module-sub">價格表達 · 量詞 · 請求句型 · 付款短語</span>
+  </div>
+
+  <p style="font-size:14px;color:var(--ink-light);line-height:1.8;margin-bottom:28px;padding-left:16px;border-left:3px solid var(--red)">
+    購物與點餐是 TOPIK I 聽力與閱讀的核心生活情境。三大句型公式：
+    <strong>얼마예요?</strong>（多少錢？）、
+    <strong>N + 주세요</strong>（請給我N）、
+    <strong>어떻게 드릴까요?</strong>（您要怎麼樣？）。
+    數字搭配量詞（개/잔/그릇/병/장）是本課語法重點，固有數字（하나/둘/셋）配量詞，
+    漢字數字（일/이/삼）配金額。
+  </p>
+
+  <!-- 兩大情境總覽 -->
+  <div class="situation-grid">
+    <div class="sit-panel shopping">
+      <div class="sit-tag">쇼핑 · Shopping</div>
+      <div class="sit-title">쇼핑할 때</div>
+      <span class="sit-phrase" onclick="speak('이거 얼마예요?')">이거 얼마예요?</span>
+      <div class="sit-phrase-zh">這個多少錢？</div>
+      <span class="sit-phrase" onclick="speak('이거 하나 주세요')">이거 하나 주세요.</span>
+      <div class="sit-phrase-zh">請給我這個一個。</div>
+      <span class="sit-phrase" onclick="speak('좀 더 싸게 해 주세요')">좀 더 싸게 해 주세요.</span>
+      <div class="sit-phrase-zh">請便宜一點。</div>
+      <span class="sit-phrase" onclick="speak('카드로 계산할게요')">카드로 계산할게요.</span>
+      <div class="sit-phrase-zh">我要刷卡付款。</div>
+    </div>
+    <div class="sit-panel restaurant">
+      <div class="sit-tag">식당 · Restaurant</div>
+      <div class="sit-title">식당에서</div>
+      <span class="sit-phrase" onclick="speak('주문할게요')">주문할게요.</span>
+      <div class="sit-phrase-zh">我要點餐了。</div>
+      <span class="sit-phrase" onclick="speak('비빔밥 두 그릇 주세요')">비빔밥 두 그릇 주세요.</span>
+      <div class="sit-phrase-zh">請給我兩碗拌飯。</div>
+      <span class="sit-phrase" onclick="speak('이거 어떻게 드릴까요?')">어떻게 드릴까요?</span>
+      <div class="sit-phrase-zh">您要怎麼樣？（店員用語）</div>
+      <span class="sit-phrase" onclick="speak('계산서 주세요')">계산서 주세요.</span>
+      <div class="sit-phrase-zh">請給我帳單。</div>
+    </div>
+  </div>
+
+  <!-- 價格表達 -->
+  <div class="price-box">
+    <div class="pb-head">가격 표현 — 韓元價格讀法 <span>漢字數字 + 원</span></div>
+    <div class="price-grid">
+      <div class="price-card" onclick="speak('천 원')">
+        <span class="pc-won">1,000</span>
+        <span class="pc-kr">천 원</span>
+        <div class="pc-rom">cheon won</div>
+        <div class="pc-zh">一千韓元</div>
+      </div>
+      <div class="price-card" onclick="speak('오천 원')">
+        <span class="pc-won">5,000</span>
+        <span class="pc-kr">오천 원</span>
+        <div class="pc-rom">o-cheon won</div>
+        <div class="pc-zh">五千韓元</div>
+      </div>
+      <div class="price-card" onclick="speak('만 원')">
+        <span class="pc-won">10,000</span>
+        <span class="pc-kr">만 원</span>
+        <div class="pc-rom">man won</div>
+        <div class="pc-zh">一萬韓元（約230元台幣）</div>
+      </div>
+      <div class="price-card" onclick="speak('이만오천 원')">
+        <span class="pc-won">25,000</span>
+        <span class="pc-kr">이만오천 원</span>
+        <div class="pc-rom">i-man-o-cheon won</div>
+        <div class="pc-zh">兩萬五千韓元</div>
+      </div>
+      <div class="price-card" onclick="speak('삼만 원')">
+        <span class="pc-won">30,000</span>
+        <span class="pc-kr">삼만 원</span>
+        <div class="pc-rom">sam-man won</div>
+        <div class="pc-zh">三萬韓元</div>
+      </div>
+      <div class="price-card" onclick="speak('오만 원')">
+        <span class="pc-won">50,000</span>
+        <span class="pc-kr">오만 원</span>
+        <div class="pc-rom">o-man won</div>
+        <div class="pc-zh">五萬韓元（最大紙幣）</div>
+      </div>
+      <div class="price-card" onclick="speak('칠천오백 원')">
+        <span class="pc-won">7,500</span>
+        <span class="pc-kr">칠천오백 원</span>
+        <div class="pc-rom">chil-cheon-o-baek won</div>
+        <div class="pc-zh">七千五百韓元</div>
+      </div>
+      <div class="price-card" onclick="speak('얼마예요?')">
+        <span class="pc-won">얼마?</span>
+        <span class="pc-kr">얼마예요?</span>
+        <div class="pc-rom">eol-ma-ye-yo?</div>
+        <div class="pc-zh">多少錢？（核心問句）</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 量詞 -->
+  <div class="counter-box">
+    <div class="cb-head">단위명사 — 購物點餐必備量詞 <span>固有數字 + 量詞</span></div>
+    <div class="counter-grid">
+      <div class="counter-card">
+        <div class="cc-tag">物品通用</div>
+        <span class="cc-formula" onclick="speak('하나 둘 셋 개')">하나/둘/셋 + 개</span>
+        <div class="cc-zh">個（通用量詞）</div>
+        <div class="cc-note">
+          사과 <strong>한 개</strong>（一個蘋果）<br>
+          과자 <strong>두 개</strong>（兩包餅乾）<br>
+          注：하나→한、둘→두、셋→세（量詞前縮略）
+        </div>
+      </div>
+      <div class="counter-card">
+        <div class="cc-tag">飲品</div>
+        <span class="cc-formula" onclick="speak('한 잔 두 잔')">하나/둘 + 잔</span>
+        <div class="cc-zh">杯（飲料量詞）</div>
+        <div class="cc-note">
+          커피 <strong>한 잔</strong>（一杯咖啡）<br>
+          물 <strong>두 잔</strong>（兩杯水）<br>
+          맥주 <strong>세 잔</strong>（三杯啤酒）
+        </div>
+      </div>
+      <div class="counter-card">
+        <div class="cc-tag">碗裝食物</div>
+        <span class="cc-formula" onclick="speak('한 그릇 두 그릇')">하나/둘 + 그릇</span>
+        <div class="cc-zh">碗（飯食量詞）</div>
+        <div class="cc-note">
+          비빔밥 <strong>한 그릇</strong>（一碗拌飯）<br>
+          라면 <strong>두 그릇</strong>（兩碗泡麵）<br>
+          국밥 <strong>세 그릇</strong>（三碗湯飯）
+        </div>
+      </div>
+      <div class="counter-card">
+        <div class="cc-tag">瓶裝</div>
+        <span class="cc-formula" onclick="speak('한 병 두 병')">하나/둘 + 병</span>
+        <div class="cc-zh">瓶（瓶裝量詞）</div>
+        <div class="cc-note">
+          물 <strong>한 병</strong>（一瓶水）<br>
+          맥주 <strong>두 병</strong>（兩瓶啤酒）<br>
+          소주 <strong>세 병</strong>（三瓶燒酒）
+        </div>
+      </div>
+      <div class="counter-card">
+        <div class="cc-tag">薄片/紙/衣物</div>
+        <span class="cc-formula" onclick="speak('한 장 두 장')">하나/둘 + 장</span>
+        <div class="cc-zh">張/件（紙片類）</div>
+        <div class="cc-note">
+          영수증 <strong>한 장</strong>（一張收據）<br>
+          티셔츠 <strong>두 장</strong>（兩件T恤）<br>
+          종이 <strong>세 장</strong>（三張紙）
+        </div>
+      </div>
+      <div class="counter-card">
+        <div class="cc-tag">人數</div>
+        <span class="cc-formula" onclick="speak('한 명 두 명')">하나/둘 + 명/분</span>
+        <div class="cc-zh">位/名（人數量詞）</div>
+        <div class="cc-note">
+          어른 <strong>두 명</strong>（兩位大人）<br>
+          손님 <strong>세 분</strong>（三位客人，敬語）<br>
+          식당：몇 <strong>분</strong>이세요?（幾位？）
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 請求句型 -->
+  <div class="req-grid">
+    <div class="req-card">
+      <span class="rc-badge">구매/주문 요청</span>
+      <span class="rc-kr" onclick="speak('주세요')">주세요</span>
+      <div class="rc-zh">請給我（購買/點餐）</div>
+      <div class="rc-rule">
+        <strong>N + 주세요</strong>（請給我N）<br>
+        N을/를 생략하고 바로 주세요 可以。<br>
+        數量放在名詞後：<strong>커피 두 잔 주세요</strong>
+      </div>
+      <span class="rc-ex" onclick="speak('아메리카노 한 잔 주세요')">아메리카노 한 잔 주세요.</span>
+      <div class="rc-ex-zh">請給我一杯美式咖啡。</div>
+      <span class="rc-ex" onclick="speak('이거 두 개 주세요')">이거 두 개 주세요.</span>
+      <div class="rc-ex-zh">請給我這個兩個。</div>
+      <span class="rc-ex" onclick="speak('봉투 주세요')">봉투 주세요.</span>
+      <div class="rc-ex-zh">請給我袋子。</div>
+    </div>
+    <div class="req-card">
+      <span class="rc-badge">점원 서비스 표현</span>
+      <span class="rc-kr" onclick="speak('드릴까요?')">드릴까요?</span>
+      <div class="rc-zh">要給您～嗎？（店員敬語）</div>
+      <div class="rc-rule">
+        <strong>어떻게 드릴까요?</strong>（要怎麼樣？）<br>
+        <strong>N 드릴까요?</strong>（要給您N嗎？）<br>
+        드리다 = 주다 的敬語形，對客人使用。
+      </div>
+      <span class="rc-ex" onclick="speak('어떻게 드릴까요?')">어떻게 드릴까요?</span>
+      <div class="rc-ex-zh">您要怎麼樣？（詢問需求）</div>
+      <span class="rc-ex" onclick="speak('봉투 드릴까요?')">봉투 드릴까요?</span>
+      <div class="rc-ex-zh">要給您袋子嗎？</div>
+      <span class="rc-ex" onclick="speak('영수증 드릴까요?')">영수증 드릴까요?</span>
+      <div class="rc-ex-zh">要給您收據嗎？</div>
+    </div>
+    <div class="req-card">
+      <span class="rc-badge">가격 흥정</span>
+      <span class="rc-kr" onclick="speak('얼마예요?')">얼마예요?</span>
+      <div class="rc-zh">多少錢？（詢問價格）</div>
+      <div class="rc-rule">
+        <strong>이거 얼마예요?</strong>（這個多少錢？）<br>
+        <strong>다 해서 얼마예요?</strong>（全部總共多少錢？）<br>
+        <strong>좀 더 싸게 해 주세요.</strong>（請便宜一點。）
+      </div>
+      <span class="rc-ex" onclick="speak('모두 얼마예요?')">모두 얼마예요?</span>
+      <div class="rc-ex-zh">全部多少錢？</div>
+      <span class="rc-ex" onclick="speak('할인이 돼요?')">할인이 돼요?</span>
+      <div class="rc-ex-zh">可以打折嗎？</div>
+      <span class="rc-ex" onclick="speak('조금만 깎아 주세요')">조금만 깎아 주세요.</span>
+      <div class="rc-ex-zh">請稍微便宜一點。</div>
+    </div>
+    <div class="req-card">
+      <span class="rc-badge">결제 표현</span>
+      <span class="rc-kr" onclick="speak('계산할게요')">계산할게요</span>
+      <div class="rc-zh">我要結帳（付款）</div>
+      <div class="rc-rule">
+        <strong>카드로 계산할게요.</strong>（刷卡付款）<br>
+        <strong>현금으로 낼게요.</strong>（付現金）<br>
+        <strong>따로따로 계산해 주세요.</strong>（請分開結帳）
+      </div>
+      <span class="rc-ex" onclick="speak('카드 돼요?')">카드 돼요?</span>
+      <div class="rc-ex-zh">可以刷卡嗎？</div>
+      <span class="rc-ex" onclick="speak('거스름돈 주세요')">거스름돈 주세요.</span>
+      <div class="rc-ex-zh">請給我找零。</div>
+      <span class="rc-ex" onclick="speak('영수증 주세요')">영수증 주세요.</span>
+      <div class="rc-ex-zh">請給我收據。</div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════
+     MODULE 2 · 說
+════════════════════════════════ -->
+<section class="module">
+  <div class="module-head">
+    <span class="module-num">02</span>
+    <span class="module-title">說 — 對話練習與購物模擬器</span>
+    <span class="module-sub">市場購物對話 + 餐廳點餐對話 + 互動購物組句器</span>
+  </div>
+
+  <!-- 購物對話 -->
+  <div class="dialogue-box">
+    <div class="dialogue-header">
+      <span class="dh-label">情境 A</span>
+      <span class="dh-desc">南大門市場，購買伴手禮</span>
+    </div>
+    <div class="dialogue-body">
+      <div class="dialogue-line">
+        <div class="dl-speaker"><div class="sp-dot a">A</div>나나</div>
+        <div class="dl-content">
+          <span class="dl-tag">가격 문의</span>
+          <div class="dl-kr" onclick="speak('저기요, 이 김 세트 얼마예요?')">저기요, 이 김 세트 <span class="dl-hl">얼마예요</span>?</div>
+          <div class="dl-rom">jeo-gi-yo, i gim se-teu eol-ma-ye-yo?</div>
+          <div class="dl-zh">請問，這個海苔禮盒多少錢？</div>
+        </div>
+        <div class="dl-play"><button class="speak-btn" onclick="speak('저기요, 이 김 세트 얼마예요?')">播放</button></div>
+      </div>
+      <div class="dialogue-line">
+        <div class="dl-speaker"><div class="sp-dot b">B</div>상인</div>
+        <div class="dl-content">
+          <span class="dl-tag">가격 안내</span>
+          <div class="dl-kr" onclick="speak('만오천 원이에요. 두 개 사시면 이만오천 원이에요.')">만오천 원이에요. 두 개 사시면 <span class="dl-hl">이만오천 원</span>이에요.</div>
+          <div class="dl-rom">man-o-cheon wo-ni-e-yo. du gae sa-si-myeon i-man-o-cheon wo-ni-e-yo.</div>
+          <div class="dl-zh">15,000韓元。買兩個的話是25,000韓元。</div>
+        </div>
+        <div class="dl-play"><button class="speak-btn" onclick="speak('만오천 원이에요. 두 개 사시면 이만오천 원이에요.')">播放</button></div>
+      </div>
+      <div class="dialogue-line">
+        <div class="dl-speaker"><div class="sp-dot a">A</div>나나</div>
+        <div class="dl-content">
+          <span class="dl-tag">흥정</span>
+          <div class="dl-kr" onclick="speak('조금만 깎아 주세요. 두 개 살게요.')"><span class="dl-hl">조금만 깎아 주세요</span>. 두 개 살게요.</div>
+          <div class="dl-rom">jo-geum-man kka-kka ju-se-yo. du gae sal-ge-yo.</div>
+          <div class="dl-zh">請稍微便宜一點。我要買兩個。</div>
+        </div>
+        <div class="dl-play"><button class="speak-btn" onclick="speak('조금만 깎아 주세요. 두 개 살게요.')">播放</button></div>
+      </div>
+      <div class="dialogue-line">
+        <div class="dl-speaker"><div class="sp-dot b">B</div>상인</div>
+        <div class="dl-content">
+          <span class="dl-tag">할인 제안</span>
+          <div class="dl-kr" onclick="speak('그럼 이만 원에 드릴게요. 어때요?')">그럼 이만 원에 <span class="dl-hl">드릴게요</span>. 어때요?</div>
+          <div class="dl-rom">geu-reom i-man wo-ne deu-ril-ge-yo. eo-ttae-yo?</div>
+          <div class="dl-zh">那麼20,000韓元給您吧。怎麼樣？</div>
+        </div>
+        <div class="dl-play"><button class="speak-btn" onclick="speak('그럼 이만 원에 드릴게요. 어때요?')">播放</button></div>
+      </div>
+      <div class="dialogue-line">
+        <div class="dl-speaker"><div class="sp-dot a">A</div>나나</div>
+        <div class="dl-content">
+          <span class="dl-tag">결제</span>
+          <div class="dl-kr" onclick="speak('좋아요! 카드 돼요?')">좋아요! <span class="dl-hl">카드 돼요</span>?</div>
+          <div class="dl-rom">jo-a-yo! ka-deu dwae-yo?</div>
+          <div class="dl-zh">好的！可以刷卡嗎？</div>
+        </div>
+        <div class="dl-play"><button class="speak-btn" onclick="speak('좋아요! 카드 돼요?')">播放</button></div>
+      </div>
+      <div class="dialogue-line">
+        <div class="dl-speaker"><div class="sp-dot b">B</div>상인</div>
+        <div class="dl-content">
+          <span class="dl-tag">현금 요청</span>
+          <div class="dl-kr" onclick="speak('죄송해요, 현금만 돼요.')">죄송해요, <span class="dl-hl">현금만 돼요</span>.</div>
+          <div class="dl-rom">joe-song-hae-yo, hyeon-geum-man dwae-yo.</div>
+          <div class="dl-zh">不好意思，只能付現金。</div>
+        </div>
+        <div class="dl-play"><button class="speak-btn" onclick="speak('죄송해요, 현금만 돼요.')">播放</button></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 點餐對話 -->
+  <div class="dialogue-box">
+    <div class="dialogue-header">
+      <span class="dh-label">情境 B</span>
+      <span class="dh-desc">韓式餐廳，點餐與結帳</span>
+    </div>
+    <div class="dialogue-body">
+      <div class="dialogue-line">
+        <div class="dl-speaker"><div class="sp-dot b">점원</div></div>
+        <div class="dl-content">
+          <span class="dl-tag">손님 맞이</span>
+          <div class="dl-kr" onclick="speak('어서 오세요! 몇 분이세요?')">어서 오세요! <span class="dl-hl">몇 분</span>이세요?</div>
+          <div class="dl-rom">eo-seo o-se-yo! myeot bu-ni-se-yo?</div>
+          <div class="dl-zh">歡迎光臨！幾位？</div>
+        </div>
+        <div class="dl-play"><button class="speak-btn" onclick="speak('어서 오세요! 몇 분이세요?')">播放</button></div>
+      </div>
+      <div class="dialogue-line">
+        <div class="dl-speaker"><div class="sp-dot a">A</div>나나</div>
+        <div class="dl-content">
+          <span class="dl-tag">인원 안내</span>
+          <div class="dl-kr" onclick="speak('두 명이요.')"><span class="dl-hl">두 명</span>이요.</div>
+          <div class="dl-rom">du myeong-i-yo.</div>
+          <div class="dl-zh">兩位。</div>
+        </div>
+        <div class="dl-play"><button class="speak-btn" onclick="speak('두 명이요.')">播放</button></div>
+      </div>
+      <div class="dialogue-line">
+        <div class="dl-speaker"><div class="sp-dot b">점원</div></div>
+        <div class="dl-content">
+          <span class="dl-tag">주문 받기</span>
+          <div class="dl-kr" onclick="speak('주문하시겠어요?')"><span class="dl-hl">주문하시겠어요</span>?</div>
+          <div class="dl-rom">ju-mun-ha-si-ge-sseo-yo?</div>
+          <div class="dl-zh">您要點餐嗎？</div>
+        </div>
+        <div class="dl-play"><button class="speak-btn" onclick="speak('주문하시겠어요?')">播放</button></div>
+      </div>
+      <div class="dialogue-line">
+        <div class="dl-speaker"><div class="sp-dot a">A</div>나나</div>
+        <div class="dl-content">
+          <span class="dl-tag">주문</span>
+          <div class="dl-kr" onclick="speak('불고기 두 인분이랑 냉면 한 그릇 주세요.')">불고기 두 인분이랑 냉면 <span class="dl-hl">한 그릇 주세요</span>.</div>
+          <div class="dl-rom">bul-go-gi du in-bu-ni-rang naeng-myeon han geu-reut ju-se-yo.</div>
+          <div class="dl-zh">請給我兩份烤肉和一碗冷麵。</div>
+        </div>
+        <div class="dl-play"><button class="speak-btn" onclick="speak('불고기 두 인분이랑 냉면 한 그릇 주세요.')">播放</button></div>
+      </div>
+      <div class="dialogue-line">
+        <div class="dl-speaker"><div class="sp-dot b">점원</div></div>
+        <div class="dl-content">
+          <span class="dl-tag">음료 추가</span>
+          <div class="dl-kr" onclick="speak('음료는 어떻게 드릴까요?')">음료는 <span class="dl-hl">어떻게 드릴까요</span>?</div>
+          <div class="dl-rom">eum-nyo-neun eo-tteo-ke deu-ril-kka-yo?</div>
+          <div class="dl-zh">飲料要怎麼樣？</div>
+        </div>
+        <div class="dl-play"><button class="speak-btn" onclick="speak('음료는 어떻게 드릴까요?')">播放</button></div>
+      </div>
+      <div class="dialogue-line">
+        <div class="dl-speaker"><div class="sp-dot a">A</div>나나</div>
+        <div class="dl-content">
+          <span class="dl-tag">음료 주문</span>
+          <div class="dl-kr" onclick="speak('물 두 잔 주세요.')">물 <span class="dl-hl">두 잔 주세요</span>.</div>
+          <div class="dl-rom">mul du jan ju-se-yo.</div>
+          <div class="dl-zh">請給我兩杯水。</div>
+        </div>
+        <div class="dl-play"><button class="speak-btn" onclick="speak('물 두 잔 주세요.')">播放</button></div>
+      </div>
+      <div class="dialogue-line">
+        <div class="dl-speaker"><div class="sp-dot a">A</div>나나</div>
+        <div class="dl-content">
+          <span class="dl-tag">계산</span>
+          <div class="dl-kr" onclick="speak('저기요, 계산서 주세요.')">저기요, <span class="dl-hl">계산서 주세요</span>.</div>
+          <div class="dl-rom">jeo-gi-yo, gye-san-seo ju-se-yo.</div>
+          <div class="dl-zh">不好意思，請給我帳單。</div>
+        </div>
+        <div class="dl-play"><button class="speak-btn" onclick="speak('저기요, 계산서 주세요.')">播放</button></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 購物模擬器 -->
+  <div class="sim-box">
+    <div class="sim-head">
+      <div>편의점 쇼핑 시뮬레이터 — 選購商品，自動生成購物句</div>
+      <span id="sim-total-disp">합계: 0원</span>
+    </div>
+    <div class="sim-body">
+      <p style="font-size:13px;color:var(--ink-light);margin-bottom:16px;">點擊商品加入購物車，系統自動生成「N 주세요」點購句並計算總額。</p>
+      <div class="sim-shelf" id="sim-shelf"></div>
+      <div class="sim-cart">
+        <div class="sim-cart-title">장바구니 · 購物車</div>
+        <div class="sim-cart-items" id="sim-cart-items">
+          <span style="font-size:13px;color:var(--ink-faint);font-style:italic">아직 상품을 선택하지 않았어요.</span>
+        </div>
+        <div class="sim-total">
+          <span class="sim-total-label">합계 (合計)</span>
+          <span class="sim-total-amt" id="sim-total-kr">0 원</span>
+        </div>
+      </div>
+      <div class="sim-sentence" id="sim-sentence" onclick="speakSimSentence()">상품을 선택하면 주문 문장이 나와요.</div>
+      <div class="sim-sentence-zh" id="sim-sentence-zh">選擇商品後，購物句會自動生成。</div>
+      <div class="sim-btns">
+        <button class="sim-btn primary" onclick="speakSimSentence()">朗讀購物句</button>
+        <button class="sim-btn" onclick="clearCart()">清空購物車</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="recorder-box">
+    <div class="recorder-title">購物與點餐跟讀練習</div>
+    <p style="font-size:13px;color:var(--ink-light);margin-bottom:16px;line-height:1.7">播放示範後跟讀，練習「얼마예요 / 주세요 / 드릴까요 / 계산할게요」四個核心句型的語調。注意主動問（語調上揚）和回答（平穩下落）的差異。</p>
+    <div class="recorder-controls">
+      <button class="rec-btn record" id="recBtn" onclick="toggleRecord()">開始錄音</button>
+      <button class="rec-btn play-rec" id="playRecBtn" onclick="playRecording()" disabled>播放錄音</button>
+      <button class="speak-btn" onclick="speak('이거 얼마예요? 커피 두 잔 주세요. 어떻게 드릴까요? 카드로 계산할게요.')">播放示範</button>
+      <span class="rec-status" id="recStatus">尚未錄音</span>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════
+     MODULE 3 · 讀
+════════════════════════════════ -->
+<section class="module">
+  <div class="module-head">
+    <span class="module-num">03</span>
+    <span class="module-title">讀 — 購物點餐詞彙 30 個</span>
+    <span class="module-sub">購物動詞 · 商品名稱 · 付款方式 · 餐廳用語</span>
+  </div>
+
+  <p class="vocab-intro">
+    以下 30 個詞彙涵蓋購物動詞（사다/팔다/고르다）、常見商品、付款方式，以及餐廳點餐的必備表達。TOPIK I 聽力的購物情境幾乎每次都考「多少錢、買幾個、怎麼付款」，這 30 個詞彙是最高頻的考試詞彙群。
+  </p>
+
+  <div class="vocab-grid">
+    <div class="vocab-item" onclick="speak('사다')">
+      <span class="vi-kr">사다</span><div class="vi-zh">買</div>
+      <div class="vi-rom">sa-da</div><div class="vi-tag">쇼핑 동사</div>
+    </div>
+    <div class="vocab-item" onclick="speak('팔다')">
+      <span class="vi-kr">팔다</span><div class="vi-zh">賣</div>
+      <div class="vi-rom">pal-da</div><div class="vi-tag">쇼핑 동사</div>
+    </div>
+    <div class="vocab-item" onclick="speak('고르다')">
+      <span class="vi-kr">고르다</span><div class="vi-zh">挑選</div>
+      <div class="vi-rom">go-reu-da</div><div class="vi-tag">쇼핑 동사</div>
+    </div>
+    <div class="vocab-item" onclick="speak('주문하다')">
+      <span class="vi-kr">주문하다</span><div class="vi-zh">點餐、訂購</div>
+      <div class="vi-rom">ju-mun-ha-da</div><div class="vi-tag">식당 동사</div>
+    </div>
+    <div class="vocab-item" onclick="speak('계산하다')">
+      <span class="vi-kr">계산하다</span><div class="vi-zh">結帳、計算</div>
+      <div class="vi-rom">gye-san-ha-da</div><div class="vi-tag">결제 동사</div>
+    </div>
+    <div class="vocab-item" onclick="speak('드리다')">
+      <span class="vi-kr">드리다</span><div class="vi-zh">給（주다의 경어）</div>
+      <div class="vi-rom">deu-ri-da</div><div class="vi-tag">경어 동사</div>
+    </div>
+    <div class="vocab-item" onclick="speak('얼마예요')">
+      <span class="vi-kr">얼마예요?</span><div class="vi-zh">多少錢？</div>
+      <div class="vi-rom">eol-ma-ye-yo?</div><div class="vi-tag">핵심 표현</div>
+    </div>
+    <div class="vocab-item" onclick="speak('주세요')">
+      <span class="vi-kr">주세요</span><div class="vi-zh">請給我</div>
+      <div class="vi-rom">ju-se-yo</div><div class="vi-tag">핵심 표현</div>
+    </div>
+    <div class="vocab-item" onclick="speak('싸다')">
+      <span class="vi-kr">싸다 / 비싸다</span><div class="vi-zh">便宜 / 貴</div>
+      <div class="vi-rom">ssa-da / bi-ssa-da</div><div class="vi-tag">가격 형용사</div>
+    </div>
+    <div class="vocab-item" onclick="speak('할인')">
+      <span class="vi-kr">할인</span><div class="vi-zh">折扣、打折</div>
+      <div class="vi-rom">ha-rin</div><div class="vi-tag">쇼핑</div>
+    </div>
+    <div class="vocab-item" onclick="speak('영수증')">
+      <span class="vi-kr">영수증</span><div class="vi-zh">收據</div>
+      <div class="vi-rom">yeong-su-jeung</div><div class="vi-tag">쇼핑</div>
+    </div>
+    <div class="vocab-item" onclick="speak('봉투')">
+      <span class="vi-kr">봉투</span><div class="vi-zh">袋子（購物袋）</div>
+      <div class="vi-rom">bong-tu</div><div class="vi-tag">쇼핑</div>
+    </div>
+    <div class="vocab-item" onclick="speak('카드')">
+      <span class="vi-kr">카드 / 현금</span><div class="vi-zh">信用卡 / 現金</div>
+      <div class="vi-rom">ka-deu / hyeon-geum</div><div class="vi-tag">결제</div>
+    </div>
+    <div class="vocab-item" onclick="speak('거스름돈')">
+      <span class="vi-kr">거스름돈</span><div class="vi-zh">找零</div>
+      <div class="vi-rom">geo-seu-reum-don</div><div class="vi-tag">결제</div>
+    </div>
+    <div class="vocab-item" onclick="speak('계산서')">
+      <span class="vi-kr">계산서</span><div class="vi-zh">帳單</div>
+      <div class="vi-rom">gye-san-seo</div><div class="vi-tag">식당</div>
+    </div>
+    <div class="vocab-item" onclick="speak('메뉴')">
+      <span class="vi-kr">메뉴</span><div class="vi-zh">菜單</div>
+      <div class="vi-rom">me-nyu</div><div class="vi-tag">식당</div>
+    </div>
+    <div class="vocab-item" onclick="speak('인분')">
+      <span class="vi-kr">인분</span><div class="vi-zh">人份（份量量詞）</div>
+      <div class="vi-rom">in-bun</div><div class="vi-tag">단위</div>
+    </div>
+    <div class="vocab-item" onclick="speak('한 개')">
+      <span class="vi-kr">개</span><div class="vi-zh">個（通用量詞）</div>
+      <div class="vi-rom">gae</div><div class="vi-tag">단위명사</div>
+    </div>
+    <div class="vocab-item" onclick="speak('한 잔')">
+      <span class="vi-kr">잔</span><div class="vi-zh">杯（飲料量詞）</div>
+      <div class="vi-rom">jan</div><div class="vi-tag">단위명사</div>
+    </div>
+    <div class="vocab-item" onclick="speak('한 그릇')">
+      <span class="vi-kr">그릇</span><div class="vi-zh">碗（食物量詞）</div>
+      <div class="vi-rom">geu-reut</div><div class="vi-tag">단위명사</div>
+    </div>
+    <div class="vocab-item" onclick="speak('한 병')">
+      <span class="vi-kr">병</span><div class="vi-zh">瓶（瓶裝量詞）</div>
+      <div class="vi-rom">byeong</div><div class="vi-tag">단위명사</div>
+    </div>
+    <div class="vocab-item" onclick="speak('한 장')">
+      <span class="vi-kr">장</span><div class="vi-zh">張/件（紙布類）</div>
+      <div class="vi-rom">jang</div><div class="vi-tag">단위명사</div>
+    </div>
+    <div class="vocab-item" onclick="speak('어서 오세요')">
+      <span class="vi-kr">어서 오세요</span><div class="vi-zh">歡迎光臨</div>
+      <div class="vi-rom">eo-seo o-se-yo</div><div class="vi-tag">점원 표현</div>
+    </div>
+    <div class="vocab-item" onclick="speak('몇 분이세요')">
+      <span class="vi-kr">몇 분이세요?</span><div class="vi-zh">幾位？</div>
+      <div class="vi-rom">myeot bu-ni-se-yo?</div><div class="vi-tag">점원 표현</div>
+    </div>
+    <div class="vocab-item" onclick="speak('포장해 드릴까요')">
+      <span class="vi-kr">포장해 드릴까요?</span><div class="vi-zh">要幫您打包嗎？</div>
+      <div class="vi-rom">po-jang-hae deu-ril-kka-yo?</div><div class="vi-tag">점원 표현</div>
+    </div>
+    <div class="vocab-item" onclick="speak('드시고 가세요 아니면 가져가세요')">
+      <span class="vi-kr">드시고 가세요? / 가져가세요?</span><div class="vi-zh">內用？外帶？</div>
+      <div class="vi-rom">deu-si-go / ga-jyeo-ga-se-yo</div><div class="vi-tag">점원 표현</div>
+    </div>
+    <div class="vocab-item" onclick="speak('다 해서')">
+      <span class="vi-kr">다 해서</span><div class="vi-zh">總共、全部算</div>
+      <div class="vi-rom">da hae-seo</div><div class="vi-tag">계산 표현</div>
+    </div>
+    <div class="vocab-item" onclick="speak('따로따로')">
+      <span class="vi-kr">따로따로</span><div class="vi-zh">分開（各付各的）</div>
+      <div class="vi-rom">tta-ro-tta-ro</div><div class="vi-tag">계산 표현</div>
+    </div>
+    <div class="vocab-item" onclick="speak('같이 계산해요')">
+      <span class="vi-kr">같이 계산해요</span><div class="vi-zh">一起結帳</div>
+      <div class="vi-rom">ga-chi gye-san-hae-yo</div><div class="vi-tag">계산 표현</div>
+    </div>
+    <div class="vocab-item" onclick="speak('포장')">
+      <span class="vi-kr">포장 / 테이크아웃</span><div class="vi-zh">打包 / 外帶</div>
+      <div class="vi-rom">po-jang / te-i-keu-a-ut</div><div class="vi-tag">식당</div>
+    </div>
+  </div>
+  <p class="vocab-hint">共 30 個詞彙 · 購物動詞 + 量詞 + 結帳表達 + 餐廳用語 · TOPIK 生活情境必備</p>
+
+  <div class="reading-box">
+    <div class="reading-header">
+      <span>閱讀練習 — 明洞購物日記</span>
+      <button class="speak-btn" onclick="speak('오늘 명동에서 쇼핑을 했어요. 먼저 화장품 가게에 들어갔어요. 마스크팩이 얼마예요? 하고 물어봤어요. 한 장에 천오백 원이에요. 라고 했어요. 그래서 다섯 장 주세요. 라고 했어요. 다음으로 분식집에서 떡볶이 한 인분이랑 순대 두 개 주세요. 라고 주문했어요. 다 해서 팔천 원이에요. 정말 싸고 맛있었어요!')">播放全文</button>
+    </div>
+    <div class="reading-body">
+      <div class="reading-text" onclick="speak('오늘 명동에서 쇼핑을 했어요. 먼저 화장품 가게에 들어갔어요. 마스크팩이 얼마예요? 하고 물어봤어요. 한 장에 천오백 원이에요. 라고 했어요. 그래서 다섯 장 주세요. 라고 했어요. 다음으로 분식집에서 떡볶이 한 인분이랑 순대 두 개 주세요. 라고 주문했어요. 다 해서 팔천 원이에요. 정말 싸고 맛있었어요!')">
+        오늘 명동에서 <span class="r-shop">쇼핑</span>을 했어요.<br>
+        먼저 화장품 가게에 들어갔어요.<br>
+        「마스크팩이 <span class="r-price">얼마예요</span>?」 하고 물어봤어요.<br>
+        「<span class="r-price">한 장에 천오백 원</span>이에요.」 라고 했어요.<br>
+        그래서 「다섯 장 <span class="r-req">주세요</span>.」 라고 했어요.<br>
+        다음으로 분식집에서 「떡볶이 한 인분이랑 순대 두 개 <span class="r-req">주세요</span>.」 라고 주문했어요.<br>
+        「다 해서 <span class="r-price">팔천 원</span>이에요.」<br>
+        정말 싸고 맛있었어요!
+      </div>
+      <div class="reading-rom">
+        o-neul myeong-dong-e-seo syo-ping-eul hae-sseo-yo.<br>
+        meon-jeo hwa-jang-pum ga-ge-e deu-reo-ga-sseo-yo.<br>
+        ma-seu-keu-paeg-i eol-ma-ye-yo? ha-go mu-reo-bwa-sseo-yo.<br>
+        han jang-e cheo-no-baek wo-ni-e-yo. ra-go hae-sseo-yo.<br>
+        geu-rae-seo da-seot jang ju-se-yo. ra-go hae-sseo-yo.<br>
+        da-eu-meu-ro bun-sik-ji-be-seo tteok-bo-gi han in-bu-ni-rang sun-dae du gae ju-se-yo.<br>
+        da hae-seo pal-cheon wo-ni-e-yo.<br>
+        jeong-mal ssa-go ma-si-sseo-sseo-yo!
+      </div>
+      <div class="reading-zh">
+        今天在明洞購物了。<br>
+        首先走進了化妝品店。<br>
+        問了「面膜多少錢？」<br>
+        說是「一張1,500韓元。」<br>
+        於是說了「請給我五張。」<br>
+        接下來在小吃店點了「請給我一份辣炒年糕和兩個豬血腸。」<br>
+        「全部共8,000韓元。」<br>
+        真的又便宜又好吃！
+        <div style="margin-top:10px;font-size:12px;color:var(--red)">
+          ▸ <span style="color:#1a4a7a">藍色購物詞</span>：쇼핑、화장품 가게、분식집<br>
+          ▸ <span style="color:#7a3a10">琥珀價格</span>：얼마예요/천오백 원/팔천 원 — 韓元數字讀法<br>
+          ▸ <span style="color:#3a1a7a">紫色請求句</span>：주세요 × 2 — 兩種情境（購物+點餐）
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════
+     MODULE 4 · 寫
+════════════════════════════════ -->
+<section class="module">
+  <div class="module-head">
+    <span class="module-num">04</span>
+    <span class="module-title">寫 — 購物點餐句描摹</span>
+    <span class="module-sub">8組核心句，強化얼마/주세요/계산 字形記憶</span>
+  </div>
+  <div class="writing-intro">
+    描摹時注意「주세요」（注意 주 vs 드리다 的字形差異）、「얼마예요」（얼마 = 多少，是固定疑問詞）、以及量詞組合（두 잔/한 그릇）中固有數字縮略形（하나→한、둘→두）。
+  </div>
+
+  <div class="trace-grid">
+    <div class="trace-card">
+      <div class="trace-top">얼마예요?<br><span style="font-size:10px;color:var(--ink-faint)">多少錢？</span></div>
+      <div class="trace-canvas-wrap"><div class="trace-guide"><span class="trace-guide-char" style="font-size:22px">얼마</span></div><canvas class="trace-canvas" width="200" height="88"></canvas></div>
+      <div class="trace-actions"><button class="trace-btn" onclick="clearCanvas(this)">清除</button><button class="trace-btn" onclick="speak('얼마예요?')">發音</button></div>
+    </div>
+    <div class="trace-card">
+      <div class="trace-top">주세요<br><span style="font-size:10px;color:var(--ink-faint)">請給我</span></div>
+      <div class="trace-canvas-wrap"><div class="trace-guide"><span class="trace-guide-char">주세요</span></div><canvas class="trace-canvas" width="200" height="88"></canvas></div>
+      <div class="trace-actions"><button class="trace-btn" onclick="clearCanvas(this)">清除</button><button class="trace-btn" onclick="speak('주세요')">發音</button></div>
+    </div>
+    <div class="trace-card">
+      <div class="trace-top">두 잔 주세요<br><span style="font-size:10px;color:var(--ink-faint)">請給我兩杯</span></div>
+      <div class="trace-canvas-wrap"><div class="trace-guide"><span class="trace-guide-char" style="font-size:22px">두 잔</span></div><canvas class="trace-canvas" width="200" height="88"></canvas></div>
+      <div class="trace-actions"><button class="trace-btn" onclick="clearCanvas(this)">清除</button><button class="trace-btn" onclick="speak('두 잔 주세요')">發音</button></div>
+    </div>
+    <div class="trace-card">
+      <div class="trace-top">드릴까요?<br><span style="font-size:10px;color:var(--ink-faint)">要給您嗎？</span></div>
+      <div class="trace-canvas-wrap"><div class="trace-guide"><span class="trace-guide-char" style="font-size:20px">드릴까요</span></div><canvas class="trace-canvas" width="200" height="88"></canvas></div>
+      <div class="trace-actions"><button class="trace-btn" onclick="clearCanvas(this)">清除</button><button class="trace-btn" onclick="speak('드릴까요?')">發音</button></div>
+    </div>
+    <div class="trace-card">
+      <div class="trace-top">계산할게요<br><span style="font-size:10px;color:var(--ink-faint)">我要結帳</span></div>
+      <div class="trace-canvas-wrap"><div class="trace-guide"><span class="trace-guide-char" style="font-size:18px">계산</span></div><canvas class="trace-canvas" width="200" height="88"></canvas></div>
+      <div class="trace-actions"><button class="trace-btn" onclick="clearCanvas(this)">清除</button><button class="trace-btn" onclick="speak('계산할게요')">發音</button></div>
+    </div>
+    <div class="trace-card">
+      <div class="trace-top">만 원<br><span style="font-size:10px;color:var(--ink-faint)">10,000韓元</span></div>
+      <div class="trace-canvas-wrap"><div class="trace-guide"><span class="trace-guide-char">만 원</span></div><canvas class="trace-canvas" width="200" height="88"></canvas></div>
+      <div class="trace-actions"><button class="trace-btn" onclick="clearCanvas(this)">清除</button><button class="trace-btn" onclick="speak('만 원')">發音</button></div>
+    </div>
+    <div class="trace-card">
+      <div class="trace-top">몇 분이세요?<br><span style="font-size:10px;color:var(--ink-faint)">幾位？</span></div>
+      <div class="trace-canvas-wrap"><div class="trace-guide"><span class="trace-guide-char" style="font-size:18px">몇 분</span></div><canvas class="trace-canvas" width="200" height="88"></canvas></div>
+      <div class="trace-actions"><button class="trace-btn" onclick="clearCanvas(this)">清除</button><button class="trace-btn" onclick="speak('몇 분이세요?')">發音</button></div>
+    </div>
+    <div class="trace-card">
+      <div class="trace-top">영수증 주세요<br><span style="font-size:10px;color:var(--ink-faint)">請給我收據</span></div>
+      <div class="trace-canvas-wrap"><div class="trace-guide"><span class="trace-guide-char" style="font-size:18px">영수증</span></div><canvas class="trace-canvas" width="200" height="88"></canvas></div>
+      <div class="trace-actions"><button class="trace-btn" onclick="clearCanvas(this)">清除</button><button class="trace-btn" onclick="speak('영수증 주세요')">發音</button></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════
+     MODULE 5 · TOPIK 模擬
+════════════════════════════════ -->
+<section class="module">
+  <div class="module-head">
+    <span class="module-num">05</span>
+    <span class="module-title">TOPIK 模擬考題</span>
+    <span class="module-sub">5 題 · 量詞選擇 · 價格計算 · 對話理解 · 주세요/드릴까요 區別</span>
+  </div>
+
+  <div class="quiz-intro">
+    購物情境是 TOPIK I 聽力最高頻的場景之一。解題策略：① 量詞搭配（잔=飲料、그릇=碗食、개=通用）；② 固有數字＋量詞縮略（하나→한、둘→두、셋→세、넷→네）；③ 주세요（顧客請求）vs 드릴까요（店員詢問）的說話者方向。
+  </div>
+
+  <div class="quiz-item" id="q1">
+    <div class="quiz-q">
+      <div class="quiz-num">第 1 題 · 量詞選擇</div>
+      <div class="quiz-question">「아메리카노 두 ___ 주세요.（請給我兩杯美式咖啡。）」空格應填？</div>
+      <div class="quiz-kr" onclick="speak('아메리카노 두 잔 주세요.')">아메리카노 두 ___ 주세요.</div>
+    </div>
+    <div class="quiz-options">
+      <button class="quiz-opt" onclick="answer('q1',this,false,'개는通用量詞，可以用，但아메리카노（咖啡）是液體飲品，慣用잔（杯），두 개主要用於固體物品。')">
+        <span class="opt-letter">A</span><span class="quiz-opt-kr">개</span>（個）
+      </button>
+      <button class="quiz-opt" onclick="answer('q1',this,true,'正確！잔은飲料專用量詞：커피/차/맥주/물 등 음료에 사용。두 잔 = 兩杯，注意둘→두（量詞前縮略）。')">
+        <span class="opt-letter">B</span><span class="quiz-opt-kr">잔</span>（杯）
+      </button>
+      <button class="quiz-opt" onclick="answer('q1',this,false,'그릇은碗裝食物量詞：비빔밥/라면/국 등에 사용。咖啡用잔，不用그릇。')">
+        <span class="opt-letter">C</span><span class="quiz-opt-kr">그릇</span>（碗）
+      </button>
+      <button class="quiz-opt" onclick="answer('q1',this,false,'병은瓶裝量詞：물병/맥주병/소주병에 사용。咖啡通常不以瓶計，用잔。')">
+        <span class="opt-letter">D</span><span class="quiz-opt-kr">병</span>（瓶）
+      </button>
+    </div>
+    <div class="quiz-feedback" id="q1-fb"></div>
+  </div>
+
+  <div class="quiz-item" id="q2">
+    <div class="quiz-q">
+      <div class="quiz-num">第 2 題 · 固有數字縮略</div>
+      <div class="quiz-question">「사과 ___ 개 주세요.（請給我三個蘋果。）」填入「三」的正確形式？</div>
+    </div>
+    <div class="quiz-options">
+      <button class="quiz-opt" onclick="answer('q2',this,false,'셋은固有數字三的原形，但量詞前需縮略：셋→세。셋 개不是標準用法，應用세 개。')">
+        <span class="opt-letter">A</span><span class="quiz-opt-kr">셋</span>（셋 個，原形）
+      </button>
+      <button class="quiz-opt" onclick="answer('q2',this,false,'삼은漢字數字三，漢字數字用於金額（삼천 원）、日期（삼 월）等，不與개/잔/그릇等固有量詞搭配。')">
+        <span class="opt-letter">B</span><span class="quiz-opt-kr">삼</span>（三，漢字）
+      </button>
+      <button class="quiz-opt" onclick="answer('q2',this,true,'正確！셋→세（量詞前縮略）：세 개 = 三個。縮略規則：하나→한、둘→두、셋→세、넷→네。TOPIK 必考！')">
+        <span class="opt-letter">C</span><span class="quiz-opt-kr">세</span>（셋의 縮略形）
+      </button>
+      <button class="quiz-opt" onclick="answer('q2',this,false,'두는둘的縮略，是「二」，不是「三」。두 개 = 兩個，題目要的是三個。')">
+        <span class="opt-letter">D</span><span class="quiz-opt-kr">두</span>（둘의 縮略，二）
+      </button>
+    </div>
+    <div class="quiz-feedback" id="q2-fb"></div>
+  </div>
+
+  <div class="quiz-item" id="q3">
+    <div class="quiz-q">
+      <div class="quiz-num">第 3 題 · 價格計算</div>
+      <div class="quiz-question">「아이스크림은 하나에 이천 원이에요. 세 개 사면 얼마예요?」</div>
+      <div class="quiz-kr" onclick="speak('아이스크림은 하나에 이천 원이에요. 세 개 사면 얼마예요?')">아이스크림 하나 = 이천 원<br>세 개 = ?</div>
+    </div>
+    <div class="quiz-options">
+      <button class="quiz-opt" onclick="answer('q3',this,false,'이천 원은一個的單價，不是三個的總價。세 개 = 3개이므로，이천 원 × 3 = 육천 원。')">
+        <span class="opt-letter">A</span><span class="quiz-opt-kr">이천 원</span>（2,000韓元）
+      </button>
+      <button class="quiz-opt" onclick="answer('q3',this,false,'사천 원은 2,000 × 2 = 4,000，兩個的價格，不是三個。')">
+        <span class="opt-letter">B</span><span class="quiz-opt-kr">사천 원</span>（4,000韓元）
+      </button>
+      <button class="quiz-opt" onclick="answer('q3',this,true,'正確！이천 원 × 세 개 = 육천 원（6,000韓元）。韓元計算：이천（2,000）× 3 = 육천（6,000）。육천 원이에요。')">
+        <span class="opt-letter">C</span><span class="quiz-opt-kr">육천 원</span>（6,000韓元）
+      </button>
+      <button class="quiz-opt" onclick="answer('q3',this,false,'팔천 원은 2,000 × 4 = 8,000，四個的價格，不是三個。')">
+        <span class="opt-letter">D</span><span class="quiz-opt-kr">팔천 원</span>（8,000韓元）
+      </button>
+    </div>
+    <div class="quiz-feedback" id="q3-fb"></div>
+  </div>
+
+  <div class="quiz-item" id="q4">
+    <div class="quiz-q">
+      <div class="quiz-num">第 4 題 · 드릴까요 vs 주세요</div>
+      <div class="quiz-question">「봉투 ___ ?」 空格填入哪個最自然？（說話者是店員，詢問顧客是否需要袋子）</div>
+    </div>
+    <div class="quiz-options">
+      <button class="quiz-opt" onclick="answer('q4',this,false,'봉투 주세요是顧客對店員說的（請給我袋子），不是店員問顧客，方向相反。')">
+        <span class="opt-letter">A</span><span class="quiz-opt-kr">주세요</span>（顧客→店員）
+      </button>
+      <button class="quiz-opt" onclick="answer('q4',this,true,'正確！봉투 드릴까요?是店員問顧客「要給您袋子嗎？」드리다是주다的敬語，店員對顧客用드리다表敬重，드릴까요=要給您嗎（詢問）。')">
+        <span class="opt-letter">B</span><span class="quiz-opt-kr">드릴까요?</span>（店員→顧客，敬語）
+      </button>
+      <button class="quiz-opt" onclick="answer('q4',this,false,'드세요是請吃/請用（먹다的敬語命令），봉투 드세요語意不通（袋子不是吃的）。')">
+        <span class="opt-letter">C</span><span class="quiz-opt-kr">드세요</span>（請用，飲食敬語）
+      </button>
+      <button class="quiz-opt" onclick="answer('q4',this,false,'사세요是請買，봉투 사세요（請買袋子）語氣不當，店員不會用命令句讓顧客買袋子。')">
+        <span class="opt-letter">D</span><span class="quiz-opt-kr">사세요</span>（請買）
+      </button>
+    </div>
+    <div class="quiz-feedback" id="q4-fb"></div>
+  </div>
+
+  <div class="quiz-item" id="q5">
+    <div class="quiz-q">
+      <div class="quiz-num">第 5 題 · 綜合對話理解</div>
+      <div class="quiz-question">閱讀對話，顧客最後付了多少錢？</div>
+      <div class="quiz-kr" onclick="speak('가: 이 티셔츠 얼마예요? 나: 이만 원이에요. 가: 두 장 살게요. 할인 안 돼요? 나: 두 장 사시면 오천 원 할인해 드릴게요. 가: 그럼 두 장 주세요.')">가: 이 티셔츠 얼마예요?<br>나: 이만 원이에요.<br>가: 두 장 살게요. 할인 안 돼요?<br>나: 두 장 사시면 오천 원 할인해 드릴게요.<br>가: 그럼 두 장 주세요.</div>
+    </div>
+    <div class="quiz-options">
+      <button class="quiz-opt" onclick="answer('q5',this,false,'이만 원은티셔츠 한 장 가격이에요，顧客買了兩張，所以基礎價格是이만 원 × 2 = 사만 원，再扣折扣。')">
+        <span class="opt-letter">A</span><span class="quiz-opt-kr">이만 원</span>（20,000韓元）
+      </button>
+      <button class="quiz-opt" onclick="answer('q5',this,false,'사만 원은할인 전 가격（折扣前），이만 원 × 두 장 = 사만 원。但要減去오천 원 할인（5,000折扣）。')">
+        <span class="opt-letter">B</span><span class="quiz-opt-kr">사만 원</span>（40,000韓元）
+      </button>
+      <button class="quiz-opt" onclick="answer('q5',this,true,'正確！이만 원 × 2장 = 사만 원，再減오천 원 할인：사만 원 - 오천 원 = 삼만오천 원（35,000韓元）。')">
+        <span class="opt-letter">C</span><span class="quiz-opt-kr">삼만오천 원</span>（35,000韓元）
+      </button>
+      <button class="quiz-opt" onclick="answer('q5',this,false,'삼만 원은計算不正確，사만 원 - 오천 원 = 삼만오천 원，不是삼만 원。')">
+        <span class="opt-letter">D</span><span class="quiz-opt-kr">삼만 원</span>（30,000韓元）
+      </button>
+    </div>
+    <div class="quiz-feedback" id="q5-fb"></div>
+  </div>
+
+  <div class="score-display" id="scoreDisplay">
+    <div class="score-num" id="scoreNum">0/5</div>
+    <div class="score-label">
+      <strong id="scoreMsg">測驗完成</strong>
+      <span id="scoreDetail">Day 17 將進入 TOPIK 模擬特訓 — 綜合聽力與閱讀策略！</span>
+    </div>
+    <button class="retry-btn" onclick="retryQuiz()">重新作答</button>
+  </div>
+</section>
+
+</main>
+
+<nav class="bottom-nav">
+  <a class="bnav-back" href="day15.html">Day 15 — 交通與出行</a>
+  <span class="bnav-center">Day 16 / 20</span>
+  <a class="bnav-next" href="day17.html">Day 17 — TOPIK 模擬特訓 I</a>
+</nav>
+
+<script>
+/* ══ VOICE ══ */
+let allVoices=[],femaleVoices=[],maleVoices=[],currentGender='female';
+const FKW=['female','woman','girl','heami','yuna','ji-ho','joowon','sun hi','google 한국의 여성','seoyeon','yu-ri','nari'];
+const MKW=['male','man','boy','daniel','hyun','junho','google 한국의 남성','in-jun','ji-hun'];
+function cv(v){const n=v.name.toLowerCase();if(MKW.some(k=>n.includes(k)))return'male';if(FKW.some(k=>n.includes(k)))return'female';return null;}
+function loadVoices(){
+  allVoices=window.speechSynthesis.getVoices().filter(v=>v.lang.startsWith('ko'));
+  femaleVoices=[];maleVoices=[];
+  allVoices.forEach(v=>{const g=cv(v);if(g==='female')femaleVoices.push(v);else if(g==='male')maleVoices.push(v);});
+  if(!femaleVoices.length&&allVoices.length)femaleVoices.push(allVoices[0]);
+  if(!maleVoices.length&&allVoices.length>1)maleVoices.push(allVoices[1]);
+  if(!maleVoices.length&&allVoices.length)maleVoices.push(allVoices[0]);
+  updateVoiceStatus();
+}
+function updateVoiceStatus(){
+  const el=document.getElementById('voiceStatus');if(!el)return;
+  if(!allVoices.length){el.textContent='無韓語語音';el.style.color='#c0392b';return;}
+  const pool=currentGender==='female'?femaleVoices:maleVoices;
+  el.textContent=pool[0]?pool[0].name.substring(0,18):'預設';
+  document.getElementById('btnFemale').textContent=`女聲 (${femaleVoices.length})`;
+  document.getElementById('btnMale').textContent=`男聲 (${maleVoices.length})`;
+}
+function setGender(g){
+  currentGender=g;
+  document.getElementById('btnFemale').classList.toggle('active',g==='female');
+  document.getElementById('btnMale').classList.toggle('active',g==='male');
+  updateVoiceStatus();speak('안녕하세요');
+}
+if('speechSynthesis'in window){
+  window.speechSynthesis.getVoices().length?loadVoices():window.speechSynthesis.addEventListener('voiceschanged',loadVoices);
+  setTimeout(loadVoices,800);
+}
+function speak(text,rate){
+  if(!('speechSynthesis'in window))return;
+  window.speechSynthesis.cancel();
+  const u=new SpeechSynthesisUtterance(text);
+  u.lang='ko-KR';u.rate=rate||0.82;
+  const pool=currentGender==='male'?maleVoices:femaleVoices;
+  if(pool.length)u.voice=pool[0];
+  u.pitch=currentGender==='male'?0.85:1.1;
+  window.speechSynthesis.speak(u);
+}
+
+/* ══ SHOPPING SIMULATOR ══ */
+const shopItems=[
+  {kr:'아메리카노',zh:'美式咖啡',price:4500,unit:'잔',counter:'두/세/네'},
+  {kr:'라떼',zh:'拿鐵',price:5000,unit:'잔',counter:'두/세/네'},
+  {kr:'김밥',zh:'海苔飯捲',price:3500,unit:'줄',counter:'두/세/네'},
+  {kr:'마스크팩',zh:'面膜',price:1500,unit:'장',counter:'두/세/네'},
+  {kr:'물',zh:'礦泉水',price:1000,unit:'병',counter:'두/세/네'},
+  {kr:'과자',zh:'餅乾',price:2000,unit:'개',counter:'두/세/네'},
+  {kr:'떡볶이',zh:'辣炒年糕',price:4000,unit:'인분',counter:'두/세/네'},
+  {kr:'티셔츠',zh:'T恤',price:15000,unit:'장',counter:'두/세/네'},
+];
+const numKr=['한','두','세','네','다섯','여섯'];
+let cart={};
+
+function renderShelf(){
+  const el=document.getElementById('sim-shelf');
+  el.innerHTML='';
+  shopItems.forEach((item,i)=>{
+    const qty=cart[i]||0;
+    const div=document.createElement('div');
+    div.className='sim-item'+(qty>0?' in-cart':'');
+    div.id='sim-item-'+i;
+    div.innerHTML=`
+      <span class="si-name">${item.kr}</span>
+      <div class="si-zh">${item.zh}</div>
+      <div class="si-price">${item.price.toLocaleString()}원</div>
+      <div class="si-unit">${item.unit}당 · ${qty>0?numKr[qty-1]+' '+item.unit:''}</div>
+    `;
+    div.onclick=()=>addToCart(i);
+    el.appendChild(div);
+  });
+}
+
+function addToCart(i){
+  cart[i]=(cart[i]||0)+1;
+  if(cart[i]>6)cart[i]=1;
+  renderShelf();
+  renderCart();
+}
+
+function renderCart(){
+  const el=document.getElementById('sim-cart-items');
+  const keys=Object.keys(cart).filter(k=>cart[k]>0);
+  if(!keys.length){
+    el.innerHTML='<span style="font-size:13px;color:var(--ink-faint);font-style:italic">아직 상품을 선택하지 않았어요.</span>';
+    document.getElementById('sim-total-kr').textContent='0 원';
+    document.getElementById('sim-total-disp').textContent='합계: 0원';
+    document.getElementById('sim-sentence').textContent='상품을 선택하면 주문 문장이 나와요.';
+    document.getElementById('sim-sentence-zh').textContent='選擇商品後，購物句會自動生成。';
+    return;
+  }
+  el.innerHTML='';
+  let total=0;
+  keys.forEach(k=>{
+    const item=shopItems[k];
+    const qty=cart[k];
+    total+=item.price*qty;
+    const pill=document.createElement('div');
+    pill.className='cart-pill';
+    pill.innerHTML=`${item.kr} ${numKr[qty-1]} ${item.unit} <button class="cart-remove" onclick="removeFromCart(${k})">x</button>`;
+    el.appendChild(pill);
+  });
+  const totalFmt=total.toLocaleString();
+  document.getElementById('sim-total-kr').textContent=totalFmt+' 원';
+  document.getElementById('sim-total-disp').textContent='합계: '+totalFmt+'원';
+  // generate sentence
+  const parts=keys.map(k=>`${shopItems[k].kr} ${numKr[cart[k]-1]} ${shopItems[k].unit}`);
+  const sentence=parts.join('이랑 ')+' 주세요.';
+  const zhParts=keys.map(k=>`${shopItems[k].zh}${numKr[cart[k]-1]}${unitZh(shopItems[k].unit)}`);
+  const sentenceZh='請給我'+zhParts.join('和')+'。總計：'+totalFmt+'韓元';
+  document.getElementById('sim-sentence').textContent=sentence;
+  document.getElementById('sim-sentence-zh').textContent=sentenceZh;
+}
+
+function unitZh(u){const m={잔:'杯',개:'個',그릇:'碗',병:'瓶',장:'張/件',인분:'份',줄:'條'};return m[u]||u;}
+
+function removeFromCart(i){
+  delete cart[i];
+  renderShelf();
+  renderCart();
+}
+
+function clearCart(){
+  cart={};
+  renderShelf();
+  renderCart();
+}
+
+function speakSimSentence(){
+  const t=document.getElementById('sim-sentence').textContent;
+  if(t&&!t.includes('선택하면'))speak(t);
+}
+
+renderShelf();
+renderCart();
+
+/* ══ CANVAS ══ */
+let isDrawing=false,lastX=0,lastY=0;
+function initCanvas(canvas){
+  const ctx=canvas.getContext('2d');
+  ctx.strokeStyle='#1a1a1a';ctx.lineWidth=3;ctx.lineCap='round';ctx.lineJoin='round';
+  const gp=e=>{const r=canvas.getBoundingClientRect(),sx=canvas.width/r.width,sy=canvas.height/r.height;return e.touches?[(e.touches[0].clientX-r.left)*sx,(e.touches[0].clientY-r.top)*sy]:[(e.clientX-r.left)*sx,(e.clientY-r.top)*sy];};
+  const draw=e=>{if(!isDrawing)return;const[x,y]=gp(e);ctx.beginPath();ctx.moveTo(lastX,lastY);ctx.lineTo(x,y);ctx.stroke();[lastX,lastY]=[x,y];};
+  canvas.addEventListener('mousedown',e=>{isDrawing=true;[lastX,lastY]=gp(e);});
+  canvas.addEventListener('mousemove',draw);
+  canvas.addEventListener('mouseup',()=>isDrawing=false);
+  canvas.addEventListener('mouseleave',()=>isDrawing=false);
+  canvas.addEventListener('touchstart',e=>{e.preventDefault();isDrawing=true;[lastX,lastY]=gp(e);},{passive:false});
+  canvas.addEventListener('touchmove',e=>{e.preventDefault();draw(e);},{passive:false});
+  canvas.addEventListener('touchend',()=>isDrawing=false);
+}
+function clearCanvas(btn){const c=btn.closest('.trace-card').querySelector('canvas');c.getContext('2d').clearRect(0,0,c.width,c.height);}
+document.querySelectorAll('.trace-canvas').forEach(initCanvas);
+
+/* ══ QUIZ ══ */
+let answers={};
+const totalQ=5;
+function answer(qId,btn,isCorrect,explanation){
+  const item=document.getElementById(qId);
+  if(item.classList.contains('correct')||item.classList.contains('wrong'))return;
+  item.querySelectorAll('.quiz-opt').forEach(o=>o.disabled=true);
+  if(isCorrect){item.classList.add('correct');btn.classList.add('selected-correct');answers[qId]=true;}
+  else{item.classList.add('wrong');btn.classList.add('selected-wrong');answers[qId]=false;
+    item.querySelectorAll('.quiz-opt').forEach(o=>{if(o.getAttribute('onclick')?.includes('true'))o.classList.add('reveal-correct');});}
+  document.getElementById(qId+'-fb').textContent=explanation;
+  document.getElementById('progressFill').style.width=(80+Object.keys(answers).length/totalQ*20)+'%';
+  if(Object.keys(answers).length===totalQ)showScore();
+}
+function showScore(){
+  const c=Object.values(answers).filter(Boolean).length;
+  document.getElementById('scoreDisplay').classList.add('show');
+  document.getElementById('scoreNum').textContent=c+'/'+totalQ;
+  const msgs=[
+    ['需要加強','建議重新複習잔/그릇/개/병量詞的搭配，以及固有數字縮略（셋→세）規則。'],
+    ['需要加強','가격 계算（價格計算）和드릴까요的敬語用法需要再練習。'],
+    ['有所進步','不錯！量詞和數字計算再加強，購物情境對話繼續練習。'],
+    ['掌握基礎','很好！購物點餐核心句型掌握，TOPIK 生活情境題有信心！'],
+    ['表現良好','棒！얼마예요/주세요/드릴까요/계산 全部掌握！'],
+    ['滿分！完美','完美！購物點餐句型、量詞、價格計算全部精通！TOPIK 必拿分！']
+  ];
+  document.getElementById('scoreMsg').textContent=msgs[c][0];
+  document.getElementById('scoreDetail').textContent=msgs[c][1];
+}
+function retryQuiz(){
+  answers={};
+  document.getElementById('progressFill').style.width='80%';
+  document.getElementById('scoreDisplay').classList.remove('show');
+  document.querySelectorAll('.quiz-item').forEach(item=>{
+    item.classList.remove('correct','wrong');
+    item.querySelectorAll('.quiz-opt').forEach(o=>{o.disabled=false;o.classList.remove('selected-correct','selected-wrong','reveal-correct');});
+    const fb=document.getElementById(item.id+'-fb');if(fb)fb.textContent='';
+  });
+}
+
+/* ══ RECORDER ══ */
+let mediaRecorder=null,audioChunks=[],audioBlob=null;
+async function toggleRecord(){
+  const btn=document.getElementById('recBtn'),st=document.getElementById('recStatus');
+  if(mediaRecorder?.state==='recording'){mediaRecorder.stop();btn.textContent='開始錄音';btn.classList.remove('recording');st.textContent='錄音完成，可播放對比';return;}
+  try{
+    const stream=await navigator.mediaDevices.getUserMedia({audio:true});
+    audioChunks=[];
+    mediaRecorder=new MediaRecorder(stream);
+    mediaRecorder.ondataavailable=e=>audioChunks.push(e.data);
+    mediaRecorder.onstop=()=>{audioBlob=new Blob(audioChunks,{type:'audio/webm'});document.getElementById('playRecBtn').disabled=false;stream.getTracks().forEach(t=>t.stop());};
+    mediaRecorder.start();btn.textContent='停止錄音';btn.classList.add('recording');st.textContent='錄音中...';
+  }catch(e){st.textContent='無法存取麥克風，請確認瀏覽器權限。';}
+}
+function playRecording(){if(audioBlob)new Audio(URL.createObjectURL(audioBlob)).play();}
+</script>
+</body>
+</html>

@@ -1,0 +1,1297 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Day 7 — 數字與時間 · 韓文課程</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@300;400;700&family=Noto+Sans+KR:wght@300;400;500&family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Source+Serif+4:ital,wght@0,300;0,400;0,600;1,300;1,400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ink:#1a1a1a; --paper:#f5f0e8; --red:#c0392b;
+  --paper-dark:#e8e0d0; --paper-mid:#ede8dc;
+  --ink-light:#5a5450; --ink-faint:#9a918a;
+  --sino:#1a2e4a; --native:#1a3a1a;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{background:var(--paper);color:var(--ink);font-family:'Source Serif 4','Noto Serif KR',serif;min-height:100vh;overflow-x:hidden;}
+body::before{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='400' height='400' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");pointer-events:none;z-index:0;}
+
+/* NAV */
+.topnav{background:var(--ink);padding:14px 5vw;display:flex;align-items:center;gap:16px;position:sticky;top:0;z-index:100;border-bottom:2px solid #333;}
+.back-link{color:#888;text-decoration:none;font-size:11px;letter-spacing:3px;text-transform:uppercase;transition:color .2s;}
+.back-link:hover{color:var(--red);}
+.nav-sep{color:#444;font-size:11px;}
+.nav-day{color:var(--red);font-family:'Playfair Display',serif;font-size:13px;font-weight:700;letter-spacing:2px;}
+.nav-title{color:#aaa;font-size:13px;font-style:italic;margin-left:4px;}
+.nav-right{margin-left:auto;display:flex;gap:8px;align-items:center;}
+.nav-btn{color:#666;text-decoration:none;font-size:11px;letter-spacing:2px;text-transform:uppercase;padding:6px 14px;border:1px solid #444;transition:all .2s;}
+.nav-btn:hover{color:var(--paper);border-color:#888;}
+.voice-switcher{display:flex;align-items:center;border:1px solid #444;overflow:hidden;}
+.voice-btn{background:none;border:none;color:#666;font-family:'Source Serif 4',serif;font-size:11px;letter-spacing:2px;padding:6px 14px;cursor:pointer;transition:all .2s;border-right:1px solid #444;text-transform:uppercase;}
+.voice-btn:last-of-type{border-right:none;}
+.voice-btn:hover{background:#2a2a2a;color:#ccc;}
+.voice-btn.active{background:var(--red);color:white;}
+.voice-status{font-size:10px;letter-spacing:1px;color:#555;padding:0 10px;white-space:nowrap;font-style:italic;}
+
+/* HEADER */
+.day-header{background:var(--ink);padding:60px 5vw 50px;position:relative;overflow:hidden;}
+.day-header::after{content:'숫자';position:absolute;right:2vw;top:50%;transform:translateY(-50%);font-family:'Noto Serif KR',serif;font-size:clamp(80px,16vw,200px);font-weight:700;opacity:.05;line-height:1;pointer-events:none;color:var(--paper);white-space:nowrap;}
+.header-inner{max-width:1000px;margin:0 auto;position:relative;}
+.day-label{font-size:11px;letter-spacing:4px;text-transform:uppercase;color:var(--red);margin-bottom:16px;font-style:italic;}
+.day-h1{font-family:'Playfair Display',serif;font-size:clamp(32px,5vw,64px);font-weight:900;color:var(--paper);line-height:1;letter-spacing:-1px;margin-bottom:12px;}
+.day-h1 em{font-style:italic;color:var(--red);}
+.day-kr-title{font-family:'Noto Serif KR',serif;font-size:22px;font-weight:300;color:#888;margin-bottom:20px;letter-spacing:3px;}
+.day-meta{display:flex;gap:10px;flex-wrap:wrap;}
+.meta-pill{font-size:11px;letter-spacing:2px;text-transform:uppercase;padding:5px 14px;border:1px solid #444;color:#888;}
+.meta-pill.accent{border-color:var(--red);color:var(--red);}
+
+/* PROGRESS */
+.progress-bar{height:3px;background:#333;}
+.progress-fill{height:100%;background:var(--red);transition:width .5s ease;}
+
+/* LAYOUT */
+.page-body{max-width:1000px;margin:0 auto;padding:60px 5vw 100px;position:relative;z-index:1;}
+.module{margin-bottom:70px;animation:fadeUp .5s ease both;}
+.module:nth-child(1){animation-delay:.08s}.module:nth-child(2){animation-delay:.16s}
+.module:nth-child(3){animation-delay:.24s}.module:nth-child(4){animation-delay:.32s}
+.module:nth-child(5){animation-delay:.40s}
+.module-head{display:flex;align-items:baseline;gap:16px;margin-bottom:32px;padding-bottom:16px;border-bottom:2px solid var(--ink);}
+.module-num{font-family:'Playfair Display',serif;font-size:13px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--red);}
+.module-title{font-family:'Playfair Display',serif;font-size:24px;font-weight:700;}
+.module-sub{font-size:13px;color:var(--ink-faint);font-style:italic;margin-left:auto;}
+
+/* SYSTEM BANNER */
+.system-banner{
+  display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--ink);
+  border:2px solid var(--ink);margin-bottom:30px;
+}
+.sb-cell{padding:20px 22px;}
+.sb-cell.sino{background:var(--sino);}
+.sb-cell.native{background:var(--native);}
+.sb-tag{font-size:10px;letter-spacing:3px;text-transform:uppercase;margin-bottom:8px;}
+.sino .sb-tag{color:#6ea8df;}
+.native .sb-tag{color:#6ed48a;}
+.sb-title{font-family:'Playfair Display',serif;font-size:20px;font-weight:700;color:var(--paper);margin-bottom:6px;}
+.sb-kr{font-family:'Noto Serif KR',serif;font-size:16px;font-weight:300;color:#aaa;margin-bottom:10px;}
+.sb-use{font-size:12px;line-height:1.8;}
+.sino .sb-use{color:#8ab8d8;}
+.native .sb-use{color:#8ad8a0;}
+
+/* NUMBER GRID */
+.num-section-title{
+  font-family:'Playfair Display',serif;font-size:18px;font-weight:700;
+  margin-bottom:16px;display:flex;align-items:center;gap:12px;
+}
+.nst-tag{font-size:10px;letter-spacing:2px;text-transform:uppercase;padding:4px 10px;border:1px solid;color:var(--ink-faint);border-color:var(--paper-dark);}
+.nst-tag.sino{border-color:#6ea8df;color:#1a4a7a;}
+.nst-tag.native{border-color:#6ed48a;color:#1a4a1a;}
+
+.num-grid{
+  display:grid;gap:1px;background:var(--ink);border:2px solid var(--ink);margin-bottom:6px;
+}
+.num-grid.g5{grid-template-columns:repeat(5,1fr);}
+.num-grid.g4{grid-template-columns:repeat(4,1fr);}
+
+.num-card{
+  background:var(--paper);padding:18px 10px 14px;text-align:center;
+  cursor:pointer;transition:background .18s;position:relative;
+}
+.num-card.sino-card:hover,.num-card.sino-card.playing{background:var(--sino);}
+.num-card.native-card:hover,.num-card.native-card.playing{background:var(--native);}
+.num-card:hover .nc-arab,.num-card.playing .nc-arab{color:var(--paper);}
+.num-card:hover .nc-kr,.num-card.playing .nc-kr{color:var(--paper);}
+.num-card:hover .nc-rom,.num-card.playing .nc-rom{color:#aaa;}
+.nc-arab{font-size:11px;letter-spacing:2px;color:var(--ink-faint);margin-bottom:4px;transition:color .18s;}
+.nc-kr{font-family:'Noto Serif KR',serif;font-size:32px;font-weight:300;display:block;margin-bottom:6px;transition:color .18s;line-height:1.1;}
+.nc-rom{font-size:11px;letter-spacing:1px;color:var(--ink-faint);font-style:italic;transition:color .18s;}
+.num-hint{font-size:11px;color:var(--ink-faint);text-align:center;margin-bottom:28px;font-style:italic;letter-spacing:1px;}
+
+/* LARGE NUMBERS */
+.large-num-grid{
+  display:grid;grid-template-columns:repeat(4,1fr);
+  gap:1px;background:var(--ink);border:2px solid var(--ink);margin-bottom:28px;
+}
+.ln-card{
+  background:var(--paper);padding:20px 14px;text-align:center;
+  cursor:pointer;transition:background .15s;
+}
+.ln-card:hover{background:var(--ink);}
+.ln-card:hover .ln-kr{color:var(--paper);}
+.ln-card:hover .ln-arab{color:#888;}
+.ln-card:hover .ln-rom{color:#666;}
+.ln-arab{font-size:18px;font-weight:600;margin-bottom:6px;transition:color .15s;}
+.ln-kr{font-family:'Noto Serif KR',serif;font-size:26px;font-weight:300;display:block;margin-bottom:4px;transition:color .15s;}
+.ln-rom{font-size:11px;color:var(--ink-faint);font-style:italic;transition:color .15s;}
+
+/* USAGE TABLE */
+.usage-table{border:2px solid var(--ink);margin-bottom:30px;overflow:hidden;}
+.ut-head{
+  display:grid;grid-template-columns:140px 1fr 1fr;
+  background:var(--ink);gap:1px;
+}
+.ut-hcell{background:var(--ink);color:var(--paper);padding:12px 16px;font-size:10px;letter-spacing:3px;text-transform:uppercase;}
+.ut-hcell.sino{color:#6ea8df;}
+.ut-hcell.native{color:#6ed48a;}
+.ut-row{display:grid;grid-template-columns:140px 1fr 1fr;gap:1px;background:var(--paper-dark);border-top:1px solid var(--paper-dark);}
+.ut-cell{background:var(--paper);padding:16px 16px;font-size:14px;line-height:1.6;}
+.ut-cell.cat{background:var(--paper-mid);font-size:12px;letter-spacing:1px;color:var(--ink-faint);display:flex;align-items:center;}
+.ut-kr{font-family:'Noto Serif KR',serif;font-size:20px;font-weight:300;cursor:pointer;transition:color .15s;display:block;margin-bottom:2px;}
+.ut-kr:hover{color:var(--red);}
+.ut-rom{font-size:11px;color:var(--ink-faint);font-style:italic;}
+
+/* CLOCK VISUAL */
+.clock-section{
+  background:var(--ink);padding:32px 28px;margin-bottom:30px;
+}
+.clock-title{font-family:'Playfair Display',serif;font-size:18px;font-weight:700;color:var(--red);margin-bottom:22px;}
+.clock-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:#333;border:1px solid #444;margin-bottom:20px;}
+.clock-cell{
+  background:#111;padding:18px 12px;text-align:center;
+  cursor:pointer;transition:background .15s;
+}
+.clock-cell:hover{background:#1e1e1e;}
+.cc-time{font-size:22px;font-weight:600;color:var(--paper);margin-bottom:6px;font-family:'Playfair Display',serif;}
+.cc-kr{font-family:'Noto Serif KR',serif;font-size:18px;font-weight:300;color:var(--red);display:block;margin-bottom:4px;cursor:pointer;}
+.cc-rom{font-size:11px;color:#666;font-style:italic;}
+
+.time-note{font-size:13px;color:#888;line-height:1.8;padding:14px 0 0;}
+
+/* DIALOGUE */
+.dialogue-box{border:2px solid var(--ink);margin-bottom:24px;}
+.dialogue-header{background:var(--ink);color:var(--paper);padding:12px 20px;font-size:11px;letter-spacing:3px;text-transform:uppercase;display:flex;align-items:center;gap:12px;}
+.dh-label{color:var(--red);}
+.dh-desc{color:#888;font-style:italic;}
+.dialogue-body{padding:0;}
+.dialogue-line{display:grid;grid-template-columns:56px 1fr auto;border-bottom:1px solid var(--paper-dark);}
+.dialogue-line:last-child{border-bottom:none;}
+.dl-speaker{background:var(--paper-mid);border-right:1px solid var(--paper-dark);padding:18px 10px;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--ink-faint);text-align:center;}
+.sp-dot{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Noto Serif KR',serif;font-size:13px;font-weight:300;margin-bottom:4px;}
+.sp-dot.a{background:var(--ink);color:var(--paper);}
+.sp-dot.b{background:var(--red);color:white;}
+.dl-content{padding:18px 20px;}
+.dl-kr{font-family:'Noto Serif KR',serif;font-size:21px;font-weight:300;margin-bottom:4px;cursor:pointer;transition:color .2s;display:inline-block;}
+.dl-kr:hover{color:var(--red);}
+.dl-rom{font-size:11px;color:var(--ink-faint);letter-spacing:1px;font-style:italic;margin-bottom:3px;}
+.dl-zh{font-size:13px;color:var(--ink-light);}
+.dl-play{padding:18px 14px;display:flex;align-items:flex-start;}
+.speak-btn{background:none;border:1px solid var(--paper-dark);padding:6px 14px;font-family:'Source Serif 4',serif;font-size:11px;letter-spacing:2px;text-transform:uppercase;cursor:pointer;color:var(--ink-light);transition:all .2s;white-space:nowrap;}
+.speak-btn:hover{background:var(--ink);color:var(--paper);border-color:var(--ink);}
+
+/* VOCAB */
+.vocab-intro{font-size:14px;color:var(--ink-light);line-height:1.7;margin-bottom:24px;font-style:italic;padding-left:16px;border-left:3px solid var(--red);}
+.vocab-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--paper-dark);border:2px solid var(--ink);margin-bottom:8px;}
+.vocab-item{background:var(--paper);padding:16px 18px;cursor:pointer;transition:background .15s;display:flex;align-items:center;gap:14px;}
+.vocab-item:hover{background:var(--ink);}
+.vocab-item:hover .vi-kr{color:var(--paper);}
+.vocab-item:hover .vi-zh,.vocab-item:hover .vi-rom{color:#aaa;}
+.vi-kr{font-family:'Noto Serif KR',serif;font-size:22px;font-weight:300;min-width:64px;transition:color .15s;}
+.vi-info{flex:1;}
+.vi-zh{font-size:14px;font-weight:600;margin-bottom:2px;transition:color .15s;}
+.vi-rom{font-size:11px;color:var(--ink-faint);letter-spacing:1px;font-style:italic;transition:color .15s;}
+.vocab-hint{font-size:11px;color:var(--ink-faint);text-align:right;font-style:italic;margin-bottom:30px;}
+
+/* READING */
+.reading-box{border:2px solid var(--ink);margin-bottom:24px;}
+.reading-header{background:var(--paper-dark);padding:14px 20px;font-size:11px;letter-spacing:3px;text-transform:uppercase;color:var(--ink-light);display:flex;justify-content:space-between;align-items:center;}
+.reading-body{padding:28px 24px;}
+.reading-text{font-family:'Noto Serif KR',serif;font-size:21px;font-weight:300;line-height:2.4;letter-spacing:1px;margin-bottom:18px;cursor:pointer;}
+.reading-text:hover{color:var(--red);}
+.reading-rom{font-size:12px;color:var(--ink-faint);font-style:italic;line-height:2.2;margin-bottom:14px;}
+.reading-zh{font-size:14px;color:var(--ink-light);line-height:1.8;padding-top:14px;border-top:1px solid var(--paper-dark);}
+
+/* NUMBER QUIZ INTERACTIVE */
+.num-quiz-box{border:2px solid var(--ink);margin-bottom:30px;overflow:hidden;}
+.nq-header{background:var(--paper-dark);padding:14px 20px;font-size:11px;letter-spacing:3px;text-transform:uppercase;color:var(--ink-light);}
+.nq-body{padding:24px 22px;}
+.nq-row{display:flex;align-items:center;gap:14px;margin-bottom:18px;flex-wrap:wrap;}
+.nq-row:last-child{margin-bottom:0;}
+.nq-q{font-size:22px;font-weight:600;min-width:60px;}
+.nq-kr{font-family:'Noto Serif KR',serif;font-size:24px;font-weight:300;color:var(--ink-faint);}
+.nq-input{
+  border:none;border-bottom:2px solid var(--ink);background:transparent;
+  font-family:'Noto Serif KR',serif;font-size:22px;font-weight:300;
+  color:var(--red);outline:none;min-width:100px;padding:2px 6px;
+  transition:border-color .2s;
+}
+.nq-input:focus{border-color:var(--red);}
+.nq-check{background:none;border:1px solid var(--paper-dark);padding:6px 14px;font-size:11px;letter-spacing:1px;text-transform:uppercase;cursor:pointer;color:var(--ink-light);transition:all .15s;font-family:'Source Serif 4',serif;}
+.nq-check:hover{background:var(--ink);color:var(--paper);border-color:var(--ink);}
+.nq-result{font-size:13px;font-style:italic;}
+.nq-result.ok{color:#27ae60;}
+.nq-result.ng{color:var(--red);}
+
+/* WRITING */
+.writing-intro{font-size:14px;color:var(--ink-light);line-height:1.7;margin-bottom:24px;}
+.trace-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:14px;margin-bottom:30px;}
+.trace-card{border:1px solid var(--paper-dark);background:white;text-align:center;overflow:hidden;}
+.trace-top{background:var(--paper-mid);padding:10px;border-bottom:1px solid var(--paper-dark);font-family:'Noto Serif KR',serif;font-size:15px;font-weight:300;line-height:1.6;}
+.trace-canvas-wrap{position:relative;padding:10px;}
+canvas.trace-canvas{border:1px dashed var(--paper-dark);width:100%;height:88px;cursor:crosshair;touch-action:none;display:block;}
+.trace-guide{position:absolute;inset:10px;display:flex;align-items:center;justify-content:center;pointer-events:none;}
+.trace-guide-char{font-family:'Noto Serif KR',serif;font-size:46px;font-weight:300;color:rgba(200,190,180,.3);line-height:1;}
+.trace-actions{display:flex;gap:4px;padding:6px 10px;border-top:1px solid var(--paper-dark);background:var(--paper-mid);}
+.trace-btn{flex:1;background:none;border:1px solid var(--paper-dark);padding:5px;font-size:10px;letter-spacing:1px;text-transform:uppercase;cursor:pointer;color:var(--ink-light);transition:all .15s;}
+.trace-btn:hover{background:var(--ink);color:var(--paper);border-color:var(--ink);}
+
+/* RECORDER */
+.recorder-box{border:2px solid var(--paper-dark);padding:24px;margin-top:20px;background:var(--paper-mid);}
+.recorder-title{font-family:'Playfair Display',serif;font-size:16px;font-weight:700;margin-bottom:14px;}
+.recorder-controls{display:flex;gap:10px;align-items:center;flex-wrap:wrap;}
+.rec-btn{padding:10px 20px;border:none;font-family:'Source Serif 4',serif;font-size:12px;letter-spacing:2px;text-transform:uppercase;cursor:pointer;transition:all .2s;}
+.rec-btn.record{background:var(--red);color:white;}
+.rec-btn.record.recording{background:#8b0000;}
+.rec-btn.play-rec{background:var(--ink);color:var(--paper);}
+.rec-btn:disabled{opacity:.4;cursor:default;}
+.rec-status{font-size:12px;color:var(--ink-faint);font-style:italic;}
+
+/* QUIZ */
+.quiz-intro{font-size:14px;color:var(--ink-light);line-height:1.7;margin-bottom:28px;padding:16px 20px;background:var(--paper-mid);border-left:3px solid var(--ink);}
+.quiz-item{border:2px solid var(--paper-dark);margin-bottom:20px;}
+.quiz-item.correct{border-color:#27ae60;}
+.quiz-item.wrong{border-color:var(--red);}
+.quiz-q{padding:20px 22px 16px;background:var(--paper-mid);border-bottom:1px solid var(--paper-dark);}
+.quiz-num{font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--red);margin-bottom:8px;}
+.quiz-question{font-family:'Playfair Display',serif;font-size:17px;font-weight:700;line-height:1.4;}
+.quiz-kr{font-family:'Noto Serif KR',serif;font-size:28px;font-weight:300;margin:10px 0 0;display:inline-block;cursor:pointer;transition:color .2s;}
+.quiz-kr:hover{color:var(--red);}
+.quiz-options{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--paper-dark);}
+.quiz-opt{background:var(--paper);padding:16px 20px;cursor:pointer;font-size:14px;transition:background .15s;display:flex;align-items:center;gap:12px;border:none;width:100%;text-align:left;font-family:'Source Serif 4',serif;color:var(--ink);}
+.quiz-opt:hover:not(:disabled){background:var(--paper-dark);}
+.quiz-opt:disabled{cursor:default;}
+.quiz-opt.selected-correct{background:#eafaf1;}
+.quiz-opt.selected-wrong{background:#fdecea;}
+.quiz-opt.reveal-correct{background:#eafaf1;}
+.opt-letter{width:26px;height:26px;border:1px solid var(--paper-dark);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:600;flex-shrink:0;}
+.quiz-opt.selected-correct .opt-letter{background:#27ae60;color:white;border-color:#27ae60;}
+.quiz-opt.selected-wrong .opt-letter{background:var(--red);color:white;border-color:var(--red);}
+.quiz-opt.reveal-correct .opt-letter{background:#27ae60;color:white;border-color:#27ae60;}
+.quiz-feedback{padding:14px 22px;font-size:13px;line-height:1.7;display:none;border-top:1px solid var(--paper-dark);}
+.quiz-item.correct .quiz-feedback{display:block;background:#eafaf1;color:#1a6b3c;}
+.quiz-item.wrong .quiz-feedback{display:block;background:#fdecea;color:#8b1a1a;}
+.score-display{background:var(--ink);color:var(--paper);padding:24px 28px;display:none;align-items:center;gap:24px;margin-top:24px;}
+.score-display.show{display:flex;}
+.score-num{font-family:'Playfair Display',serif;font-size:48px;font-weight:900;color:var(--red);line-height:1;}
+.score-label{font-size:13px;color:#aaa;line-height:1.6;}
+.score-label strong{color:var(--paper);display:block;font-size:18px;margin-bottom:4px;}
+.retry-btn{margin-left:auto;background:none;border:1px solid #555;color:#888;padding:10px 20px;font-family:'Source Serif 4',serif;font-size:12px;letter-spacing:2px;text-transform:uppercase;cursor:pointer;transition:all .2s;}
+.retry-btn:hover{border-color:var(--paper);color:var(--paper);}
+
+/* BOTTOM NAV */
+.bottom-nav{background:var(--ink);padding:24px 5vw;display:flex;align-items:center;justify-content:space-between;position:relative;z-index:1;}
+.bnav-back{text-decoration:none;color:#666;font-size:12px;letter-spacing:2px;text-transform:uppercase;padding:10px 20px;border:1px solid #444;transition:all .2s;}
+.bnav-back:hover{color:var(--paper);border-color:#888;}
+.bnav-center{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#555;}
+.bnav-next{text-decoration:none;background:var(--red);color:white;font-size:12px;letter-spacing:2px;text-transform:uppercase;padding:12px 28px;transition:opacity .2s;}
+.bnav-next:hover{opacity:.85;}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.5}}
+.num-card.playing{animation:pulse .7s ease infinite;}
+
+@media(max-width:720px){
+  .system-banner{grid-template-columns:1fr;}
+  .num-grid.g5{grid-template-columns:repeat(3,1fr);}
+  .num-grid.g4{grid-template-columns:repeat(2,1fr);}
+  .large-num-grid{grid-template-columns:repeat(2,1fr);}
+  .usage-table .ut-head,.usage-table .ut-row{grid-template-columns:100px 1fr 1fr;}
+  .clock-grid{grid-template-columns:repeat(2,1fr);}
+  .vocab-grid{grid-template-columns:1fr 1fr;}
+  .quiz-options{grid-template-columns:1fr;}
+  .dialogue-line{grid-template-columns:44px 1fr;}
+  .dl-play{display:none;}
+}
+@media(max-width:480px){
+  .num-grid.g5{grid-template-columns:repeat(2,1fr);}
+  .vocab-grid{grid-template-columns:1fr;}
+}
+</style>
+</head>
+<body>
+
+<nav class="topnav">
+  <a class="back-link" href="index.html">課程首頁</a>
+  <span class="nav-sep">/</span>
+  <span class="nav-day">Day 07</span>
+  <span class="nav-title">— 數字與時間</span>
+  <div class="nav-right">
+    <div class="voice-switcher">
+      <button class="voice-btn active" id="btnFemale" onclick="setGender('female')">女聲</button>
+      <button class="voice-btn" id="btnMale" onclick="setGender('male')">男聲</button>
+      <span class="voice-status" id="voiceStatus">載入中...</span>
+    </div>
+    <a class="nav-btn" href="day6.html">Day 06</a>
+    <a class="nav-btn" href="day8.html">Day 08</a>
+  </div>
+</nav>
+
+<header class="day-header">
+  <div class="header-inner">
+    <div class="day-label">Day 07 · Conversation · TOPIK I Preparation</div>
+    <h1 class="day-h1">數字<em>與時間</em></h1>
+    <div class="day-kr-title">숫자 · 시간 · 날짜</div>
+    <div class="day-meta">
+      <span class="meta-pill accent">詞彙 30 個</span>
+      <span class="meta-pill">聽</span>
+      <span class="meta-pill">說</span>
+      <span class="meta-pill">讀</span>
+      <span class="meta-pill">寫</span>
+      <span class="meta-pill accent">TOPIK 聽力必考</span>
+    </div>
+  </div>
+</header>
+<div class="progress-bar"><div class="progress-fill" id="progressFill" style="width:35%"></div></div>
+
+<main class="page-body">
+
+<!-- ══════════════
+     MODULE 1 · 聽
+══════════════════ -->
+<section class="module">
+  <div class="module-head">
+    <span class="module-num">01</span>
+    <span class="module-title">聽 — 兩套數字系統</span>
+    <span class="module-sub">漢字數與固有數，用途截然不同</span>
+  </div>
+
+  <p style="font-size:14px;color:var(--ink-light);line-height:1.8;margin-bottom:26px;padding-left:16px;border-left:3px solid var(--red)">
+    韓文有兩套完全不同的數字系統。<strong>漢字數（한자어 수사）</strong>源自漢字，用於電話號碼、價格、日期、分鐘；<strong>固有數（순우리말 수사）</strong>是韓語本身的數字，用於時（小時）、歲、個數。TOPIK 聽力每次必考，混用是最常見的錯誤。
+  </p>
+
+  <div class="system-banner">
+    <div class="sb-cell sino">
+      <div class="sb-tag">漢字數 · Sino-Korean</div>
+      <div class="sb-title">한자어 수사</div>
+      <div class="sb-kr">일 이 삼 사 오 육 칠 팔 구 십…</div>
+      <div class="sb-use">
+        ▸ 電話號碼：010-1234-5678<br>
+        ▸ 價格：오천 원（5,000 원）<br>
+        ▸ 日期：삼월 십오일（3 月 15 日）<br>
+        ▸ 分鐘：삼십 분（30 分）<br>
+        ▸ 年份：이천이십오 년（2025 年）
+      </div>
+    </div>
+    <div class="sb-cell native">
+      <div class="sb-tag">固有數 · Native Korean</div>
+      <div class="sb-title">순우리말 수사</div>
+      <div class="sb-kr">하나 둘 셋 넷 다섯 여섯 일곱 여덟 아홉 열…</div>
+      <div class="sb-use">
+        ▸ 小時（시）：두 시（2 點）<br>
+        ▸ 歲（살）：스물다섯 살（25 歲）<br>
+        ▸ 數量（개）：세 개（3 個）<br>
+        ▸ 杯（잔）：한 잔（1 杯）<br>
+        ▸ 人數（명）：다섯 명（5 人）
+      </div>
+    </div>
+  </div>
+
+  <!-- 漢字數 1–10 -->
+  <div class="num-section-title">
+    漢字數 1 – 10
+    <span class="nst-tag sino">한자어</span>
+  </div>
+  <div class="num-grid g5">
+    <div class="num-card sino-card" onclick="speakNum(this,'일')">
+      <div class="nc-arab">1</div>
+      <span class="nc-kr">일</span>
+      <div class="nc-rom">il</div>
+    </div>
+    <div class="num-card sino-card" onclick="speakNum(this,'이')">
+      <div class="nc-arab">2</div>
+      <span class="nc-kr">이</span>
+      <div class="nc-rom">i</div>
+    </div>
+    <div class="num-card sino-card" onclick="speakNum(this,'삼')">
+      <div class="nc-arab">3</div>
+      <span class="nc-kr">삼</span>
+      <div class="nc-rom">sam</div>
+    </div>
+    <div class="num-card sino-card" onclick="speakNum(this,'사')">
+      <div class="nc-arab">4</div>
+      <span class="nc-kr">사</span>
+      <div class="nc-rom">sa</div>
+    </div>
+    <div class="num-card sino-card" onclick="speakNum(this,'오')">
+      <div class="nc-arab">5</div>
+      <span class="nc-kr">오</span>
+      <div class="nc-rom">o</div>
+    </div>
+    <div class="num-card sino-card" onclick="speakNum(this,'육')">
+      <div class="nc-arab">6</div>
+      <span class="nc-kr">육</span>
+      <div class="nc-rom">yuk</div>
+    </div>
+    <div class="num-card sino-card" onclick="speakNum(this,'칠')">
+      <div class="nc-arab">7</div>
+      <span class="nc-kr">칠</span>
+      <div class="nc-rom">chil</div>
+    </div>
+    <div class="num-card sino-card" onclick="speakNum(this,'팔')">
+      <div class="nc-arab">8</div>
+      <span class="nc-kr">팔</span>
+      <div class="nc-rom">pal</div>
+    </div>
+    <div class="num-card sino-card" onclick="speakNum(this,'구')">
+      <div class="nc-arab">9</div>
+      <span class="nc-kr">구</span>
+      <div class="nc-rom">gu</div>
+    </div>
+    <div class="num-card sino-card" onclick="speakNum(this,'십')">
+      <div class="nc-arab">10</div>
+      <span class="nc-kr">십</span>
+      <div class="nc-rom">sip</div>
+    </div>
+  </div>
+  <p class="num-hint">漢字數 · 點擊收聽 · 藍色背景</p>
+
+  <!-- 固有數 1–10 -->
+  <div class="num-section-title">
+    固有數 1 – 10
+    <span class="nst-tag native">순우리말</span>
+  </div>
+  <div class="num-grid g5">
+    <div class="num-card native-card" onclick="speakNum(this,'하나')">
+      <div class="nc-arab">1</div>
+      <span class="nc-kr">하나</span>
+      <div class="nc-rom">ha-na</div>
+    </div>
+    <div class="num-card native-card" onclick="speakNum(this,'둘')">
+      <div class="nc-arab">2</div>
+      <span class="nc-kr">둘</span>
+      <div class="nc-rom">dul</div>
+    </div>
+    <div class="num-card native-card" onclick="speakNum(this,'셋')">
+      <div class="nc-arab">3</div>
+      <span class="nc-kr">셋</span>
+      <div class="nc-rom">set</div>
+    </div>
+    <div class="num-card native-card" onclick="speakNum(this,'넷')">
+      <div class="nc-arab">4</div>
+      <span class="nc-kr">넷</span>
+      <div class="nc-rom">net</div>
+    </div>
+    <div class="num-card native-card" onclick="speakNum(this,'다섯')">
+      <div class="nc-arab">5</div>
+      <span class="nc-kr">다섯</span>
+      <div class="nc-rom">da-seot</div>
+    </div>
+    <div class="num-card native-card" onclick="speakNum(this,'여섯')">
+      <div class="nc-arab">6</div>
+      <span class="nc-kr">여섯</span>
+      <div class="nc-rom">yeo-seot</div>
+    </div>
+    <div class="num-card native-card" onclick="speakNum(this,'일곱')">
+      <div class="nc-arab">7</div>
+      <span class="nc-kr">일곱</span>
+      <div class="nc-rom">il-gop</div>
+    </div>
+    <div class="num-card native-card" onclick="speakNum(this,'여덟')">
+      <div class="nc-arab">8</div>
+      <span class="nc-kr">여덟</span>
+      <div class="nc-rom">yeo-deol</div>
+    </div>
+    <div class="num-card native-card" onclick="speakNum(this,'아홉')">
+      <div class="nc-arab">9</div>
+      <span class="nc-kr">아홉</span>
+      <div class="nc-rom">a-hop</div>
+    </div>
+    <div class="num-card native-card" onclick="speakNum(this,'열')">
+      <div class="nc-arab">10</div>
+      <span class="nc-kr">열</span>
+      <div class="nc-rom">yeol</div>
+    </div>
+  </div>
+  <p class="num-hint">固有數 · 點擊收聽 · 綠色背景 · 接助數詞時形態會變化（하나→한，둘→두，셋→세，넷→네）</p>
+
+  <!-- 漢字大數 -->
+  <div class="num-section-title" style="margin-top:8px">
+    漢字數大數位
+    <span class="nst-tag sino">한자어</span>
+  </div>
+  <div class="large-num-grid">
+    <div class="ln-card" onclick="speak('십')">
+      <div class="ln-arab">10</div>
+      <span class="ln-kr">십</span>
+      <div class="ln-rom">sip</div>
+    </div>
+    <div class="ln-card" onclick="speak('백')">
+      <div class="ln-arab">100</div>
+      <span class="ln-kr">백</span>
+      <div class="ln-rom">baek</div>
+    </div>
+    <div class="ln-card" onclick="speak('천')">
+      <div class="ln-arab">1,000</div>
+      <span class="ln-kr">천</span>
+      <div class="ln-rom">cheon</div>
+    </div>
+    <div class="ln-card" onclick="speak('만')">
+      <div class="ln-arab">10,000</div>
+      <span class="ln-kr">만</span>
+      <div class="ln-rom">man</div>
+    </div>
+  </div>
+
+  <!-- 固有數 10단위 -->
+  <div class="num-section-title">
+    固有數 10 – 90（十位數）
+    <span class="nst-tag native">순우리말</span>
+  </div>
+  <div class="num-grid g4">
+    <div class="num-card native-card" onclick="speakNum(this,'열')">
+      <div class="nc-arab">10</div>
+      <span class="nc-kr">열</span>
+      <div class="nc-rom">yeol</div>
+    </div>
+    <div class="num-card native-card" onclick="speakNum(this,'스물')">
+      <div class="nc-arab">20</div>
+      <span class="nc-kr">스물</span>
+      <div class="nc-rom">seu-mul</div>
+    </div>
+    <div class="num-card native-card" onclick="speakNum(this,'서른')">
+      <div class="nc-arab">30</div>
+      <span class="nc-kr">서른</span>
+      <div class="nc-rom">seo-reun</div>
+    </div>
+    <div class="num-card native-card" onclick="speakNum(this,'마흔')">
+      <div class="nc-arab">40</div>
+      <span class="nc-kr">마흔</span>
+      <div class="nc-rom">ma-heun</div>
+    </div>
+    <div class="num-card native-card" onclick="speakNum(this,'쉰')">
+      <div class="nc-arab">50</div>
+      <span class="nc-kr">쉰</span>
+      <div class="nc-rom">swin</div>
+    </div>
+    <div class="num-card native-card" onclick="speakNum(this,'예순')">
+      <div class="nc-arab">60</div>
+      <span class="nc-kr">예순</span>
+      <div class="nc-rom">ye-sun</div>
+    </div>
+    <div class="num-card native-card" onclick="speakNum(this,'일흔')">
+      <div class="nc-arab">70</div>
+      <span class="nc-kr">일흔</span>
+      <div class="nc-rom">il-heun</div>
+    </div>
+    <div class="num-card native-card" onclick="speakNum(this,'여든')">
+      <div class="nc-arab">80</div>
+      <span class="nc-kr">여든</span>
+      <div class="nc-rom">yeo-deun</div>
+    </div>
+  </div>
+  <p class="num-hint">固有數十位 — 서른 살（30 歲）、스물다섯 살（25 歲）是 TOPIK 聽力常考年齡說法</p>
+
+  <!-- 使用場合對照表 -->
+  <div class="usage-table">
+    <div class="ut-head">
+      <div class="ut-hcell">使用情境</div>
+      <div class="ut-hcell sino">漢字數 例句</div>
+      <div class="ut-hcell native">固有數 例句</div>
+    </div>
+    <div class="ut-row">
+      <div class="ut-cell cat">時刻（시/분）</div>
+      <div class="ut-cell">
+        <span class="ut-kr" onclick="speak('삼십 분')">삼십 분</span>
+        <div class="ut-rom">30 분 — 「分」用漢字數</div>
+      </div>
+      <div class="ut-cell">
+        <span class="ut-kr" onclick="speak('두 시')">두 시</span>
+        <div class="ut-rom">2 시 — 「時（點）」用固有數</div>
+      </div>
+    </div>
+    <div class="ut-row">
+      <div class="ut-cell cat">年齡</div>
+      <div class="ut-cell">
+        <span class="ut-kr" onclick="speak('이십오 세')">이십오 세</span>
+        <div class="ut-rom">25 歲（書面）</div>
+      </div>
+      <div class="ut-cell">
+        <span class="ut-kr" onclick="speak('스물다섯 살')">스물다섯 살</span>
+        <div class="ut-rom">25 歲（口語）</div>
+      </div>
+    </div>
+    <div class="ut-row">
+      <div class="ut-cell cat">金錢</div>
+      <div class="ut-cell">
+        <span class="ut-kr" onclick="speak('오천 원')">오천 원</span>
+        <div class="ut-rom">5,000 원</div>
+      </div>
+      <div class="ut-cell">
+        <span style="font-size:13px;color:var(--ink-faint);font-style:italic">金錢固定用漢字數</span>
+      </div>
+    </div>
+    <div class="ut-row">
+      <div class="ut-cell cat">數量</div>
+      <div class="ut-cell">
+        <span style="font-size:13px;color:var(--ink-faint);font-style:italic">數量固定用固有數</span>
+      </div>
+      <div class="ut-cell">
+        <span class="ut-kr" onclick="speak('세 개')">세 개</span>
+        <div class="ut-rom">3 個（셋→세 縮寫）</div>
+      </div>
+    </div>
+    <div class="ut-row">
+      <div class="ut-cell cat">日期</div>
+      <div class="ut-cell">
+        <span class="ut-kr" onclick="speak('삼월 십오일')">삼월 십오일</span>
+        <div class="ut-rom">3 月 15 日</div>
+      </div>
+      <div class="ut-cell">
+        <span style="font-size:13px;color:var(--ink-faint);font-style:italic">月日固定用漢字數</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- 時刻表 -->
+  <div class="clock-section">
+    <div class="clock-title">時刻表達 — 固有數 시 + 漢字數 분</div>
+    <div class="clock-grid">
+      <div class="clock-cell" onclick="speak('한 시')">
+        <div class="cc-time">1:00</div>
+        <span class="cc-kr">한 시</span>
+        <div class="cc-rom">han si</div>
+      </div>
+      <div class="clock-cell" onclick="speak('두 시 삼십 분')">
+        <div class="cc-time">2:30</div>
+        <span class="cc-kr">두 시 삼십 분</span>
+        <div class="cc-rom">du si sam-sip bun</div>
+      </div>
+      <div class="clock-cell" onclick="speak('여섯 시 십오 분')">
+        <div class="cc-time">6:15</div>
+        <span class="cc-kr">여섯 시 십오 분</span>
+        <div class="cc-rom">yeo-seot si si-bo bun</div>
+      </div>
+      <div class="clock-cell" onclick="speak('열두 시')">
+        <div class="cc-time">12:00</div>
+        <span class="cc-kr">열두 시</span>
+        <div class="cc-rom">yeol-du si</div>
+      </div>
+      <div class="clock-cell" onclick="speak('오전 아홉 시')">
+        <div class="cc-time">AM 9:00</div>
+        <span class="cc-kr">오전 아홉 시</span>
+        <div class="cc-rom">o-jeon a-hop si</div>
+      </div>
+      <div class="clock-cell" onclick="speak('오후 세 시 반')">
+        <div class="cc-time">PM 3:30</div>
+        <span class="cc-kr">오후 세 시 반</span>
+        <div class="cc-rom">o-hu se si ban</div>
+      </div>
+      <div class="clock-cell" onclick="speak('저녁 일곱 시')">
+        <div class="cc-time">7 PM</div>
+        <span class="cc-kr">저녁 일곱 시</span>
+        <div class="cc-rom">jeo-nyeok il-gop si</div>
+      </div>
+      <div class="clock-cell" onclick="speak('밤 열한 시 오십 분')">
+        <div class="cc-time">11:50 PM</div>
+        <span class="cc-kr">밤 열한 시 오십 분</span>
+        <div class="cc-rom">bam yeol-han si o-sip bun</div>
+      </div>
+    </div>
+    <div class="time-note">
+      ▸ <strong style="color:var(--paper)">반（半）</strong> = 30 分，오후 세 시 반 = 下午 3 點半，是口語最常用的半點說法。<br>
+      ▸ <strong style="color:var(--paper)">오전</strong>（上午 AM）/ <strong style="color:var(--paper)">오후</strong>（下午 PM）放在時刻前方。<br>
+      ▸ TOPIK 聽力常考「현재 시각은 __입니다」（現在時刻是__）形式，必須快速辨別시與분的數字系統。
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════
+     MODULE 2 · 說
+══════════════════ -->
+<section class="module">
+  <div class="module-head">
+    <span class="module-num">02</span>
+    <span class="module-title">說 — 時間與約定對話</span>
+    <span class="module-sub">數字系統的實戰應用</span>
+  </div>
+
+  <div class="dialogue-box">
+    <div class="dialogue-header">
+      <span class="dh-label">情境</span>
+      <span class="dh-desc">朋友電話約定見面時間與地點</span>
+    </div>
+    <div class="dialogue-body">
+
+      <div class="dialogue-line">
+        <div class="dl-speaker"><div class="sp-dot a">A</div>민준</div>
+        <div class="dl-content">
+          <div class="dl-kr" onclick="speak('여보세요? 지금 뭐 해요?')">여보세요? 지금 뭐 해요?</div>
+          <div class="dl-rom">yeo-bo-se-yo? ji-geum mwo hae-yo?</div>
+          <div class="dl-zh">喂？你現在在做什麼？</div>
+        </div>
+        <div class="dl-play"><button class="speak-btn" onclick="speak('여보세요? 지금 뭐 해요?')">播放</button></div>
+      </div>
+
+      <div class="dialogue-line">
+        <div class="dl-speaker"><div class="sp-dot b">B</div>나나</div>
+        <div class="dl-content">
+          <div class="dl-kr" onclick="speak('집에 있어요. 왜요?')">집에 있어요. 왜요?</div>
+          <div class="dl-rom">ji-be i-sseo-yo. wae-yo?</div>
+          <div class="dl-zh">在家啊。怎麼了？</div>
+        </div>
+        <div class="dl-play"><button class="speak-btn" onclick="speak('집에 있어요. 왜요?')">播放</button></div>
+      </div>
+
+      <div class="dialogue-line">
+        <div class="dl-speaker"><div class="sp-dot a">A</div>민준</div>
+        <div class="dl-content">
+          <div class="dl-kr" onclick="speak('오늘 오후 두 시에 같이 밥 먹어요. 어때요?')">오늘 오후 두 시에 같이 밥 먹어요. 어때요?</div>
+          <div class="dl-rom">o-neul o-hu du si-e ga-chi bap meo-geo-yo. eo-ttae-yo?</div>
+          <div class="dl-zh">今天下午兩點一起吃飯吧。怎麼樣？</div>
+        </div>
+        <div class="dl-play"><button class="speak-btn" onclick="speak('오늘 오후 두 시에 같이 밥 먹어요. 어때요?')">播放</button></div>
+      </div>
+
+      <div class="dialogue-line">
+        <div class="dl-speaker"><div class="sp-dot b">B</div>나나</div>
+        <div class="dl-content">
+          <div class="dl-kr" onclick="speak('두 시는 좀 일러요. 세 시는 어때요?')">두 시는 좀 일러요. 세 시는 어때요?</div>
+          <div class="dl-rom">du si-neun jom il-leo-yo. se si-neun eo-ttae-yo?</div>
+          <div class="dl-zh">兩點有點早。三點怎麼樣？</div>
+        </div>
+        <div class="dl-play"><button class="speak-btn" onclick="speak('두 시는 좀 일러요. 세 시는 어때요?')">播放</button></div>
+      </div>
+
+      <div class="dialogue-line">
+        <div class="dl-speaker"><div class="sp-dot a">A</div>민준</div>
+        <div class="dl-content">
+          <div class="dl-kr" onclick="speak('좋아요. 세 시 반에 강남역 앞에서 만나요.')">좋아요. 세 시 반에 강남역 앞에서 만나요.</div>
+          <div class="dl-rom">jo-a-yo. se si ba-ne gang-nam-nyeok a-pe-seo man-na-yo.</div>
+          <div class="dl-zh">好啊。三點半在江南站前面見。</div>
+        </div>
+        <div class="dl-play"><button class="speak-btn" onclick="speak('좋아요. 세 시 반에 강남역 앞에서 만나요.')">播放</button></div>
+      </div>
+
+      <div class="dialogue-line">
+        <div class="dl-speaker"><div class="sp-dot b">B</div>나나</div>
+        <div class="dl-content">
+          <div class="dl-kr" onclick="speak('알겠어요. 그럼 이따 봐요!')">알겠어요. 그럼 이따 봐요!</div>
+          <div class="dl-rom">al-ge-sseo-yo. geu-reom i-tta bwa-yo!</div>
+          <div class="dl-zh">好的。那等一下見！</div>
+        </div>
+        <div class="dl-play"><button class="speak-btn" onclick="speak('알겠어요. 그럼 이따 봐요!')">播放</button></div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- 數字互動練習 -->
+  <div class="num-quiz-box">
+    <div class="nq-header">數字聽力練習 — 聆聽後用韓文寫出數字</div>
+    <div class="nq-body">
+      <div class="nq-row">
+        <button class="speak-btn" onclick="speak('오후 세 시 반')">▶ 播放</button>
+        <span class="nq-kr">오후</span>
+        <input class="nq-input" id="nq1" type="text" placeholder="__ 시 반" autocomplete="off">
+        <button class="nq-check" onclick="checkNum('nq1','세','nr1')">確認</button>
+        <span class="nq-result" id="nr1"></span>
+      </div>
+      <div class="nq-row">
+        <button class="speak-btn" onclick="speak('삼만 오천 원')">▶ 播放</button>
+        <input class="nq-input" id="nq2" type="text" placeholder="__ 원" autocomplete="off">
+        <button class="nq-check" onclick="checkNum('nq2','삼만 오천','nr2')">確認</button>
+        <span class="nq-result" id="nr2"></span>
+      </div>
+      <div class="nq-row">
+        <button class="speak-btn" onclick="speak('스물다섯 살')">▶ 播放</button>
+        <input class="nq-input" id="nq3" type="text" placeholder="__ 살" autocomplete="off">
+        <button class="nq-check" onclick="checkNum('nq3','스물다섯','nr3')">確認</button>
+        <span class="nq-result" id="nr3"></span>
+      </div>
+      <div class="nq-row">
+        <button class="speak-btn" onclick="speak('오전 열한 시 오십 분')">▶ 播放</button>
+        <span class="nq-kr">오전</span>
+        <input class="nq-input" id="nq4" type="text" placeholder="__ 시 __ 분" autocomplete="off">
+        <button class="nq-check" onclick="checkNum('nq4','열한 시 오십','nr4')">確認</button>
+        <span class="nq-result" id="nr4"></span>
+      </div>
+    </div>
+  </div>
+
+  <div class="recorder-box">
+    <div class="recorder-title">時間表達錄音練習</div>
+    <p style="font-size:13px;color:var(--ink-light);margin-bottom:16px;line-height:1.7">
+      播放示範後，自己讀出「오후 세 시 반에 강남역 앞에서 만나요」，注意시（固有數）和분（漢字數）的分界。
+    </p>
+    <div class="recorder-controls">
+      <button class="rec-btn record" id="recBtn" onclick="toggleRecord()">開始錄音</button>
+      <button class="rec-btn play-rec" id="playRecBtn" onclick="playRecording()" disabled>播放錄音</button>
+      <button class="speak-btn" onclick="speak('오후 세 시 반에 강남역 앞에서 만나요.')">播放示範</button>
+      <span class="rec-status" id="recStatus">尚未錄音</span>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════
+     MODULE 3 · 讀
+══════════════════ -->
+<section class="module">
+  <div class="module-head">
+    <span class="module-num">03</span>
+    <span class="module-title">讀 — 數字與時間詞彙 30 個</span>
+    <span class="module-sub">時間、日期、頻率與助數詞</span>
+  </div>
+
+  <p class="vocab-intro">
+    以下 30 個詞彙涵蓋時間相關詞彙、日期表達、常用助數詞及頻率副詞，全部為 TOPIK 1 級聽力與閱讀的高頻詞彙。
+  </p>
+
+  <div class="vocab-grid">
+    <div class="vocab-item" onclick="speak('지금')">
+      <div class="vi-kr">지금</div>
+      <div class="vi-info"><div class="vi-zh">現在</div><div class="vi-rom">ji-geum</div></div>
+    </div>
+    <div class="vocab-item" onclick="speak('오늘')">
+      <div class="vi-kr">오늘</div>
+      <div class="vi-info"><div class="vi-zh">今天</div><div class="vi-rom">o-neul</div></div>
+    </div>
+    <div class="vocab-item" onclick="speak('내일')">
+      <div class="vi-kr">내일</div>
+      <div class="vi-info"><div class="vi-zh">明天</div><div class="vi-rom">nae-il</div></div>
+    </div>
+    <div class="vocab-item" onclick="speak('어제')">
+      <div class="vi-kr">어제</div>
+      <div class="vi-info"><div class="vi-zh">昨天</div><div class="vi-rom">eo-je</div></div>
+    </div>
+    <div class="vocab-item" onclick="speak('이번 주')">
+      <div class="vi-kr">이번 주</div>
+      <div class="vi-info"><div class="vi-zh">這週</div><div class="vi-rom">i-beon ju</div></div>
+    </div>
+    <div class="vocab-item" onclick="speak('다음 주')">
+      <div class="vi-kr">다음 주</div>
+      <div class="vi-info"><div class="vi-zh">下週</div><div class="vi-rom">da-eum ju</div></div>
+    </div>
+    <div class="vocab-item" onclick="speak('아침')">
+      <div class="vi-kr">아침</div>
+      <div class="vi-info"><div class="vi-zh">早上 / 早餐</div><div class="vi-rom">a-chim</div></div>
+    </div>
+    <div class="vocab-item" onclick="speak('점심')">
+      <div class="vi-kr">점심</div>
+      <div class="vi-info"><div class="vi-zh">中午 / 午餐</div><div class="vi-rom">jeom-sim</div></div>
+    </div>
+    <div class="vocab-item" onclick="speak('저녁')">
+      <div class="vi-kr">저녁</div>
+      <div class="vi-info"><div class="vi-zh">傍晚 / 晚餐</div><div class="vi-rom">jeo-nyeok</div></div>
+    </div>
+    <div class="vocab-item" onclick="speak('밤')">
+      <div class="vi-kr">밤</div>
+      <div class="vi-info"><div class="vi-zh">夜晚</div><div class="vi-rom">bam</div></div>
+    </div>
+    <div class="vocab-item" onclick="speak('오전')">
+      <div class="vi-kr">오전</div>
+      <div class="vi-info"><div class="vi-zh">上午 AM</div><div class="vi-rom">o-jeon</div></div>
+    </div>
+    <div class="vocab-item" onclick="speak('오후')">
+      <div class="vi-kr">오후</div>
+      <div class="vi-info"><div class="vi-zh">下午 PM</div><div class="vi-rom">o-hu</div></div>
+    </div>
+    <div class="vocab-item" onclick="speak('시')">
+      <div class="vi-kr">시</div>
+      <div class="vi-info"><div class="vi-zh">點（固有數）</div><div class="vi-rom">si</div></div>
+    </div>
+    <div class="vocab-item" onclick="speak('분')">
+      <div class="vi-kr">분</div>
+      <div class="vi-info"><div class="vi-zh">分（漢字數）</div><div class="vi-rom">bun</div></div>
+    </div>
+    <div class="vocab-item" onclick="speak('반')">
+      <div class="vi-kr">반</div>
+      <div class="vi-info"><div class="vi-zh">半（30分）</div><div class="vi-rom">ban</div></div>
+    </div>
+    <div class="vocab-item" onclick="speak('월요일')">
+      <div class="vi-kr">월요일</div>
+      <div class="vi-info"><div class="vi-zh">星期一</div><div class="vi-rom">wo-ryo-il</div></div>
+    </div>
+    <div class="vocab-item" onclick="speak('화요일')">
+      <div class="vi-kr">화요일</div>
+      <div class="vi-info"><div class="vi-zh">星期二</div><div class="vi-rom">hwa-yo-il</div></div>
+    </div>
+    <div class="vocab-item" onclick="speak('수요일')">
+      <div class="vi-kr">수요일</div>
+      <div class="vi-info"><div class="vi-zh">星期三</div><div class="vi-rom">su-yo-il</div></div>
+    </div>
+    <div class="vocab-item" onclick="speak('목요일')">
+      <div class="vi-kr">목요일</div>
+      <div class="vi-info"><div class="vi-zh">星期四</div><div class="vi-rom">mo-gyo-il</div></div>
+    </div>
+    <div class="vocab-item" onclick="speak('금요일')">
+      <div class="vi-kr">금요일</div>
+      <div class="vi-info"><div class="vi-zh">星期五</div><div class="vi-rom">geu-myo-il</div></div>
+    </div>
+    <div class="vocab-item" onclick="speak('토요일')">
+      <div class="vi-kr">토요일</div>
+      <div class="vi-info"><div class="vi-zh">星期六</div><div class="vi-rom">to-yo-il</div></div>
+    </div>
+    <div class="vocab-item" onclick="speak('일요일')">
+      <div class="vi-kr">일요일</div>
+      <div class="vi-info"><div class="vi-zh">星期日</div><div class="vi-rom">i-ryo-il</div></div>
+    </div>
+    <div class="vocab-item" onclick="speak('개')">
+      <div class="vi-kr">개</div>
+      <div class="vi-info"><div class="vi-zh">個（固有數）</div><div class="vi-rom">gae</div></div>
+    </div>
+    <div class="vocab-item" onclick="speak('명')">
+      <div class="vi-kr">명</div>
+      <div class="vi-info"><div class="vi-zh">人（固有數）</div><div class="vi-rom">myeong</div></div>
+    </div>
+    <div class="vocab-item" onclick="speak('살')">
+      <div class="vi-kr">살</div>
+      <div class="vi-info"><div class="vi-zh">歲（固有數）</div><div class="vi-rom">sal</div></div>
+    </div>
+    <div class="vocab-item" onclick="speak('원')">
+      <div class="vi-kr">원</div>
+      <div class="vi-info"><div class="vi-zh">韓圜（漢字數）</div><div class="vi-rom">won</div></div>
+    </div>
+    <div class="vocab-item" onclick="speak('자주')">
+      <div class="vi-kr">자주</div>
+      <div class="vi-info"><div class="vi-zh">常常</div><div class="vi-rom">ja-ju</div></div>
+    </div>
+    <div class="vocab-item" onclick="speak('가끔')">
+      <div class="vi-kr">가끔</div>
+      <div class="vi-info"><div class="vi-zh">偶爾</div><div class="vi-rom">ga-kkeum</div></div>
+    </div>
+    <div class="vocab-item" onclick="speak('항상')">
+      <div class="vi-kr">항상</div>
+      <div class="vi-info"><div class="vi-zh">總是/一直</div><div class="vi-rom">hang-sang</div></div>
+    </div>
+    <div class="vocab-item" onclick="speak('매일')">
+      <div class="vi-kr">매일</div>
+      <div class="vi-info"><div class="vi-zh">每天</div><div class="vi-rom">mae-il</div></div>
+    </div>
+  </div>
+  <p class="vocab-hint">共 30 個詞彙 · 時間詞、星期、助數詞、頻率副詞 · TOPIK 聽力核心</p>
+
+  <div class="reading-box">
+    <div class="reading-header">
+      <span>閱讀練習 — 行程表文體（TOPIK 常考）</span>
+      <button class="speak-btn" onclick="speak('오늘은 월요일이에요. 오전 열 시에 회의가 있어요. 점심은 열두 시 반에 먹어요. 오후 세 시에 친구를 만나요. 저녁 일곱 시에 집에 가요.')">播放全文</button>
+    </div>
+    <div class="reading-body">
+      <div class="reading-text" onclick="speak('오늘은 월요일이에요. 오전 열 시에 회의가 있어요. 점심은 열두 시 반에 먹어요. 오후 세 시에 친구를 만나요. 저녁 일곱 시에 집에 가요.')">
+        오늘은 월요일이에요.<br>
+        오전 열 시에 회의가 있어요.<br>
+        점심은 열두 시 반에 먹어요.<br>
+        오후 세 시에 친구를 만나요.<br>
+        저녁 일곱 시에 집에 가요.
+      </div>
+      <div class="reading-rom">
+        o-neu-reun wo-ryo-i-ri-e-yo.<br>
+        o-jeon yeol si-e hoe-ui-ga i-sseo-yo.<br>
+        jeom-si-meun yeol-du si ba-ne meo-geo-yo.<br>
+        o-hu se si-e chin-gu-reul man-na-yo.<br>
+        jeo-nyeok il-gop si-e ji-be ga-yo.
+      </div>
+      <div class="reading-zh">
+        今天是星期一。<br>
+        上午十點有會議。<br>
+        午餐十二點半吃。<br>
+        下午三點見朋友。<br>
+        傍晚七點回家。
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════
+     MODULE 4 · 寫
+══════════════════ -->
+<section class="module">
+  <div class="module-head">
+    <span class="module-num">04</span>
+    <span class="module-title">寫 — 數字與時間詞描摹</span>
+    <span class="module-sub">練習漢字數、固有數與常用時間詞的書寫</span>
+  </div>
+
+  <div class="writing-intro">
+    以下練習包含漢字數（藍框提示）與固有數（綠框提示）的書寫，同時練習常用時間詞。注意固有數接助數詞時的縮寫形態：하나→한、둘→두、셋→세、넷→네。
+  </div>
+
+  <div class="trace-grid">
+    <div class="trace-card">
+      <div class="trace-top" style="border-top:3px solid #1a4a7a">일 이 삼<br><span style="font-size:10px;color:#1a4a7a;letter-spacing:1px">漢字數</span></div>
+      <div class="trace-canvas-wrap"><div class="trace-guide"><span class="trace-guide-char" style="font-size:36px">일</span></div><canvas class="trace-canvas" width="200" height="88"></canvas></div>
+      <div class="trace-actions"><button class="trace-btn" onclick="clearCanvas(this)">清除</button><button class="trace-btn" onclick="speak('일 이 삼')">發音</button></div>
+    </div>
+    <div class="trace-card">
+      <div class="trace-top" style="border-top:3px solid #1a4a7a">사 오 육<br><span style="font-size:10px;color:#1a4a7a;letter-spacing:1px">漢字數</span></div>
+      <div class="trace-canvas-wrap"><div class="trace-guide"><span class="trace-guide-char" style="font-size:36px">사</span></div><canvas class="trace-canvas" width="200" height="88"></canvas></div>
+      <div class="trace-actions"><button class="trace-btn" onclick="clearCanvas(this)">清除</button><button class="trace-btn" onclick="speak('사 오 육')">發音</button></div>
+    </div>
+    <div class="trace-card">
+      <div class="trace-top" style="border-top:3px solid #1a4a1a">하나 둘 셋<br><span style="font-size:10px;color:#1a4a1a;letter-spacing:1px">固有數</span></div>
+      <div class="trace-canvas-wrap"><div class="trace-guide"><span class="trace-guide-char" style="font-size:28px">하나</span></div><canvas class="trace-canvas" width="200" height="88"></canvas></div>
+      <div class="trace-actions"><button class="trace-btn" onclick="clearCanvas(this)">清除</button><button class="trace-btn" onclick="speak('하나 둘 셋')">發音</button></div>
+    </div>
+    <div class="trace-card">
+      <div class="trace-top" style="border-top:3px solid #1a4a1a">다섯 여섯<br><span style="font-size:10px;color:#1a4a1a;letter-spacing:1px">固有數</span></div>
+      <div class="trace-canvas-wrap"><div class="trace-guide"><span class="trace-guide-char" style="font-size:28px">다섯</span></div><canvas class="trace-canvas" width="200" height="88"></canvas></div>
+      <div class="trace-actions"><button class="trace-btn" onclick="clearCanvas(this)">清除</button><button class="trace-btn" onclick="speak('다섯 여섯')">發音</button></div>
+    </div>
+    <div class="trace-card">
+      <div class="trace-top">두 시 반<br><span style="font-size:10px;color:var(--ink-faint);letter-spacing:1px">時刻說法</span></div>
+      <div class="trace-canvas-wrap"><div class="trace-guide"><span class="trace-guide-char" style="font-size:28px">두 시</span></div><canvas class="trace-canvas" width="200" height="88"></canvas></div>
+      <div class="trace-actions"><button class="trace-btn" onclick="clearCanvas(this)">清除</button><button class="trace-btn" onclick="speak('두 시 반')">發音</button></div>
+    </div>
+    <div class="trace-card">
+      <div class="trace-top">오천 원<br><span style="font-size:10px;color:var(--ink-faint);letter-spacing:1px">價格說法</span></div>
+      <div class="trace-canvas-wrap"><div class="trace-guide"><span class="trace-guide-char" style="font-size:28px">오천</span></div><canvas class="trace-canvas" width="200" height="88"></canvas></div>
+      <div class="trace-actions"><button class="trace-btn" onclick="clearCanvas(this)">清除</button><button class="trace-btn" onclick="speak('오천 원')">發音</button></div>
+    </div>
+    <div class="trace-card">
+      <div class="trace-top">월요일<br><span style="font-size:10px;color:var(--ink-faint);letter-spacing:1px">星期一</span></div>
+      <div class="trace-canvas-wrap"><div class="trace-guide"><span class="trace-guide-char" style="font-size:28px">월요</span></div><canvas class="trace-canvas" width="200" height="88"></canvas></div>
+      <div class="trace-actions"><button class="trace-btn" onclick="clearCanvas(this)">清除</button><button class="trace-btn" onclick="speak('월요일')">發音</button></div>
+    </div>
+    <div class="trace-card">
+      <div class="trace-top">오늘 내일<br><span style="font-size:10px;color:var(--ink-faint);letter-spacing:1px">今天 明天</span></div>
+      <div class="trace-canvas-wrap"><div class="trace-guide"><span class="trace-guide-char" style="font-size:28px">오늘</span></div><canvas class="trace-canvas" width="200" height="88"></canvas></div>
+      <div class="trace-actions"><button class="trace-btn" onclick="clearCanvas(this)">清除</button><button class="trace-btn" onclick="speak('오늘 내일')">發音</button></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════
+     MODULE 5 · TOPIK
+══════════════════ -->
+<section class="module">
+  <div class="module-head">
+    <span class="module-num">05</span>
+    <span class="module-title">TOPIK 模擬考題</span>
+    <span class="module-sub">5 題 · 數字系統辨別與時間閱讀</span>
+  </div>
+
+  <div class="quiz-intro">
+    數字是 TOPIK I 聽力出現頻率最高的考點，每次都有 2–3 題直接測試時刻、價格、年齡的辨別。以下 5 題模擬真實考題情境。
+  </div>
+
+  <div class="quiz-item" id="q1">
+    <div class="quiz-q">
+      <div class="quiz-num">第 1 題 · 數字系統判斷</div>
+      <div class="quiz-question">「두 시 삼십 분」——「시」和「분」各使用哪個數字系統？</div>
+      <div class="quiz-kr" onclick="speak('두 시 삼십 분')">두 시 삼십 분</div>
+    </div>
+    <div class="quiz-options">
+      <button class="quiz-opt" onclick="answer('q1',this,false,'시和분都用漢字數是錯的，시（點）必須用固有數。')"><span class="opt-letter">A</span>시 = 漢字數，분 = 漢字數</button>
+      <button class="quiz-opt" onclick="answer('q1',this,true,'正確！시（小時/點）用固有數（두），分（분）用漢字數（삼십）。這是韓語最重要的混用規則，務必記住。')"><span class="opt-letter">B</span>시 = 固有數，분 = 漢字數</button>
+      <button class="quiz-opt" onclick="answer('q1',this,false,'시和분都用固有數是錯的，분必須用漢字數。')"><span class="opt-letter">C</span>시 = 固有數，분 = 固有數</button>
+      <button class="quiz-opt" onclick="answer('q1',this,false,'시用漢字數是錯的，사 시（4點）是正確說法，不是 사 시이지만 實際上시必須用固有數。')"><span class="opt-letter">D</span>시 = 漢字數，분 = 固有數</button>
+    </div>
+    <div class="quiz-feedback" id="q1-fb"></div>
+  </div>
+
+  <div class="quiz-item" id="q2">
+    <div class="quiz-q">
+      <div class="quiz-num">第 2 題 · 聽力 — 時刻辨別</div>
+      <div class="quiz-question">點擊收聽，現在是幾點幾分？</div>
+      <div class="quiz-kr" onclick="speak('지금은 오후 여섯 시 십오 분입니다.')">지금은 오후 여섯 시 십오 분입니다.</div>
+    </div>
+    <div class="quiz-options">
+      <button class="quiz-opt" onclick="answer('q2',this,false,'여섯=6，不是5。오후（下午），所以是PM 6:15，不是PM 5:15。')"><span class="opt-letter">A</span>下午 5 點 15 分</button>
+      <button class="quiz-opt" onclick="answer('q2',this,true,'正確！오후（下午 PM）+ 여섯 시（固有數6點）+ 십오 분（漢字數15分）= PM 6:15。')"><span class="opt-letter">B</span>下午 6 點 15 分</button>
+      <button class="quiz-opt" onclick="answer('q2',this,false,'여섯=6，십오=15，不是6點50分。')"><span class="opt-letter">C</span>下午 6 點 50 分</button>
+      <button class="quiz-opt" onclick="answer('q2',this,false,'是오후（下午），不是오전（上午）。')"><span class="opt-letter">D</span>上午 6 點 15 分</button>
+    </div>
+    <div class="quiz-feedback" id="q2-fb"></div>
+  </div>
+
+  <div class="quiz-item" id="q3">
+    <div class="quiz-q">
+      <div class="quiz-num">第 3 題 · 年齡說法</div>
+      <div class="quiz-question">口語表達「28 歲」的正確說法是哪個？</div>
+    </div>
+    <div class="quiz-options">
+      <button class="quiz-opt" onclick="answer('q3',this,false,'이십팔 세是書面/正式說法，口語中年齡通常用固有數+살。')"><span class="opt-letter">A</span>이십팔 세（漢字數+세）</button>
+      <button class="quiz-opt" onclick="answer('q3',this,true,'正確！口語中年齡用固有數，스물（20）+여덟（8）=스물여덟，再加살（歲），讀作 스물여덟 살。')"><span class="opt-letter">B</span>스물여덟 살（固有數+살）</button>
+      <button class="quiz-opt" onclick="answer('q3',this,false,'이십팔 살是混用，漢字數일이팔 + 살是錯的，固有數才接살。')"><span class="opt-letter">C</span>이십팔 살（漢字數+살）</button>
+      <button class="quiz-opt" onclick="answer('q3',this,false,'스물여덟 세是混用，固有數+세不自然，세通常接漢字數。')"><span class="opt-letter">D</span>스물여덟 세（固有數+세）</button>
+    </div>
+    <div class="quiz-feedback" id="q3-fb"></div>
+  </div>
+
+  <div class="quiz-item" id="q4">
+    <div class="quiz-q">
+      <div class="quiz-num">第 4 題 · 閱讀理解 — 行程</div>
+      <div class="quiz-question">根據行程表，這個人幾點見朋友？</div>
+      <div class="quiz-kr" onclick="speak('오후 세 시에 친구를 만나요.')">오후 세 시에 친구를 만나요.</div>
+    </div>
+    <div class="quiz-options">
+      <button class="quiz-opt" onclick="answer('q4',this,false,'두 시는 2點，세 시是3點，不同。')"><span class="opt-letter">A</span>下午 2 點</button>
+      <button class="quiz-opt" onclick="answer('q4',this,true,'正確！오후（下午）세 시（固有數3點）에（時間助詞）친구를 만나요（見朋友）= 下午3點見朋友。')"><span class="opt-letter">B</span>下午 3 點</button>
+      <button class="quiz-opt" onclick="answer('q4',this,false,'네 시是4點，句中是세 시（3點）。')"><span class="opt-letter">C</span>下午 4 點</button>
+      <button class="quiz-opt" onclick="answer('q4',this,false,'오전是上午，句中是오후（下午）。')"><span class="opt-letter">D</span>上午 3 點</button>
+    </div>
+    <div class="quiz-feedback" id="q4-fb"></div>
+  </div>
+
+  <div class="quiz-item" id="q5">
+    <div class="quiz-q">
+      <div class="quiz-num">第 5 題 · 價格表達</div>
+      <div class="quiz-question">「만 오천 원」是多少錢？</div>
+      <div class="quiz-kr" onclick="speak('만 오천 원')">만 오천 원</div>
+    </div>
+    <div class="quiz-options">
+      <button class="quiz-opt" onclick="answer('q5',this,false,'오천=5,000，不是15,000。')"><span class="opt-letter">A</span>5,000 원</button>
+      <button class="quiz-opt" onclick="answer('q5',this,false,'만=10,000，오천=5,000，만 오천=15,000，不是10,000。')"><span class="opt-letter">B</span>10,000 원</button>
+      <button class="quiz-opt" onclick="answer('q5',this,true,'正確！만（10,000）+ 오천（5,000）= 만 오천（15,000 원）。韓國以만（萬）為大數位，這是最常見的日常消費金額範圍。')"><span class="opt-letter">C</span>15,000 원</button>
+      <button class="quiz-opt" onclick="answer('q5',this,false,'이만=20,000，句中是만 오천=15,000。')"><span class="opt-letter">D</span>20,000 원</button>
+    </div>
+    <div class="quiz-feedback" id="q5-fb"></div>
+  </div>
+
+  <div class="score-display" id="scoreDisplay">
+    <div class="score-num" id="scoreNum">0/5</div>
+    <div class="score-label">
+      <strong id="scoreMsg">測驗完成</strong>
+      <span id="scoreDetail">Day 8 將學習助詞體系，是韓文文法的核心骨架！</span>
+    </div>
+    <button class="retry-btn" onclick="retryQuiz()">重新作答</button>
+  </div>
+</section>
+
+</main>
+
+<nav class="bottom-nav">
+  <a class="bnav-back" href="day6.html">Day 06 — 問候介紹</a>
+  <span class="bnav-center">Day 07 / 20</span>
+  <a class="bnav-next" href="day8.html">Day 08 — 助詞體系</a>
+</nav>
+
+<script>
+/* ══════════ VOICE ENGINE ══════════ */
+let allVoices=[],femaleVoices=[],maleVoices=[],currentGender='female';
+const FKW=['female','woman','girl','heami','yuna','ji-ho','joowon','sun hi','google 한국의 여성','seoyeon','yu-ri','nari'];
+const MKW=['male','man','boy','daniel','hyun','junho','google 한국의 남성','in-jun','ji-hun'];
+function cv(v){const n=v.name.toLowerCase();if(MKW.some(k=>n.includes(k)))return'male';if(FKW.some(k=>n.includes(k)))return'female';return null;}
+function loadVoices(){
+  allVoices=window.speechSynthesis.getVoices().filter(v=>v.lang.startsWith('ko'));
+  femaleVoices=[];maleVoices=[];
+  allVoices.forEach(v=>{const g=cv(v);if(g==='female')femaleVoices.push(v);else if(g==='male')maleVoices.push(v);});
+  if(!femaleVoices.length&&allVoices.length)femaleVoices.push(allVoices[0]);
+  if(!maleVoices.length&&allVoices.length>1)maleVoices.push(allVoices[1]);
+  if(!maleVoices.length&&allVoices.length)maleVoices.push(allVoices[0]);
+  updateVoiceStatus();
+}
+function updateVoiceStatus(){
+  const el=document.getElementById('voiceStatus');if(!el)return;
+  if(!allVoices.length){el.textContent='無韓語語音';el.style.color='#c0392b';return;}
+  const pool=currentGender==='female'?femaleVoices:maleVoices;
+  el.textContent=pool[0]?pool[0].name.substring(0,18):'預設';
+  const bf=document.getElementById('btnFemale'),bm=document.getElementById('btnMale');
+  if(bf)bf.textContent=`女聲 (${femaleVoices.length})`;
+  if(bm)bm.textContent=`男聲 (${maleVoices.length})`;
+}
+function setGender(g){
+  currentGender=g;
+  document.getElementById('btnFemale').classList.toggle('active',g==='female');
+  document.getElementById('btnMale').classList.toggle('active',g==='male');
+  updateVoiceStatus();speak('안녕하세요');
+}
+if('speechSynthesis' in window){
+  window.speechSynthesis.getVoices().length?loadVoices():window.speechSynthesis.addEventListener('voiceschanged',loadVoices);
+  setTimeout(loadVoices,800);
+}else{const s=document.getElementById('voiceStatus');if(s){s.textContent='不支援語音';s.style.color='#c0392b';}}
+function speak(text,rate){
+  if(!('speechSynthesis' in window))return;
+  window.speechSynthesis.cancel();
+  const u=new SpeechSynthesisUtterance(text);
+  u.lang='ko-KR';u.rate=rate||0.82;
+  const pool=currentGender==='male'?maleVoices:femaleVoices;
+  if(pool.length)u.voice=pool[0];
+  u.pitch=currentGender==='male'?0.85:1.1;
+  window.speechSynthesis.speak(u);
+}
+function speakNum(card,text){
+  document.querySelectorAll('.num-card').forEach(c=>c.classList.remove('playing'));
+  card.classList.add('playing');
+  speak(text);
+  setTimeout(()=>card.classList.remove('playing'),1200);
+}
+
+/* ══════════ NUMBER QUIZ ══════════ */
+function checkNum(inputId,answer,resultId){
+  const val=document.getElementById(inputId).value.trim();
+  const res=document.getElementById(resultId);
+  if(!val){res.textContent='請輸入答案';res.className='nq-result ng';return;}
+  const correct=val===answer;
+  if(correct){
+    res.textContent='✓ 正確！';res.className='nq-result ok';
+    speak(val);
+  }else{
+    res.textContent=`✗ 參考答案：${answer}`;res.className='nq-result ng';
+    speak(answer);
+  }
+}
+
+/* ══════════ CANVAS ══════════ */
+let isDrawing=false,lastX=0,lastY=0;
+function initCanvas(canvas){
+  const ctx=canvas.getContext('2d');
+  ctx.strokeStyle='#1a1a1a';ctx.lineWidth=3;ctx.lineCap='round';ctx.lineJoin='round';
+  const gp=e=>{const r=canvas.getBoundingClientRect(),sx=canvas.width/r.width,sy=canvas.height/r.height;return e.touches?[(e.touches[0].clientX-r.left)*sx,(e.touches[0].clientY-r.top)*sy]:[(e.clientX-r.left)*sx,(e.clientY-r.top)*sy];};
+  const draw=e=>{if(!isDrawing)return;const[x,y]=gp(e);ctx.beginPath();ctx.moveTo(lastX,lastY);ctx.lineTo(x,y);ctx.stroke();[lastX,lastY]=[x,y];};
+  canvas.addEventListener('mousedown',e=>{isDrawing=true;[lastX,lastY]=gp(e);});
+  canvas.addEventListener('mousemove',draw);
+  canvas.addEventListener('mouseup',()=>isDrawing=false);
+  canvas.addEventListener('mouseleave',()=>isDrawing=false);
+  canvas.addEventListener('touchstart',e=>{e.preventDefault();isDrawing=true;[lastX,lastY]=gp(e);},{passive:false});
+  canvas.addEventListener('touchmove',e=>{e.preventDefault();draw(e);},{passive:false});
+  canvas.addEventListener('touchend',()=>isDrawing=false);
+}
+function clearCanvas(btn){const c=btn.closest('.trace-card').querySelector('canvas');c.getContext('2d').clearRect(0,0,c.width,c.height);}
+document.querySelectorAll('.trace-canvas').forEach(initCanvas);
+
+/* ══════════ QUIZ ══════════ */
+let answers={};
+const totalQ=5;
+function answer(qId,btn,isCorrect,explanation){
+  const item=document.getElementById(qId);
+  if(item.classList.contains('correct')||item.classList.contains('wrong'))return;
+  item.querySelectorAll('.quiz-opt').forEach(o=>o.disabled=true);
+  if(isCorrect){item.classList.add('correct');btn.classList.add('selected-correct');answers[qId]=true;}
+  else{item.classList.add('wrong');btn.classList.add('selected-wrong');answers[qId]=false;item.querySelectorAll('.quiz-opt').forEach(o=>{if(o.getAttribute('onclick')?.includes('true'))o.classList.add('reveal-correct');});}
+  document.getElementById(qId+'-fb').textContent=explanation;
+  document.getElementById('progressFill').style.width=(35+Object.keys(answers).length/totalQ*65)+'%';
+  if(Object.keys(answers).length===totalQ)showScore();
+}
+function showScore(){
+  const c=Object.values(answers).filter(Boolean).length;
+  document.getElementById('scoreDisplay').classList.add('show');
+  document.getElementById('scoreNum').textContent=c+'/'+totalQ;
+  const m=[
+    ['需要加強','建議重新學習兩套數字系統的使用情境，漢字數 vs 固有數的差異是核心。'],
+    ['需要加強','時刻表達（시/분）和年齡（살/세）的系統區分需要多練習。'],
+    ['有所進步','時刻辨別還需加強，特別是오전/오후和시/분的組合。'],
+    ['掌握基礎','很好！再熟悉大數位（만/천/백）的用法就完整了。'],
+    ['表現良好','棒！數字系統幾乎完全掌握，Day 8 等著你！'],
+    ['滿分！完美','完美！兩套數字系統全部掌握，TOPIK 聽力數字題必拿分！']
+  ];
+  document.getElementById('scoreMsg').textContent=m[c][0];
+  document.getElementById('scoreDetail').textContent=m[c][1];
+}
+function retryQuiz(){
+  answers={};
+  document.getElementById('progressFill').style.width='35%';
+  document.getElementById('scoreDisplay').classList.remove('show');
+  document.querySelectorAll('.quiz-item').forEach(item=>{
+    item.classList.remove('correct','wrong');
+    item.querySelectorAll('.quiz-opt').forEach(o=>{o.disabled=false;o.classList.remove('selected-correct','selected-wrong','reveal-correct');});
+    const fb=document.getElementById(item.id+'-fb');if(fb)fb.textContent='';
+  });
+}
+
+/* ══════════ RECORDER ══════════ */
+let mediaRecorder=null,audioChunks=[],audioBlob=null;
+async function toggleRecord(){
+  const btn=document.getElementById('recBtn'),st=document.getElementById('recStatus');
+  if(mediaRecorder?.state==='recording'){mediaRecorder.stop();btn.textContent='開始錄音';btn.classList.remove('recording');st.textContent='錄音完成，可播放對比';return;}
+  try{
+    const stream=await navigator.mediaDevices.getUserMedia({audio:true});
+    audioChunks=[];
+    mediaRecorder=new MediaRecorder(stream);
+    mediaRecorder.ondataavailable=e=>audioChunks.push(e.data);
+    mediaRecorder.onstop=()=>{audioBlob=new Blob(audioChunks,{type:'audio/webm'});document.getElementById('playRecBtn').disabled=false;stream.getTracks().forEach(t=>t.stop());};
+    mediaRecorder.start();btn.textContent='停止錄音';btn.classList.add('recording');st.textContent='錄音中...';
+  }catch(e){st.textContent='無法存取麥克風，請確認瀏覽器權限。';}
+}
+function playRecording(){if(audioBlob)new Audio(URL.createObjectURL(audioBlob)).play();}
+</script>
+</body>
+</html>

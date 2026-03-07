@@ -1,0 +1,1086 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Day 17 — TOPIK I 模擬特訓 I · 韓文課程</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@300;400;700&family=Noto+Sans+KR:wght@300;400;500&family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Source+Serif+4:ital,wght@0,300;0,400;0,600;1,300;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#1a1a1a;--paper:#f5f0e8;--red:#c0392b;
+  --paper-dark:#e8e0d0;--paper-mid:#ede8dc;
+  --ink-light:#5a5450;--ink-faint:#9a918a;
+  --listen:#1a2e4a;--read:#1a3a1a;
+  --gold:#8a6a20;--gold-light:#c8a84a;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{background:var(--paper);color:var(--ink);font-family:'Source Serif 4','Noto Serif KR',serif;min-height:100vh;overflow-x:hidden;}
+body::before{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='400' height='400' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");pointer-events:none;z-index:0;}
+
+/* NAV */
+.topnav{background:var(--ink);padding:14px 5vw;display:flex;align-items:center;gap:16px;position:sticky;top:0;z-index:100;border-bottom:2px solid #333;}
+.back-link{color:#888;text-decoration:none;font-size:11px;letter-spacing:3px;text-transform:uppercase;transition:color .2s;}
+.back-link:hover{color:var(--red);}
+.nav-sep{color:#444;}
+.nav-day{color:var(--red);font-family:'Playfair Display',serif;font-size:13px;font-weight:700;letter-spacing:2px;}
+.nav-title{color:#aaa;font-size:13px;font-style:italic;margin-left:4px;}
+.nav-right{margin-left:auto;display:flex;gap:8px;align-items:center;}
+.nav-btn{color:#666;text-decoration:none;font-size:11px;letter-spacing:2px;text-transform:uppercase;padding:6px 14px;border:1px solid #444;transition:all .2s;}
+.nav-btn:hover{color:var(--paper);border-color:#888;}
+.voice-switcher{display:flex;align-items:center;border:1px solid #444;overflow:hidden;}
+.voice-btn{background:none;border:none;color:#666;font-family:'Source Serif 4',serif;font-size:11px;letter-spacing:2px;padding:6px 14px;cursor:pointer;transition:all .2s;border-right:1px solid #444;text-transform:uppercase;}
+.voice-btn:last-of-type{border-right:none;}
+.voice-btn:hover{background:#2a2a2a;color:#ccc;}
+.voice-btn.active{background:var(--red);color:white;}
+.voice-status{font-size:10px;letter-spacing:1px;color:#555;padding:0 10px;white-space:nowrap;font-style:italic;}
+
+/* HEADER */
+.day-header{background:var(--ink);padding:60px 5vw 50px;position:relative;overflow:hidden;}
+.day-header::before{
+  content:'模擬考試';position:absolute;left:2vw;top:50%;
+  transform:translateY(-50%);
+  font-family:'Playfair Display',serif;font-size:clamp(32px,7vw,96px);
+  font-weight:900;font-style:italic;opacity:.04;line-height:1;
+  pointer-events:none;color:var(--gold-light);white-space:nowrap;
+}
+.header-inner{max-width:1000px;margin:0 auto;position:relative;}
+.day-label{font-size:11px;letter-spacing:4px;text-transform:uppercase;color:var(--red);margin-bottom:16px;font-style:italic;}
+.day-h1{font-family:'Playfair Display',serif;font-size:clamp(32px,5vw,64px);font-weight:900;color:var(--paper);line-height:1;letter-spacing:-1px;margin-bottom:12px;}
+.day-h1 em{font-style:italic;color:var(--gold-light);}
+.day-kr-title{font-family:'Noto Serif KR',serif;font-size:20px;font-weight:300;color:#888;margin-bottom:20px;letter-spacing:2px;}
+.day-meta{display:flex;gap:10px;flex-wrap:wrap;}
+.meta-pill{font-size:11px;letter-spacing:2px;text-transform:uppercase;padding:5px 14px;border:1px solid #444;color:#888;}
+.meta-pill.accent{border-color:var(--red);color:var(--red);}
+.meta-pill.gold{border-color:var(--gold-light);color:var(--gold-light);}
+
+/* PROGRESS */
+.progress-bar{height:3px;background:#333;}
+.progress-fill{height:100%;background:var(--red);transition:width .5s ease;}
+
+/* LAYOUT */
+.page-body{max-width:1000px;margin:0 auto;padding:60px 5vw 100px;position:relative;z-index:1;}
+.section-block{margin-bottom:70px;animation:fadeUp .5s ease both;}
+.section-block:nth-child(1){animation-delay:.06s}
+.section-block:nth-child(2){animation-delay:.14s}
+.section-block:nth-child(3){animation-delay:.22s}
+.section-block:nth-child(4){animation-delay:.30s}
+
+/* ── EXAM INTRO ── */
+.exam-intro{
+  border:2px solid var(--ink);padding:32px 36px;
+  margin-bottom:36px;
+  display:grid;grid-template-columns:1fr auto;gap:28px;align-items:start;
+}
+.ei-title{font-family:'Playfair Display',serif;font-size:28px;font-weight:700;margin-bottom:10px;}
+.ei-desc{font-size:14px;color:var(--ink-light);line-height:1.9;margin-bottom:18px;}
+.ei-rules{display:flex;gap:20px;flex-wrap:wrap;}
+.ei-rule{font-size:12px;color:var(--ink-faint);border-left:2px solid var(--red);padding-left:10px;line-height:1.6;}
+.ei-rule strong{color:var(--ink);display:block;font-size:13px;margin-bottom:2px;}
+.ei-stats{display:flex;flex-direction:column;gap:12px;min-width:160px;}
+.stat-box{border:1px solid var(--paper-dark);padding:14px 18px;text-align:center;}
+.stat-num{font-family:'Playfair Display',serif;font-size:32px;font-weight:900;color:var(--red);line-height:1;display:block;}
+.stat-label{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--ink-faint);margin-top:3px;}
+
+/* ── SECTION HEADER ── */
+.section-head{
+  background:var(--ink);color:var(--paper);
+  padding:18px 28px;margin-bottom:0;
+  display:flex;align-items:center;gap:20px;
+}
+.sh-num{font-family:'Playfair Display',serif;font-size:13px;font-weight:700;letter-spacing:3px;text-transform:uppercase;}
+.sh-num.listen{color:#6ea8df;}
+.sh-num.read{color:#8ad8a8;}
+.sh-title{font-family:'Playfair Display',serif;font-size:20px;font-weight:700;}
+.sh-meta{margin-left:auto;font-size:12px;color:#888;font-style:italic;}
+
+/* ── TIMER BAR ── */
+.timer-bar{
+  background:var(--paper-mid);border:1px solid var(--paper-dark);border-top:none;
+  padding:12px 28px;display:flex;align-items:center;gap:16px;margin-bottom:1px;
+}
+.timer-label{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--ink-faint);}
+.timer-display{font-family:'Playfair Display',serif;font-size:24px;font-weight:700;color:var(--ink);min-width:70px;}
+.timer-display.warning{color:var(--red);}
+.timer-btns{display:flex;gap:8px;margin-left:auto;}
+.timer-btn{background:none;border:1px solid var(--paper-dark);padding:6px 16px;font-family:'Source Serif 4',serif;font-size:11px;letter-spacing:2px;text-transform:uppercase;cursor:pointer;color:var(--ink-light);transition:all .15s;}
+.timer-btn:hover{background:var(--ink);color:var(--paper);border-color:var(--ink);}
+.timer-btn.active{background:var(--red);color:white;border-color:var(--red);}
+
+/* ── QUESTION BLOCK ── */
+.q-block{border:1px solid var(--paper-dark);margin-bottom:1px;}
+.q-block.answered-correct{border-color:#27ae60;}
+.q-block.answered-wrong{border-color:var(--red);}
+.q-meta{
+  background:var(--paper-mid);padding:12px 22px;
+  border-bottom:1px solid var(--paper-dark);
+  display:flex;align-items:center;gap:12px;
+}
+.q-num{font-size:11px;letter-spacing:3px;text-transform:uppercase;color:var(--red);font-weight:700;}
+.q-type{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--ink-faint);padding:2px 10px;border:1px solid var(--paper-dark);}
+.q-points{margin-left:auto;font-size:11px;color:var(--ink-faint);font-style:italic;}
+.q-body{padding:22px 22px 18px;}
+.q-instruction{font-size:13px;color:var(--ink-light);margin-bottom:14px;line-height:1.7;font-style:italic;border-left:2px solid var(--paper-dark);padding-left:12px;}
+.q-stimulus{
+  font-family:'Noto Serif KR',serif;font-size:21px;font-weight:300;
+  line-height:2.2;cursor:pointer;transition:color .2s;
+  display:block;margin-bottom:14px;
+}
+.q-stimulus:hover{color:var(--red);}
+.q-stimulus-sub{font-size:13px;color:var(--ink-faint);font-style:italic;margin-bottom:16px;line-height:1.8;}
+.q-passage{
+  background:white;border:1px solid var(--paper-dark);
+  padding:20px 22px;margin-bottom:18px;
+  font-family:'Noto Serif KR',serif;font-size:19px;font-weight:300;
+  line-height:2.4;cursor:pointer;transition:color .2s;
+}
+.q-passage:hover{color:var(--red);}
+.q-question{
+  font-family:'Playfair Display',serif;font-size:16px;font-weight:700;
+  margin-bottom:14px;line-height:1.5;
+}
+.q-opts{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--paper-dark);}
+.q-opt{
+  background:var(--paper);padding:14px 18px;cursor:pointer;
+  font-size:14px;transition:background .15s;
+  display:flex;align-items:flex-start;gap:12px;
+  border:none;width:100%;text-align:left;
+  font-family:'Source Serif 4',serif;color:var(--ink);
+}
+.q-opt:hover:not(:disabled){background:var(--paper-dark);}
+.q-opt:disabled{cursor:default;}
+.q-opt.sel-correct{background:#eafaf1;}
+.q-opt.sel-wrong  {background:#fdecea;}
+.q-opt.reveal-correct{background:#eafaf1;}
+.opt-letter{
+  width:26px;height:26px;border:1px solid var(--paper-dark);
+  display:flex;align-items:center;justify-content:center;
+  font-size:11px;font-weight:700;flex-shrink:0;margin-top:1px;
+}
+.q-opt.sel-correct .opt-letter{background:#27ae60;color:white;border-color:#27ae60;}
+.q-opt.sel-wrong   .opt-letter{background:var(--red);color:white;border-color:var(--red);}
+.q-opt.reveal-correct .opt-letter{background:#27ae60;color:white;border-color:#27ae60;}
+.opt-kr{font-family:'Noto Serif KR',serif;font-size:17px;font-weight:300;margin-right:4px;flex-shrink:0;}
+.opt-zh{font-size:12px;color:var(--ink-faint);}
+.q-explanation{
+  padding:16px 22px;font-size:13px;line-height:1.8;
+  display:none;border-top:1px solid var(--paper-dark);
+}
+.q-block.answered-correct .q-explanation{display:block;background:#eafaf1;color:#1a6b3c;}
+.q-block.answered-wrong   .q-explanation{display:block;background:#fdecea;color:#8b1a1a;}
+
+/* ── DIVIDER ── */
+.section-divider{
+  height:2px;background:var(--ink);margin:40px 0;
+  display:flex;align-items:center;
+}
+
+/* ── SCORE PANEL ── */
+.score-panel{
+  background:var(--ink);color:var(--paper);
+  padding:36px 40px;display:none;
+  animation:fadeUp .4s ease;
+}
+.score-panel.show{display:block;}
+.sp-title{font-family:'Playfair Display',serif;font-size:22px;font-weight:700;margin-bottom:24px;color:var(--gold-light);}
+.sp-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:28px;}
+.sp-box{border:1px solid #333;padding:20px;text-align:center;}
+.sp-num{font-family:'Playfair Display',serif;font-size:40px;font-weight:900;color:var(--red);display:block;line-height:1;}
+.sp-label{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#888;margin-top:5px;display:block;}
+.sp-bar-wrap{margin-bottom:24px;}
+.sp-bar-label{font-size:12px;color:#888;margin-bottom:6px;display:flex;justify-content:space-between;}
+.sp-bar{height:8px;background:#333;margin-bottom:4px;}
+.sp-bar-fill{height:100%;background:var(--red);transition:width 1s ease;}
+.sp-bar-fill.gold{background:var(--gold-light);}
+.sp-feedback{font-size:14px;line-height:1.9;color:#aaa;border-left:3px solid var(--red);padding-left:16px;margin-bottom:24px;}
+.sp-feedback strong{color:var(--paper);}
+.sp-breakdown{margin-bottom:24px;}
+.sp-bk-title{font-size:11px;letter-spacing:3px;text-transform:uppercase;color:#666;margin-bottom:12px;}
+.sp-bk-row{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid #2a2a2a;font-size:13px;color:#aaa;}
+.sp-bk-row:last-child{border-bottom:none;}
+.sp-bk-q{font-family:'Noto Serif KR',serif;font-size:14px;font-weight:300;}
+.sp-bk-result{font-size:12px;font-weight:700;}
+.sp-bk-result.c{color:#27ae60;}
+.sp-bk-result.w{color:var(--red);}
+.sp-actions{display:flex;gap:12px;}
+.sp-btn{background:none;border:1px solid #555;color:#888;padding:10px 22px;font-family:'Source Serif 4',serif;font-size:12px;letter-spacing:2px;text-transform:uppercase;cursor:pointer;transition:all .2s;}
+.sp-btn:hover{border-color:var(--paper);color:var(--paper);}
+.sp-btn.primary{background:var(--red);border-color:var(--red);color:white;}
+.sp-btn.primary:hover{opacity:.85;}
+
+/* ── STRATEGY TIPS ── */
+.tips-box{border:2px solid var(--ink);margin-bottom:28px;overflow:hidden;}
+.tips-head{background:var(--ink);color:var(--paper);padding:14px 22px;font-size:11px;letter-spacing:3px;text-transform:uppercase;}
+.tips-head span{color:var(--gold-light);}
+.tips-grid{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--paper-dark);}
+.tip-card{background:var(--paper);padding:20px 18px;}
+.tc-num{font-family:'Playfair Display',serif;font-size:32px;font-weight:900;color:var(--paper-dark);line-height:1;margin-bottom:8px;}
+.tc-title{font-size:13px;font-weight:700;letter-spacing:1px;text-transform:uppercase;margin-bottom:8px;color:var(--ink);}
+.tc-body{font-size:13px;color:var(--ink-light);line-height:1.8;}
+.tc-body strong{color:var(--red);}
+
+/* BOTTOM NAV */
+.bottom-nav{background:var(--ink);padding:24px 5vw;display:flex;align-items:center;justify-content:space-between;position:relative;z-index:1;}
+.bnav-back{text-decoration:none;color:#666;font-size:12px;letter-spacing:2px;text-transform:uppercase;padding:10px 20px;border:1px solid #444;transition:all .2s;}
+.bnav-back:hover{color:var(--paper);border-color:#888;}
+.bnav-center{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#555;}
+.bnav-next{text-decoration:none;background:var(--red);color:white;font-size:12px;letter-spacing:2px;text-transform:uppercase;padding:12px 28px;transition:opacity .2s;}
+.bnav-next:hover{opacity:.85;}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:760px){
+  .exam-intro{grid-template-columns:1fr;}
+  .ei-stats{flex-direction:row;}
+  .sp-grid{grid-template-columns:1fr 1fr;}
+  .q-opts{grid-template-columns:1fr;}
+  .tips-grid{grid-template-columns:1fr;}
+}
+@media(max-width:480px){
+  .ei-stats{flex-direction:column;}
+  .sp-grid{grid-template-columns:1fr;}
+}
+</style>
+</head>
+<body>
+
+<nav class="topnav">
+  <a class="back-link" href="index.html">課程首頁</a>
+  <span class="nav-sep">/</span>
+  <span class="nav-day">Day 17</span>
+  <span class="nav-title">— TOPIK I 模擬特訓 I</span>
+  <div class="nav-right">
+    <div class="voice-switcher">
+      <button class="voice-btn active" id="btnFemale" onclick="setGender('female')">女聲</button>
+      <button class="voice-btn" id="btnMale" onclick="setGender('male')">男聲</button>
+      <span class="voice-status" id="voiceStatus">載入中...</span>
+    </div>
+    <a class="nav-btn" href="day16.html">Day 16</a>
+    <a class="nav-btn" href="day18.html">Day 18</a>
+  </div>
+</nav>
+
+<header class="day-header">
+  <div class="header-inner">
+    <div class="day-label">Day 17 · Mock Exam I · TOPIK I Simulation</div>
+    <h1 class="day-h1">TOPIK I<em> 模擬特訓</em></h1>
+    <div class="day-kr-title">한국어능력시험 1급 · 聽力 30題 × 閱讀 40題 精選 20題</div>
+    <div class="day-meta">
+      <span class="meta-pill gold">模擬考試</span>
+      <span class="meta-pill accent">聽力 10題</span>
+      <span class="meta-pill accent">閱讀 10題</span>
+      <span class="meta-pill">計時練習</span>
+      <span class="meta-pill">詳解解析</span>
+      <span class="meta-pill">策略提示</span>
+    </div>
+  </div>
+</header>
+<div class="progress-bar"><div class="progress-fill" id="progressFill" style="width:85%"></div></div>
+
+<main class="page-body">
+
+<!-- 考試說明 -->
+<div class="section-block">
+  <div class="exam-intro">
+    <div>
+      <div class="ei-title">考前說明 · 시험 안내</div>
+      <div class="ei-desc">
+        本次模擬包含 <strong>聽力 10 題</strong> + <strong>閱讀 10 題</strong>，共 20 題，精選自 TOPIK I 真實題型。
+        聽力題點擊韓文文字即可聆聽語音；閱讀題根據段落文字回答。
+        建議開啟計時器，培養考場時間感：TOPIK I 實際考試聽力 30 分鐘、閱讀 40 分鐘。
+      </div>
+      <div class="ei-rules">
+        <div class="ei-rule">
+          <strong>聽力題型</strong>
+          對話理解 · 場所判斷<br>主題判斷 · 圖意選擇
+        </div>
+        <div class="ei-rule">
+          <strong>閱讀題型</strong>
+          詞彙填空 · 廣告理解<br>短文主旨 · 文章順序
+        </div>
+        <div class="ei-rule">
+          <strong>評分說明</strong>
+          每題 5 分 · 滿分 100 分<br>TOPIK I 1級：80分以上
+        </div>
+        <div class="ei-rule">
+          <strong>解題策略</strong>
+          先看選項再聽/讀<br>關鍵詞優先 · 消去法
+        </div>
+      </div>
+    </div>
+    <div class="ei-stats">
+      <div class="stat-box">
+        <span class="stat-num">20</span>
+        <span class="stat-label">總題數</span>
+      </div>
+      <div class="stat-box">
+        <span class="stat-num">100</span>
+        <span class="stat-label">滿分</span>
+      </div>
+      <div class="stat-box">
+        <span class="stat-num" id="answeredCount">0</span>
+        <span class="stat-label">已作答</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- 策略提示 -->
+  <div class="tips-box">
+    <div class="tips-head">TOPIK I 解題策略 <span>· Day 17 必讀</span></div>
+    <div class="tips-grid">
+      <div class="tip-card">
+        <div class="tc-num">01</div>
+        <div class="tc-title">聽力：先看選項</div>
+        <div class="tc-body">播放前先掃描四個選項，找出<strong>差異關鍵詞</strong>（場所、時間、動作）。聽到第一個關鍵詞立即標記，不要等到全部聽完才回憶。</div>
+      </div>
+      <div class="tip-card">
+        <div class="tc-num">02</div>
+        <div class="tc-title">聽力：反覆用語</div>
+        <div class="tc-body">TOPIK I 聽力第1-4題為短對話，答案通常在<strong>最後一句</strong>。注意「네/아니요」和「-ㄹ게요/-겠어요」等表意圖、確認的語尾。</div>
+      </div>
+      <div class="tip-card">
+        <div class="tc-num">03</div>
+        <div class="tc-title">閱讀：填空看前後文</div>
+        <div class="tc-body">詞彙填空題，空格的<strong>前一個詞</strong>和<strong>後一個助詞</strong>是關鍵。助詞을/를暗示動作對象（동사），에暗示位置/時間（명사）。</div>
+      </div>
+      <div class="tip-card">
+        <div class="tc-num">04</div>
+        <div class="tc-title">閱讀：廣告/公告題</div>
+        <div class="tc-body">廣告題先看<strong>粗體字和數字</strong>（價格/日期/地點），問題通常考「什麼時間/地點/多少錢」。不需逐字讀完，找對應資訊即可。</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════
+     聽力 SECTION
+═══════════════════════ -->
+<div class="section-block">
+  <div class="section-head">
+    <span class="sh-num listen">듣기</span>
+    <span class="sh-title">聽力 · 제1부분</span>
+    <span class="sh-meta">1-10번 · 點擊韓文收聽語音 · 各題 5分</span>
+  </div>
+  <div class="timer-bar">
+    <span class="timer-label">聽力計時</span>
+    <span class="timer-display" id="listenTimer">30:00</span>
+    <div class="timer-btns">
+      <button class="timer-btn" id="listenStart" onclick="startTimer('listen')">開始計時</button>
+      <button class="timer-btn" onclick="resetTimer('listen')">重設</button>
+    </div>
+  </div>
+
+  <!-- Q1 -->
+  <div class="q-block" id="lq1">
+    <div class="q-meta">
+      <span class="q-num">第 1 題</span>
+      <span class="q-type">短對話 · 場所判斷</span>
+      <span class="q-points">5分</span>
+    </div>
+    <div class="q-body">
+      <div class="q-instruction">聆聽對話，判斷對話發生在哪裡？</div>
+      <span class="q-stimulus" onclick="speak('가: 어서 오세요. 몇 분이세요? 나: 두 명이요. 가: 이쪽으로 오세요. 주문하시겠어요?')">
+        가: 어서 오세요. 몇 분이세요?<br>
+        나: 두 명이요.<br>
+        가: 이쪽으로 오세요. 주문하시겠어요?
+      </span>
+      <div class="q-question">이 대화는 어디에서 하고 있어요?</div>
+      <div class="q-opts">
+        <button class="q-opt" onclick="answerQ('lq1',this,false,'병원(醫院)에서는 어서 오세요나 주문하시겠어요를 사용하지 않아요。')"><span class="opt-letter">1</span><span class="opt-kr">병원</span><span class="opt-zh">醫院</span></button>
+        <button class="q-opt" onclick="answerQ('lq1',this,false,'은행(銀行)에서는 몇 분이세요나 주문하시겠어요를 사용하지 않아요。')"><span class="opt-letter">2</span><span class="opt-kr">은행</span><span class="opt-zh">銀行</span></button>
+        <button class="q-opt" onclick="answerQ('lq1',this,true,'正確！어서 오세요（歡迎光臨）、몇 분이세요（幾位）、주문하시겠어요（要點餐嗎）= 식당（餐廳）的三大標誌性語句。')"><span class="opt-letter">3</span><span class="opt-kr">식당</span><span class="opt-zh">餐廳</span></button>
+        <button class="q-opt" onclick="answerQ('lq1',this,false,'학교(學校)에서는 이런 서비스 표현을 사용하지 않아요。')"><span class="opt-letter">4</span><span class="opt-kr">학교</span><span class="opt-zh">學校</span></button>
+      </div>
+    </div>
+    <div class="q-explanation" id="lq1-exp"></div>
+  </div>
+
+  <!-- Q2 -->
+  <div class="q-block" id="lq2">
+    <div class="q-meta">
+      <span class="q-num">第 2 題</span>
+      <span class="q-type">短對話 · 話題判斷</span>
+      <span class="q-points">5分</span>
+    </div>
+    <div class="q-body">
+      <div class="q-instruction">聆聽對話，兩人在談論什麼？</div>
+      <span class="q-stimulus" onclick="speak('가: 내일 날씨가 어때요? 나: 비가 올 것 같아요. 우산 가져가세요. 가: 정말요? 감사해요.')">
+        가: 내일 날씨가 어때요?<br>
+        나: 비가 올 것 같아요. 우산 가져가세요.<br>
+        가: 정말요? 감사해요.
+      </span>
+      <div class="q-question">두 사람은 무엇에 대해 이야기해요?</div>
+      <div class="q-opts">
+        <button class="q-opt" onclick="answerQ('lq2',this,true,'正確！날씨（天氣）/비（雨）/우산（雨傘）= 날씨（天氣）話題的三個關鍵詞。비가 올 것 같아요是weather預測的典型句型。')"><span class="opt-letter">1</span><span class="opt-kr">날씨</span><span class="opt-zh">天氣</span></button>
+        <button class="q-opt" onclick="answerQ('lq2',this,false,'교통(交通)과 관련된 표현이 없어요。지하철이나 버스 관련 단어가 없어요。')"><span class="opt-letter">2</span><span class="opt-kr">교통</span><span class="opt-zh">交通</span></button>
+        <button class="q-opt" onclick="answerQ('lq2',this,false,'쇼핑(購物)과 관련된 표현이 없어요。얼마예요나 주세요 등의 단어가 없어요。')"><span class="opt-letter">3</span><span class="opt-kr">쇼핑</span><span class="opt-zh">購物</span></button>
+        <button class="q-opt" onclick="answerQ('lq2',this,false,'음식(食物)과 관련된 표현이 없어요。주문이나 음식 이름이 등장하지 않아요。')"><span class="opt-letter">4</span><span class="opt-kr">음식</span><span class="opt-zh">食物</span></button>
+      </div>
+    </div>
+    <div class="q-explanation" id="lq2-exp"></div>
+  </div>
+
+  <!-- Q3 -->
+  <div class="q-block" id="lq3">
+    <div class="q-meta">
+      <span class="q-num">第 3 題</span>
+      <span class="q-type">短對話 · 時間判斷</span>
+      <span class="q-points">5分</span>
+    </div>
+    <div class="q-body">
+      <div class="q-instruction">聆聽對話，女生幾點到達？</div>
+      <span class="q-stimulus" onclick="speak('가: 몇 시에 도착해요? 나: 지하철로 가면 세 시 반쯤 돼요. 가: 그럼 거기서 기다릴게요.')">
+        가: 몇 시에 도착해요?<br>
+        나: 지하철로 가면 세 시 반쯤 돼요.<br>
+        가: 그럼 거기서 기다릴게요.
+      </span>
+      <div class="q-question">여자는 몇 시에 도착해요?</div>
+      <div class="q-opts">
+        <button class="q-opt" onclick="answerQ('lq3',this,false,'세 시（3點整）가 아니에요。나（女生）는 세 시 반이라고 했어요，半은30分的意思。')"><span class="opt-letter">1</span><span class="opt-kr">세 시</span><span class="opt-zh">3點整</span></button>
+        <button class="q-opt" onclick="answerQ('lq3',this,true,'正確！세 시 반 = 3時30分（3點半）。반（半）은 30분을 의미해요。쯤是「左右/大約」，表示大約3點半。')"><span class="opt-letter">2</span><span class="opt-kr">세 시 반</span><span class="opt-zh">3點半</span></button>
+        <button class="q-opt" onclick="answerQ('lq3',this,false,'네 시（4點）는 언급되지 않았어요。세（3）와 네（4）를 혼동하지 마세요。')"><span class="opt-letter">3</span><span class="opt-kr">네 시</span><span class="opt-zh">4點</span></button>
+        <button class="q-opt" onclick="answerQ('lq3',this,false,'두 시（2點）는 언급되지 않았어요。세（3）와 두（2）를 혼동하지 마세요。')"><span class="opt-letter">4</span><span class="opt-kr">두 시</span><span class="opt-zh">2點</span></button>
+      </div>
+    </div>
+    <div class="q-explanation" id="lq3-exp"></div>
+  </div>
+
+  <!-- Q4 -->
+  <div class="q-block" id="lq4">
+    <div class="q-meta">
+      <span class="q-num">第 4 題</span>
+      <span class="q-type">短對話 · 意圖判斷</span>
+      <span class="q-points">5分</span>
+    </div>
+    <div class="q-body">
+      <div class="q-instruction">聆聽對話，男生打算做什麼？</div>
+      <span class="q-stimulus" onclick="speak('가: 주말에 뭐 해요? 나: 친구하고 남산에 가려고 해요. 가: 좋겠다! 사진 많이 찍어요.')">
+        가: 주말에 뭐 해요?<br>
+        나: 친구하고 남산에 가려고 해요.<br>
+        가: 좋겠다! 사진 많이 찍어요.
+      </span>
+      <div class="q-question">남자는 주말에 뭐 해요?</div>
+      <div class="q-opts">
+        <button class="q-opt" onclick="answerQ('lq4',this,false,'공부해요（讀書）는 대화에 없어요。주말 계획으로 남산에 가는 것을 말했어요。')"><span class="opt-letter">1</span><span class="opt-kr">공부해요</span><span class="opt-zh">讀書</span></button>
+        <button class="q-opt" onclick="answerQ('lq4',this,true,'正確！남자（男生，나的說話者）가려고 해요（打算去）남산 = 去南山。-려고 하다是意圖句型（Day 13學過）。친구하고（和朋友）也是重要資訊。')"><span class="opt-letter">2</span><span class="opt-kr">남산에 가요</span><span class="opt-zh">去南山</span></button>
+        <button class="q-opt" onclick="answerQ('lq4',this,false,'집에서 쉬어요（在家休息）는 언급되지 않았어요。남산에 간다고 했어요。')"><span class="opt-letter">3</span><span class="opt-kr">집에서 쉬어요</span><span class="opt-zh">在家休息</span></button>
+        <button class="q-opt" onclick="answerQ('lq4',this,false,'사진을 찍어요는 가의 제안이에요，가（A）가 사진 많이 찍어요라고 했지만 이것은 나（男生）의 계획이 아니에요。')"><span class="opt-letter">4</span><span class="opt-kr">사진을 찍어요</span><span class="opt-zh">拍照</span></button>
+      </div>
+    </div>
+    <div class="q-explanation" id="lq4-exp"></div>
+  </div>
+
+  <!-- Q5 -->
+  <div class="q-block" id="lq5">
+    <div class="q-meta">
+      <span class="q-num">第 5 題</span>
+      <span class="q-type">短對話 · 理由判斷</span>
+      <span class="q-points">5分</span>
+    </div>
+    <div class="q-body">
+      <div class="q-instruction">聆聽對話，女生為什麼不能去？</div>
+      <span class="q-stimulus" onclick="speak('가: 같이 영화 보러 갈까요? 나: 미안해요, 오늘 약속이 있어요. 가: 그럼 다음에 같이 가요.')">
+        가: 같이 영화 보러 갈까요?<br>
+        나: 미안해요, 오늘 약속이 있어요.<br>
+        가: 그럼 다음에 같이 가요.
+      </span>
+      <div class="q-question">여자는 왜 못 가요?</div>
+      <div class="q-opts">
+        <button class="q-opt" onclick="answerQ('lq5',this,false,'아파요（生病了）는 언급되지 않았어요。몸이 아프다는 내용이 없어요。')"><span class="opt-letter">1</span><span class="opt-kr">아파요</span><span class="opt-zh">生病了</span></button>
+        <button class="q-opt" onclick="answerQ('lq5',this,false,'수업이 있어요（有課）는 틀렸어요。약속이 있어요（有約）라고 했어요，수업（課）이 아니에요。')"><span class="opt-letter">2</span><span class="opt-kr">수업이 있어요</span><span class="opt-zh">有課</span></button>
+        <button class="q-opt" onclick="answerQ('lq5',this,true,'正確！나（女生）약속이 있어요 = 有約、有事先安排。약속（約定）是關鍵詞，表示已有其他行程，所以不能去看電影。')"><span class="opt-letter">3</span><span class="opt-kr">약속이 있어요</span><span class="opt-zh">有約</span></button>
+        <button class="q-opt" onclick="answerQ('lq5',this,false,'돈이 없어요（沒有錢）는 언급되지 않았어요。경제적 이유가 아니에요。')"><span class="opt-letter">4</span><span class="opt-kr">돈이 없어요</span><span class="opt-zh">沒有錢</span></button>
+      </div>
+    </div>
+    <div class="q-explanation" id="lq5-exp"></div>
+  </div>
+
+  <!-- Q6 -->
+  <div class="q-block" id="lq6">
+    <div class="q-meta">
+      <span class="q-num">第 6 題</span>
+      <span class="q-type">短對話 · 場所判斷</span>
+      <span class="q-points">5分</span>
+    </div>
+    <div class="q-body">
+      <div class="q-instruction">聆聽對話，對話發生在哪裡？</div>
+      <span class="q-stimulus" onclick="speak('가: 이 약은 하루에 세 번 드세요. 나: 식후에 먹어야 해요? 가: 네, 식후 30분에 드세요.')">
+        가: 이 약은 하루에 세 번 드세요.<br>
+        나: 식후에 먹어야 해요?<br>
+        가: 네, 식후 30분에 드세요.
+      </span>
+      <div class="q-question">이 대화는 어디에서 해요?</div>
+      <div class="q-opts">
+        <button class="q-opt" onclick="answerQ('lq6',this,false,'식당(餐廳)에서는 약(藥)이나 하루에 세 번(一天三次)같은 표현을 사용하지 않아요。')"><span class="opt-letter">1</span><span class="opt-kr">식당</span><span class="opt-zh">餐廳</span></button>
+        <button class="q-opt" onclick="answerQ('lq6',this,false,'편의점(便利商店)에서는 이런 의학적 복약 지시를 하지 않아요。')"><span class="opt-letter">2</span><span class="opt-kr">편의점</span><span class="opt-zh">便利商店</span></button>
+        <button class="q-opt" onclick="answerQ('lq6',this,true,'正確！약（藥）/하루에 세 번（一天三次）/식후 30분（飯後30分鐘）= 약국（藥局）의 복약 지도 표현이에요。')"><span class="opt-letter">3</span><span class="opt-kr">약국</span><span class="opt-zh">藥局</span></button>
+        <button class="q-opt" onclick="answerQ('lq6',this,false,'도서관(圖書館)에서는 약 복용 지시를 하지 않아요。')"><span class="opt-letter">4</span><span class="opt-kr">도서관</span><span class="opt-zh">圖書館</span></button>
+      </div>
+    </div>
+    <div class="q-explanation" id="lq6-exp"></div>
+  </div>
+
+  <!-- Q7 -->
+  <div class="q-block" id="lq7">
+    <div class="q-meta">
+      <span class="q-num">第 7 題</span>
+      <span class="q-type">短對話 · 交通手段</span>
+      <span class="q-points">5分</span>
+    </div>
+    <div class="q-body">
+      <div class="q-instruction">聆聽對話，女生怎麼去學校？</div>
+      <span class="q-stimulus" onclick="speak('가: 학교에 어떻게 가요? 나: 버스를 타고 가요. 지하철은 멀어서요. 가: 얼마나 걸려요? 나: 20분쯤 걸려요.')">
+        가: 학교에 어떻게 가요?<br>
+        나: 버스를 타고 가요. 지하철은 멀어서요.<br>
+        가: 얼마나 걸려요?<br>
+        나: 20분쯤 걸려요.
+      </span>
+      <div class="q-question">여자는 어떻게 학교에 가요?</div>
+      <div class="q-opts">
+        <button class="q-opt" onclick="answerQ('lq7',this,false,'지하철(地鐵)은 멀어서요 = 因為地鐵遠，所以지하철은 타지 않아요。')"><span class="opt-letter">1</span><span class="opt-kr">지하철</span><span class="opt-zh">地鐵</span></button>
+        <button class="q-opt" onclick="answerQ('lq7',this,true,'正確！버스를 타고 가요 = 搭公車去。타고 가다（搭乘+去）是複合動詞，표현하다 방식이에요。지하철은 멀어서 안 타요（因為地鐵遠所以不搭）。')"><span class="opt-letter">2</span><span class="opt-kr">버스</span><span class="opt-zh">公車</span></button>
+        <button class="q-opt" onclick="answerQ('lq7',this,false,'택시(計程車)는 언급되지 않았어요。')"><span class="opt-letter">3</span><span class="opt-kr">택시</span><span class="opt-zh">計程車</span></button>
+        <button class="q-opt" onclick="answerQ('lq7',this,false,'걸어서 가요(走路)는 언급되지 않았어요。버스를 탄다고 했어요。')"><span class="opt-letter">4</span><span class="opt-kr">걸어서</span><span class="opt-zh">走路</span></button>
+      </div>
+    </div>
+    <div class="q-explanation" id="lq7-exp"></div>
+  </div>
+
+  <!-- Q8 -->
+  <div class="q-block" id="lq8">
+    <div class="q-meta">
+      <span class="q-num">第 8 題</span>
+      <span class="q-type">短對話 · 購物金額</span>
+      <span class="q-points">5分</span>
+    </div>
+    <div class="q-body">
+      <div class="q-instruction">聆聽對話，男生付了多少錢？</div>
+      <span class="q-stimulus" onclick="speak('가: 이 책 얼마예요? 나: 만이천 원이에요. 가: 카드 돼요? 나: 네, 됩니다. 가: 이거 살게요.')">
+        가: 이 책 얼마예요?<br>
+        나: 만이천 원이에요.<br>
+        가: 카드 돼요?<br>
+        나: 네, 됩니다.<br>
+        가: 이거 살게요.
+      </span>
+      <div class="q-question">남자는 책을 얼마에 샀어요?</div>
+      <div class="q-opts">
+        <button class="q-opt" onclick="answerQ('lq8',this,false,'만 원(10,000)은 틀렸어요。만이천 원(12,000)이라고 했어요，이천 원(2,000)이 더 있어요。')"><span class="opt-letter">1</span><span class="opt-kr">만 원</span><span class="opt-zh">10,000韓元</span></button>
+        <button class="q-opt" onclick="answerQ('lq8',this,true,'正確！만이천 원 = 만(10,000) + 이천(2,000) = 12,000韓元。韓元讀法：萬位+千位組合，이천 원이 더해져서 만이천 원。')"><span class="opt-letter">2</span><span class="opt-kr">만이천 원</span><span class="opt-zh">12,000韓元</span></button>
+        <button class="q-opt" onclick="answerQ('lq8',this,false,'이만 원(20,000)은 틀렸어요。만이천(12,000)이고 이만(20,000)이 아니에요。')"><span class="opt-letter">3</span><span class="opt-kr">이만 원</span><span class="opt-zh">20,000韓元</span></button>
+        <button class="q-opt" onclick="answerQ('lq8',this,false,'이천 원(2,000)은 틀렸어요。만이천 원이라고 했어요，만(10,000)이 빠졌어요。')"><span class="opt-letter">4</span><span class="opt-kr">이천 원</span><span class="opt-zh">2,000韓元</span></button>
+      </div>
+    </div>
+    <div class="q-explanation" id="lq8-exp"></div>
+  </div>
+
+  <!-- Q9 -->
+  <div class="q-block" id="lq9">
+    <div class="q-meta">
+      <span class="q-num">第 9 題</span>
+      <span class="q-type">短對話 · 位置判斷</span>
+      <span class="q-points">5分</span>
+    </div>
+    <div class="q-body">
+      <div class="q-instruction">聆聽對話，咖啡廳在哪裡？</div>
+      <span class="q-stimulus" onclick="speak('가: 카페가 어디에 있어요? 나: 은행 오른쪽에 있어요. 편의점 바로 옆이에요. 가: 아, 알겠어요. 감사해요.')">
+        가: 카페가 어디에 있어요?<br>
+        나: 은행 오른쪽에 있어요. 편의점 바로 옆이에요.<br>
+        가: 아, 알겠어요. 감사해요.
+      </span>
+      <div class="q-question">카페는 어디에 있어요?</div>
+      <div class="q-opts">
+        <button class="q-opt" onclick="answerQ('lq9',this,false,'은행 왼쪽(銀行左邊)은 틀렸어요。오른쪽(右邊)이라고 했어요，왼쪽(左邊)이 아니에요。')"><span class="opt-letter">1</span><span class="opt-kr">은행 왼쪽</span><span class="opt-zh">銀行左邊</span></button>
+        <button class="q-opt" onclick="answerQ('lq9',this,true,'正確！은행 오른쪽에 있어요 = 在銀行右邊。두 번째 힌트：편의점 바로 옆이에요（就在便利商店旁邊）。위치가 두 가지로 확인되었어요。')"><span class="opt-letter">2</span><span class="opt-kr">은행 오른쪽</span><span class="opt-zh">銀行右邊</span></button>
+        <button class="q-opt" onclick="answerQ('lq9',this,false,'편의점 앞(便利商店前面)은 틀렸어요。편의점 바로 옆이라고 했어요，앞이 아니에요。')"><span class="opt-letter">3</span><span class="opt-kr">편의점 앞</span><span class="opt-zh">便利商店前面</span></button>
+        <button class="q-opt" onclick="answerQ('lq9',this,false,'은행 뒤(銀行後面)는 언급되지 않았어요。오른쪽(右邊)이라고 했어요。')"><span class="opt-letter">4</span><span class="opt-kr">은행 뒤</span><span class="opt-zh">銀行後面</span></button>
+      </div>
+    </div>
+    <div class="q-explanation" id="lq9-exp"></div>
+  </div>
+
+  <!-- Q10 -->
+  <div class="q-block" id="lq10">
+    <div class="q-meta">
+      <span class="q-num">第 10 題</span>
+      <span class="q-type">短對話 · 感受判斷</span>
+      <span class="q-points">5分</span>
+    </div>
+    <div class="q-body">
+      <div class="q-instruction">聆聽對話，男生對韓國料理的感受是？</div>
+      <span class="q-stimulus" onclick="speak('가: 한국 음식 어때요? 나: 매워서 처음에는 힘들었어요. 그런데 이제는 정말 맛있어요. 가: 많이 먹어 봤군요!')">
+        가: 한국 음식 어때요?<br>
+        나: 매워서 처음에는 힘들었어요. 그런데 이제는 정말 맛있어요.<br>
+        가: 많이 먹어 봤군요!
+      </span>
+      <div class="q-question">남자의 한국 음식에 대한 지금 생각은?</div>
+      <div class="q-opts">
+        <button class="q-opt" onclick="answerQ('lq10',this,false,'너무 매워요（太辣了）는 처음의 경험이에요，지금（現在）은 맛있다고 했어요。그런데（但是）以後的內容才是現在的感受。')"><span class="opt-letter">1</span><span class="opt-kr">너무 매워요</span><span class="opt-zh">太辣了</span></button>
+        <button class="q-opt" onclick="answerQ('lq10',this,false,'별로예요（不怎麼樣）는 틀렸어요。이제는 정말 맛있어요라고 했어요，부정적인 의미가 아니에요。')"><span class="opt-letter">2</span><span class="opt-kr">별로예요</span><span class="opt-zh">不怎麼樣</span></button>
+        <button class="q-opt" onclick="answerQ('lq10',this,true,'正確！이제는 정말 맛있어요 = 現在真的很好吃。그런데（但是/然而）後面接的是現在的真實感受，처음에는 힘들었어요是過去，이제는 맛있어요是現在。')"><span class="opt-letter">3</span><span class="opt-kr">맛있어요</span><span class="opt-zh">很好吃</span></button>
+        <button class="q-opt" onclick="answerQ('lq10',this,false,'먹기 싫어요（不想吃）는 완전히 반대예요。이제는 정말 맛있다고 했어요。')"><span class="opt-letter">4</span><span class="opt-kr">먹기 싫어요</span><span class="opt-zh">不想吃</span></button>
+      </div>
+    </div>
+    <div class="q-explanation" id="lq10-exp"></div>
+  </div>
+</div>
+
+<!-- ══════════════════════
+     閱讀 SECTION
+═══════════════════════ -->
+<div class="section-block">
+  <div class="section-divider"></div>
+
+  <div class="section-head">
+    <span class="sh-num read">읽기</span>
+    <span class="sh-title">閱讀 · 제2부분</span>
+    <span class="sh-meta">11-20번 · 各題 5分</span>
+  </div>
+  <div class="timer-bar">
+    <span class="timer-label">閱讀計時</span>
+    <span class="timer-display" id="readTimer">40:00</span>
+    <div class="timer-btns">
+      <button class="timer-btn" id="readStart" onclick="startTimer('read')">開始計時</button>
+      <button class="timer-btn" onclick="resetTimer('read')">重設</button>
+    </div>
+  </div>
+
+  <!-- Q11 -->
+  <div class="q-block" id="rq11">
+    <div class="q-meta">
+      <span class="q-num">第 11 題</span>
+      <span class="q-type">詞彙填空</span>
+      <span class="q-points">5分</span>
+    </div>
+    <div class="q-body">
+      <div class="q-instruction">選出括號內最適合的詞彙。</div>
+      <div class="q-passage" onclick="speak('저는 매일 아침 버스를 타고 회사에 가요. 오늘은 버스가 ( ) 30분 늦게 도착했어요.')">
+        저는 매일 아침 버스를 타고 회사에 가요.<br>
+        오늘은 버스가 （　　） 30분 늦게 도착했어요.
+      </div>
+      <div class="q-question">괄호에 들어갈 알맞은 말을 고르세요.</div>
+      <div class="q-opts">
+        <button class="q-opt" onclick="answerQ('rq11',this,false,'빨라서는快，버스가 빨라서 30분 늦게도착했어요는語意矛盾（快了卻晚到？）不合邏輯。')"><span class="opt-letter">1</span><span class="opt-kr">빨라서</span><span class="opt-zh">因為快</span></button>
+        <button class="q-opt" onclick="answerQ('rq11',this,true,'正確！막혀서（막히다+아서） = 因為塞車。버스가 막혀서 30분 늦게 도착했어요 = 因為公車塞車，晚了30分鐘到達。아서/어서接-아/어서表因果。')"><span class="opt-letter">2</span><span class="opt-kr">막혀서</span><span class="opt-zh">因為塞車</span></button>
+        <button class="q-opt" onclick="answerQ('rq11',this,false,'편리해서는方便，語意不通 — 因為方便所以晚到？無因果邏輯。')"><span class="opt-letter">3</span><span class="opt-kr">편리해서</span><span class="opt-zh">因為方便</span></button>
+        <button class="q-opt" onclick="answerQ('rq11',this,false,'가까워서는近，因為近卻晚30分鐘？邏輯相反，應選막혀서。')"><span class="opt-letter">4</span><span class="opt-kr">가까워서</span><span class="opt-zh">因為近</span></button>
+      </div>
+    </div>
+    <div class="q-explanation" id="rq11-exp"></div>
+  </div>
+
+  <!-- Q12 -->
+  <div class="q-block" id="rq12">
+    <div class="q-meta">
+      <span class="q-num">第 12 題</span>
+      <span class="q-type">詞彙填空</span>
+      <span class="q-points">5分</span>
+    </div>
+    <div class="q-body">
+      <div class="q-instruction">選出括號內最適合的詞彙。</div>
+      <div class="q-passage" onclick="speak('이 카페는 커피가 맛있고 분위기도 좋아요. 그래서 손님이 ( ).')">
+        이 카페는 커피가 맛있고 분위기도 좋아요.<br>
+        그래서 손님이 （　　）.
+      </div>
+      <div class="q-question">괄호에 들어갈 알맞은 말을 고르세요.</div>
+      <div class="q-opts">
+        <button class="q-opt" onclick="answerQ('rq12',this,false,'없어요（沒有）는 문맥과 반대예요。커피도 맛있고 분위기도 좋으면 손님이 많아야 해요。')"><span class="opt-letter">1</span><span class="opt-kr">없어요</span><span class="opt-zh">沒有</span></button>
+        <button class="q-opt" onclick="answerQ('rq12',this,true,'正確！그래서（所以/因此）後接的結果要與前文邏輯一致：咖啡好喝+氣氛好 → 손님이 많아요（客人很多）。그래서是因果連接詞。')"><span class="opt-letter">2</span><span class="opt-kr">많아요</span><span class="opt-zh">很多</span></button>
+        <button class="q-opt" onclick="answerQ('rq12',this,false,'적어요（少）는 문맥과 반대예요。좋은 카페에는 손님이 많아야 해요，적은 게 아니에요。')"><span class="opt-letter">3</span><span class="opt-kr">적어요</span><span class="opt-zh">很少</span></button>
+        <button class="q-opt" onclick="answerQ('rq12',this,false,'바빠요（很忙）의 주어는 사람이지만，손님이 바빠요는 「客人很忙」，因果邏輯不自然。應用많아요。')"><span class="opt-letter">4</span><span class="opt-kr">바빠요</span><span class="opt-zh">很忙</span></button>
+      </div>
+    </div>
+    <div class="q-explanation" id="rq12-exp"></div>
+  </div>
+
+  <!-- Q13 -->
+  <div class="q-block" id="rq13">
+    <div class="q-meta">
+      <span class="q-num">第 13 題</span>
+      <span class="q-type">廣告理解</span>
+      <span class="q-points">5分</span>
+    </div>
+    <div class="q-body">
+      <div class="q-instruction">閱讀廣告，回答問題。</div>
+      <div class="q-passage" onclick="speak('한국어 학원 수강생 모집. 초급반 개강: 3월 10일. 수업 시간: 월·수·금 오후 7시-9시. 수업료: 한 달에 8만 원. 문의: 02-1234-5678')">
+        <strong style="font-size:20px;display:block;margin-bottom:10px;">한국어 학원 수강생 모집</strong>
+        초급반 개강：3월 10일<br>
+        수업 시간：월·수·금 오후 7시 - 9시<br>
+        수업료：한 달에 8만 원<br>
+        문의：02-1234-5678
+      </div>
+      <div class="q-question">이 광고의 내용과 맞는 것을 고르세요.</div>
+      <div class="q-opts">
+        <button class="q-opt" onclick="answerQ('rq13',this,false,'매일 수업이 있어요(每天有課)는 틀렸어요。월·수·금（週一三五）이라고 했어요，매일(每天)이 아니에요。')"><span class="opt-letter">1</span><span class="opt-kr">매일 수업이 있어요</span><span class="opt-zh">每天有課</span></button>
+        <button class="q-opt" onclick="answerQ('rq13',this,false,'수업료는 십만 원이에요(學費是10萬)는 틀렸어요。한 달에 8만 원이라고 했어요。')"><span class="opt-letter">2</span><span class="opt-kr">수업료는 십만 원이에요</span><span class="opt-zh">學費10萬韓元</span></button>
+        <button class="q-opt" onclick="answerQ('rq13',this,true,'正確！오후 7시에 수업이 시작해요 = 下午7點開始上課，廣告說수업 시간：오후 7시-9시이에요。')"><span class="opt-letter">3</span><span class="opt-kr">오후 7시에 수업이 시작해요</span><span class="opt-zh">下午7點開始</span></button>
+        <button class="q-opt" onclick="answerQ('rq13',this,false,'개강은 4월이에요(4月開始)는 틀렸어요。3월 10일 개강이라고 했어요。')"><span class="opt-letter">4</span><span class="opt-kr">개강은 4월이에요</span><span class="opt-zh">4月開始</span></button>
+      </div>
+    </div>
+    <div class="q-explanation" id="rq13-exp"></div>
+  </div>
+
+  <!-- Q14 -->
+  <div class="q-block" id="rq14">
+    <div class="q-meta">
+      <span class="q-num">第 14 題</span>
+      <span class="q-type">短文主旨</span>
+      <span class="q-points">5分</span>
+    </div>
+    <div class="q-body">
+      <div class="q-instruction">閱讀短文，選出主旨。</div>
+      <div class="q-passage" onclick="speak('저는 주말마다 공원에서 운동을 해요. 아침 일찍 일어나서 30분 동안 달려요. 운동을 하면 기분이 좋아요. 스트레스도 없어져요.')">
+        저는 주말마다 공원에서 운동을 해요.<br>
+        아침 일찍 일어나서 30분 동안 달려요.<br>
+        운동을 하면 기분이 좋아요. 스트레스도 없어져요.
+      </div>
+      <div class="q-question">이 글의 중심 내용은 무엇이에요?</div>
+      <div class="q-opts">
+        <button class="q-opt" onclick="answerQ('rq14',this,false,'공원 위치(公園位置)에 대한 내용이 없어요。글에서 위치는 언급되지 않았어요。')"><span class="opt-letter">1</span><span class="opt-kr">공원 위치</span><span class="opt-zh">公園的位置</span></button>
+        <button class="q-opt" onclick="answerQ('rq14',this,false,'달리기 방법(跑步方法)은 세부 내용이에요。글의 핵심은 운동의 효과예요，방법이 아니에요。')"><span class="opt-letter">2</span><span class="opt-kr">달리기 방법</span><span class="opt-zh">跑步方法</span></button>
+        <button class="q-opt" onclick="answerQ('rq14',this,true,'正確！운동의 효과（運動的效果）= 기분이 좋아요 + 스트레스가 없어져요。글의 마지막 두 문장이 핵심 주제이에요。')"><span class="opt-letter">3</span><span class="opt-kr">운동의 효과</span><span class="opt-zh">運動的效果</span></button>
+        <button class="q-opt" onclick="answerQ('rq14',this,false,'주말 일정(週末行程)은 너무 넓은 표현이에요。글은 운동에 초점이 있어요，단순한 주말 행동 나열이 아니에요。')"><span class="opt-letter">4</span><span class="opt-kr">주말 일정</span><span class="opt-zh">週末行程</span></button>
+      </div>
+    </div>
+    <div class="q-explanation" id="rq14-exp"></div>
+  </div>
+
+  <!-- Q15 -->
+  <div class="q-block" id="rq15">
+    <div class="q-meta">
+      <span class="q-num">第 15 題</span>
+      <span class="q-type">詞彙填空·助詞</span>
+      <span class="q-points">5分</span>
+    </div>
+    <div class="q-body">
+      <div class="q-instruction">選出括號內最適合的助詞。</div>
+      <div class="q-passage" onclick="speak('저는 오늘 친구 ( ) 같이 영화를 봤어요. 영화가 정말 재미있었어요.')">
+        저는 오늘 친구 （　　） 같이 영화를 봤어요.<br>
+        영화가 정말 재미있었어요.
+      </div>
+      <div class="q-question">괄호에 들어갈 알맞은 조사를 고르세요.</div>
+      <div class="q-opts">
+        <button class="q-opt" onclick="answerQ('rq15',this,false,'에서는場所助詞（在某處動作），친구에서는「在朋友」不合語法，친구는場所가 아니에요。')"><span class="opt-letter">1</span><span class="opt-kr">에서</span><span class="opt-zh">在（場所）</span></button>
+        <button class="q-opt" onclick="answerQ('rq15',this,false,'에는方向/時間/位置助詞，친구에는「往朋友」或「在朋友」不自然，同伴用하고/와/과이에요。')"><span class="opt-letter">2</span><span class="opt-kr">에</span><span class="opt-zh">在/到</span></button>
+        <button class="q-opt" onclick="answerQ('rq15',this,true,'正確！하고（와/과의 구어체） = 和…一起、跟…。친구하고 같이（和朋友一起）是日常口語中表同伴關係的標準用法。하고=와/과（口語）。')"><span class="opt-letter">3</span><span class="opt-kr">하고</span><span class="opt-zh">和（同伴）</span></button>
+        <button class="q-opt" onclick="answerQ('rq15',this,false,'한테는「向/給（某人）」的助詞：친구한테 연락해요（聯絡朋友）。但「和朋友一起」用하고，不用한테。')"><span class="opt-letter">4</span><span class="opt-kr">한테</span><span class="opt-zh">向/給（某人）</span></button>
+      </div>
+    </div>
+    <div class="q-explanation" id="rq15-exp"></div>
+  </div>
+
+  <!-- Q16 -->
+  <div class="q-block" id="rq16">
+    <div class="q-meta">
+      <span class="q-num">第 16 題</span>
+      <span class="q-type">廣告/公告理解</span>
+      <span class="q-points">5分</span>
+    </div>
+    <div class="q-body">
+      <div class="q-instruction">閱讀公告，回答問題。</div>
+      <div class="q-passage" onclick="speak('도서관 이용 안내. 이용 시간: 오전 9시부터 오후 9시까지. 휴관일: 매주 월요일. 도서 대출 기간: 2주. 반납은 1층 반납함에 넣어 주세요.')">
+        <strong style="font-size:20px;display:block;margin-bottom:10px;">도서관 이용 안내</strong>
+        이용 시간：오전 9시 - 오후 9시<br>
+        휴관일：매주 월요일<br>
+        도서 대출 기간：2주<br>
+        반납은 1층 반납함에 넣어 주세요.
+      </div>
+      <div class="q-question">이 공고의 내용과 다른 것을 고르세요.</div>
+      <div class="q-opts">
+        <button class="q-opt" onclick="answerQ('rq16',this,false,'월요일에 문을 닫아요(週一不開門)는 맞는 내용이에요。휴관일：매주 월요일이라고 써 있어요。')"><span class="opt-letter">1</span><span class="opt-kr">월요일에 문을 닫아요</span><span class="opt-zh">週一關館</span></button>
+        <button class="q-opt" onclick="answerQ('rq16',this,false,'책을 2주 동안 빌릴 수 있어요(書可借2週)는 맞는 내용이에요。도서 대출 기간：2주라고 써 있어요。')"><span class="opt-letter">2</span><span class="opt-kr">책을 2주 동안 빌릴 수 있어요</span><span class="opt-zh">書可借2週</span></button>
+        <button class="q-opt" onclick="answerQ('rq16',this,true,'正確（不一致）！반납은 2층이에요（還書在2樓）는 틀렸어요。공고에는 1층 반납함이라고 했어요，2층이 아니에요。這是「틀린 것（不同的）」選項。')"><span class="opt-letter">3</span><span class="opt-kr">반납은 2층이에요</span><span class="opt-zh">還書在2樓</span></button>
+        <button class="q-opt" onclick="answerQ('rq16',this,false,'오전 9시부터 열어요(早上9點開館)는 맞는 내용이에요。이용 시간：오전 9시부터라고 써 있어요。')"><span class="opt-letter">4</span><span class="opt-kr">오전 9시부터 열어요</span><span class="opt-zh">早上9點開館</span></button>
+      </div>
+    </div>
+    <div class="q-explanation" id="rq16-exp"></div>
+  </div>
+
+  <!-- Q17 -->
+  <div class="q-block" id="rq17">
+    <div class="q-meta">
+      <span class="q-num">第 17 題</span>
+      <span class="q-type">短文理解</span>
+      <span class="q-points">5分</span>
+    </div>
+    <div class="q-body">
+      <div class="q-instruction">閱讀短文，選出與文章內容一致的選項。</div>
+      <div class="q-passage" onclick="speak('저는 한국에 온 지 6개월이 됐어요. 처음에는 한국어를 전혀 못 했어요. 요즘은 조금 말할 수 있어요. 매일 한국어 공부를 열심히 해요.')">
+        저는 한국에 온 지 6개월이 됐어요.<br>
+        처음에는 한국어를 전혀 못 했어요.<br>
+        요즘은 조금 말할 수 있어요.<br>
+        매일 한국어 공부를 열심히 해요.
+      </div>
+      <div class="q-question">이 글의 내용과 같은 것을 고르세요.</div>
+      <div class="q-opts">
+        <button class="q-opt" onclick="answerQ('rq17',this,false,'한국에 1년 있었어요(在韓國1年)는 틀렸어요。6개월（6個月）이라고 했어요，1년이 아니에요。')"><span class="opt-letter">1</span><span class="opt-kr">한국에 1년 있었어요</span><span class="opt-zh">在韓國1年</span></button>
+        <button class="q-opt" onclick="answerQ('rq17',this,false,'지금 한국어를 못 해요(現在不會韓語)는 틀렸어요。요즘은 조금 말할 수 있어요（現在能說一點）라고 했어요。')"><span class="opt-letter">2</span><span class="opt-kr">지금 한국어를 못 해요</span><span class="opt-zh">現在不會韓語</span></button>
+        <button class="q-opt" onclick="answerQ('rq17',this,true,'正確！처음에는 한국어를 전혀 못 했어요 = 一開始完全不會韓語。전혀（完全不）强調最初的狀態，與選項「처음에 한국어를 못 했어요」一致。')"><span class="opt-letter">3</span><span class="opt-kr">처음에 한국어를 못 했어요</span><span class="opt-zh">一開始不會韓語</span></button>
+        <button class="q-opt" onclick="answerQ('rq17',this,false,'한국어 공부를 가끔 해요(偶爾學韓語)는 틀렸어요。매일（每天）열심히라고 했어요，가끔（偶爾）이 아니에요。')"><span class="opt-letter">4</span><span class="opt-kr">한국어 공부를 가끔 해요</span><span class="opt-zh">偶爾學韓語</span></button>
+      </div>
+    </div>
+    <div class="q-explanation" id="rq17-exp"></div>
+  </div>
+
+  <!-- Q18 -->
+  <div class="q-block" id="rq18">
+    <div class="q-meta">
+      <span class="q-num">第 18 題</span>
+      <span class="q-type">詞彙填空·動詞</span>
+      <span class="q-points">5分</span>
+    </div>
+    <div class="q-body">
+      <div class="q-instruction">選出括號內最適合的動詞。</div>
+      <div class="q-passage" onclick="speak('오늘 친구 생일이에요. 그래서 백화점에 가서 선물을 ( ) 거예요.')">
+        오늘 친구 생일이에요.<br>
+        그래서 백화점에 가서 선물을 （　　） 거예요.
+      </div>
+      <div class="q-question">괄호에 들어갈 알맞은 말을 고르세요.</div>
+      <div class="q-opts">
+        <button class="q-opt" onclick="answerQ('rq18',this,false,'팔（賣）은 백화점 점원이 하는 행동이에요。이 문장의 주어는 글쓴이（我），선물을 팔 거예요는 我要去賣禮物，語意不對。')"><span class="opt-letter">1</span><span class="opt-kr">팔</span><span class="opt-zh">賣</span></button>
+        <button class="q-opt" onclick="answerQ('rq18',this,true,'正確！살 거예요 = 要買。생일에 백화점에 가서 선물을 살 거예요 = 要去百貨公司買禮物。-(으)ㄹ 거예요（計畫/意圖，Day 13）。')"><span class="opt-letter">2</span><span class="opt-kr">살</span><span class="opt-zh">買</span></button>
+        <button class="q-opt" onclick="answerQ('rq18',this,false,'만들（做/製作）은 직접 만드는 것이에요，백화점에 가서 선물을 만든다는 백화점에서 직접 제작하는 것이라 문맥에 맞지 않아요。')"><span class="opt-letter">3</span><span class="opt-kr">만들</span><span class="opt-zh">做/製作</span></button>
+        <button class="q-opt" onclick="answerQ('rq18',this,false,'받（收到）은 받는 주체가 나이면 자신이 선물을 받는 것이에요。하지만 친구 생일에 내가 선물을 받는 것은 자연스럽지 않아요。')"><span class="opt-letter">4</span><span class="opt-kr">받</span><span class="opt-zh">收到</span></button>
+      </div>
+    </div>
+    <div class="q-explanation" id="rq18-exp"></div>
+  </div>
+
+  <!-- Q19 -->
+  <div class="q-block" id="rq19">
+    <div class="q-meta">
+      <span class="q-num">第 19 題</span>
+      <span class="q-type">短文·情感理解</span>
+      <span class="q-points">5分</span>
+    </div>
+    <div class="q-body">
+      <div class="q-instruction">閱讀短文，選出符合文章情境的選項。</div>
+      <div class="q-passage" onclick="speak('내일 드디어 한국어 시험이 있어요. 많이 공부했지만 조금 걱정이 돼요. 잘 할 수 있을까요?')">
+        내일 드디어 한국어 시험이 있어요.<br>
+        많이 공부했지만 조금 걱정이 돼요.<br>
+        잘 할 수 있을까요?
+      </div>
+      <div class="q-question">이 글을 쓴 사람의 기분은 어때요?</div>
+      <div class="q-opts">
+        <button class="q-opt" onclick="answerQ('rq19',this,false,'매우 자신 있어요(非常自信)는 틀렸어요。걱정이 돼요（有些擔心）라고 했어요，자신감이 넘치는 것이 아니에요。')"><span class="opt-letter">1</span><span class="opt-kr">매우 자신 있어요</span><span class="opt-zh">非常自信</span></button>
+        <button class="q-opt" onclick="answerQ('rq19',this,true,'正確！조금 걱정이 돼요（有些擔心）+ 잘 할 수 있을까요（能做好嗎）= 期待但有些擔心的心情。-겠지만/했지만（雖然…但）表示轉折，공부는 했지만 결과가 걱정이에요。')"><span class="opt-letter">2</span><span class="opt-kr">기대되지만 걱정돼요</span><span class="opt-zh">期待但擔心</span></button>
+        <button class="q-opt" onclick="answerQ('rq19',this,false,'아주 슬퍼요(非常傷心)는 맞지 않아요。걱정(擔心)이지 슬픔(悲傷)이 아니에요。감정의 종류가 달라요。')"><span class="opt-letter">3</span><span class="opt-kr">아주 슬퍼요</span><span class="opt-zh">非常傷心</span></button>
+        <button class="q-opt" onclick="answerQ('rq19',this,false,'전혀 관심 없어요(毫不關心)는 틀렸어요。걱정이 돼요는 관심이 있기 때문에 걱정하는 것이에요。')"><span class="opt-letter">4</span><span class="opt-kr">전혀 관심 없어요</span><span class="opt-zh">毫不關心</span></button>
+      </div>
+    </div>
+    <div class="q-explanation" id="rq19-exp"></div>
+  </div>
+
+  <!-- Q20 -->
+  <div class="q-block" id="rq20">
+    <div class="q-meta">
+      <span class="q-num">第 20 題</span>
+      <span class="q-type">短文·內容判斷</span>
+      <span class="q-points">5分</span>
+    </div>
+    <div class="q-body">
+      <div class="q-instruction">閱讀短文，選出與文章內容一致的選項。</div>
+      <div class="q-passage" onclick="speak('저는 요리를 좋아해요. 주말에 자주 집에서 요리를 해요. 오늘은 친구를 초대해서 한국 요리를 만들었어요. 친구들이 맛있다고 했어요.')">
+        저는 요리를 좋아해요.<br>
+        주말에 자주 집에서 요리를 해요.<br>
+        오늘은 친구를 초대해서 한국 요리를 만들었어요.<br>
+        친구들이 맛있다고 했어요.
+      </div>
+      <div class="q-question">이 글의 내용과 같은 것을 고르세요.</div>
+      <div class="q-opts">
+        <button class="q-opt" onclick="answerQ('rq20',this,false,'레스토랑에서 요리했어요(在餐廳做菜)는 틀렸어요。집에서 요리를 해요라고 했어요。')"><span class="opt-letter">1</span><span class="opt-kr">레스토랑에서 요리했어요</span><span class="opt-zh">在餐廳做菜</span></button>
+        <button class="q-opt" onclick="answerQ('rq20',this,false,'친구가 요리를 싫어해요(朋友不喜歡料理)는 틀렸어요。친구들이 맛있다고 했어요（朋友們說好吃），긍정적으로 평가했어요。')"><span class="opt-letter">2</span><span class="opt-kr">친구가 요리를 싫어해요</span><span class="opt-zh">朋友不喜歡料理</span></button>
+        <button class="q-opt" onclick="answerQ('rq20',this,true,'正確！오늘 친구를 초대했어요 = 今天邀請了朋友。친구를 초대해서（邀請朋友）가 정확히 일치해요。-아서/어서는因果連接：초대해서 한국 요리를 만들었어요。')"><span class="opt-letter">3</span><span class="opt-kr">오늘 친구를 초대했어요</span><span class="opt-zh">今天邀請了朋友</span></button>
+        <button class="q-opt" onclick="answerQ('rq20',this,false,'요리를 가끔만 해요(偶爾做菜)는 틀렸어요。주말에 자주（週末常常）라고 했어요，가끔（偶爾）이 아니에요。')"><span class="opt-letter">4</span><span class="opt-kr">요리를 가끔만 해요</span><span class="opt-zh">只偶爾做菜</span></button>
+      </div>
+    </div>
+    <div class="q-explanation" id="rq20-exp"></div>
+  </div>
+</div>
+
+<!-- ══════ SCORE PANEL ══════ -->
+<div class="section-block">
+  <div class="score-panel" id="scorePanel">
+    <div class="sp-title">성적표 · 模擬成績單</div>
+    <div class="sp-grid">
+      <div class="sp-box">
+        <span class="stat-num sp-num" id="spTotal">0</span>
+        <span class="sp-label">總分（滿分100）</span>
+      </div>
+      <div class="sp-box">
+        <span class="stat-num sp-num" id="spListen">0</span>
+        <span class="sp-label">聽力分數（/50）</span>
+      </div>
+      <div class="sp-box">
+        <span class="stat-num sp-num" id="spRead">0</span>
+        <span class="sp-label">閱讀分數（/50）</span>
+      </div>
+    </div>
+    <div class="sp-bar-wrap">
+      <div class="sp-bar-label"><span>總分進度</span><span id="spPct">0%</span></div>
+      <div class="sp-bar"><div class="sp-bar-fill" id="spBarFill" style="width:0%"></div></div>
+      <div class="sp-bar-label" style="margin-top:12px;"><span>TOPIK I 1級線（80分）</span><span>80%</span></div>
+      <div class="sp-bar"><div class="sp-bar-fill gold" style="width:80%"></div></div>
+    </div>
+    <div class="sp-feedback" id="spFeedback"></div>
+    <div class="sp-breakdown">
+      <div class="sp-bk-title">各題成績</div>
+      <div id="spBreakdown"></div>
+    </div>
+    <div class="sp-actions">
+      <button class="sp-btn primary" onclick="window.scrollTo({top:0,behavior:'smooth'})">回到頂部複習</button>
+      <button class="sp-btn" onclick="retryExam()">重新作答</button>
+    </div>
+  </div>
+</div>
+
+</main>
+
+<nav class="bottom-nav">
+  <a class="bnav-back" href="day16.html">Day 16 — 購物與點餐</a>
+  <span class="bnav-center">Day 17 / 20</span>
+  <a class="bnav-next" href="day18.html">Day 18 — TOPIK 模擬特訓 II</a>
+</nav>
+
+<script>
+/* ══ VOICE ══ */
+let allVoices=[],femaleVoices=[],maleVoices=[],currentGender='female';
+const FKW=['female','woman','girl','heami','yuna','ji-ho','joowon','sun hi','google 한국의 여성','seoyeon','yu-ri','nari'];
+const MKW=['male','man','boy','daniel','hyun','junho','google 한국의 남성','in-jun','ji-hun'];
+function cv(v){const n=v.name.toLowerCase();if(MKW.some(k=>n.includes(k)))return'male';if(FKW.some(k=>n.includes(k)))return'female';return null;}
+function loadVoices(){
+  allVoices=window.speechSynthesis.getVoices().filter(v=>v.lang.startsWith('ko'));
+  femaleVoices=[];maleVoices=[];
+  allVoices.forEach(v=>{const g=cv(v);if(g==='female')femaleVoices.push(v);else if(g==='male')maleVoices.push(v);});
+  if(!femaleVoices.length&&allVoices.length)femaleVoices.push(allVoices[0]);
+  if(!maleVoices.length&&allVoices.length>1)maleVoices.push(allVoices[1]);
+  if(!maleVoices.length&&allVoices.length)maleVoices.push(allVoices[0]);
+  updateVoiceStatus();
+}
+function updateVoiceStatus(){
+  const el=document.getElementById('voiceStatus');if(!el)return;
+  if(!allVoices.length){el.textContent='無韓語語音';el.style.color='#c0392b';return;}
+  const pool=currentGender==='female'?femaleVoices:maleVoices;
+  el.textContent=pool[0]?pool[0].name.substring(0,18):'預設';
+  document.getElementById('btnFemale').textContent=`女聲 (${femaleVoices.length})`;
+  document.getElementById('btnMale').textContent=`男聲 (${maleVoices.length})`;
+}
+function setGender(g){
+  currentGender=g;
+  document.getElementById('btnFemale').classList.toggle('active',g==='female');
+  document.getElementById('btnMale').classList.toggle('active',g==='male');
+  updateVoiceStatus();speak('안녕하세요');
+}
+if('speechSynthesis'in window){
+  window.speechSynthesis.getVoices().length?loadVoices():window.speechSynthesis.addEventListener('voiceschanged',loadVoices);
+  setTimeout(loadVoices,800);
+}
+function speak(text,rate){
+  if(!('speechSynthesis'in window))return;
+  window.speechSynthesis.cancel();
+  const u=new SpeechSynthesisUtterance(text);
+  u.lang='ko-KR';u.rate=rate||0.80;
+  const pool=currentGender==='male'?maleVoices:femaleVoices;
+  if(pool.length)u.voice=pool[0];
+  u.pitch=currentGender==='male'?0.85:1.1;
+  window.speechSynthesis.speak(u);
+}
+
+/* ══ TIMER ══ */
+const timers={listen:{el:'listenTimer',btn:'listenStart',secs:30*60,interval:null,running:false},
+               read  :{el:'readTimer',  btn:'readStart',  secs:40*60,interval:null,running:false}};
+function fmt(s){const m=Math.floor(s/60),sec=s%60;return String(m).padStart(2,'0')+':'+String(sec).padStart(2,'0');}
+function startTimer(type){
+  const t=timers[type];
+  if(t.running){clearInterval(t.interval);t.running=false;document.getElementById(t.btn).textContent='繼續計時';document.getElementById(t.btn).classList.remove('active');return;}
+  t.running=true;document.getElementById(t.btn).textContent='暫停';document.getElementById(t.btn).classList.add('active');
+  t.interval=setInterval(()=>{
+    t.secs--;
+    const el=document.getElementById(t.el);
+    el.textContent=fmt(t.secs);
+    if(t.secs<=300)el.classList.add('warning');
+    if(t.secs<=0){clearInterval(t.interval);t.running=false;el.textContent='時間到！';document.getElementById(t.btn).textContent='開始計時';document.getElementById(t.btn).classList.remove('active');}
+  },1000);
+}
+function resetTimer(type){
+  const t=timers[type];
+  clearInterval(t.interval);t.running=false;
+  t.secs=type==='listen'?30*60:40*60;
+  const el=document.getElementById(t.el);
+  el.textContent=fmt(t.secs);el.classList.remove('warning');
+  document.getElementById(t.btn).textContent='開始計時';document.getElementById(t.btn).classList.remove('active');
+}
+
+/* ══ ANSWER / SCORE ══ */
+const allQids=['lq1','lq2','lq3','lq4','lq5','lq6','lq7','lq8','lq9','lq10',
+               'rq11','rq12','rq13','rq14','rq15','rq16','rq17','rq18','rq19','rq20'];
+let answers={};
+const qLabels={
+  lq1:'Q1 場所判斷',lq2:'Q2 話題判斷',lq3:'Q3 時間判斷',lq4:'Q4 意圖判斷',lq5:'Q5 理由判斷',
+  lq6:'Q6 場所判斷',lq7:'Q7 交通手段',lq8:'Q8 購物金額',lq9:'Q9 位置判斷',lq10:'Q10 感受判斷',
+  rq11:'Q11 詞彙填空',rq12:'Q12 詞彙填空',rq13:'Q13 廣告理解',rq14:'Q14 短文主旨',rq15:'Q15 助詞',
+  rq16:'Q16 公告（找錯）',rq17:'Q17 短文一致',rq18:'Q18 動詞填空',rq19:'Q19 情感理解',rq20:'Q20 短文一致'
+};
+
+function answerQ(qId,btn,isCorrect,explanation){
+  const item=document.getElementById(qId);
+  if(item.classList.contains('answered-correct')||item.classList.contains('answered-wrong'))return;
+  item.querySelectorAll('.q-opt').forEach(o=>o.disabled=true);
+  if(isCorrect){item.classList.add('answered-correct');btn.classList.add('sel-correct');answers[qId]=true;}
+  else{item.classList.add('answered-wrong');btn.classList.add('sel-wrong');answers[qId]=false;
+    item.querySelectorAll('.q-opt').forEach(o=>{if(o.getAttribute('onclick')?.includes('true'))o.classList.add('reveal-correct');});}
+  document.getElementById(qId+'-exp').textContent=explanation;
+  const done=Object.keys(answers).length;
+  document.getElementById('answeredCount').textContent=done;
+  document.getElementById('progressFill').style.width=(85+done/20*15)+'%';
+  if(done===20)showScore();
+}
+
+function showScore(){
+  const listenIds=allQids.slice(0,10);
+  const readIds=allQids.slice(10);
+  const lScore=listenIds.filter(id=>answers[id]).length*5;
+  const rScore=readIds.filter(id=>answers[id]).length*5;
+  const total=lScore+rScore;
+  document.getElementById('spTotal').textContent=total;
+  document.getElementById('spListen').textContent=lScore;
+  document.getElementById('spRead').textContent=rScore;
+  const pct=total+'%';
+  document.getElementById('spPct').textContent=pct;
+  document.getElementById('spBarFill').style.width=total+'%';
+  const msgs=[
+    [0,39,'繼續努力！','建議從頭複習 Day 1-16 的核心詞彙和句型，特別是位置詞（Day 14）、交通動詞（Day 15）、量詞（Day 16）。聽力部分多練習找關鍵詞。'],
+    [40,59,'有所進步！','基礎詞彙還需加強。建議重點複習<strong>助詞搭配</strong>（에서/하고/한테）和<strong>位置詞</strong>（왼쪽/오른쪽/앞/뒤）。廣告題先看粗體字和數字。'],
+    [60,74,'掌握基礎！','不錯！接近 TOPIK I 2級標準。建議加強<strong>時間表達</strong>（세 시 반/쯤）和<strong>文章主旨判斷</strong>題。閱讀時注意그래서/하지만等連接詞。'],
+    [75,89,'表現良好！','很好！達到 TOPIK I 1級邊線。注意<strong>廣告/公告找錯題</strong>（仔細核對每個數字和時間）。再刷幾次模擬題就能穩定通過！'],
+    [90,100,'優秀！幾近滿分','出色！達到 TOPIK I 1級高分。各題型全面掌握，繼續保持！建議挑戰 Day 18 的第二份模擬試題。'],
+  ];
+  let fb=msgs[0];
+  for(const[lo,hi,title,desc]of msgs){if(total>=lo&&total<=hi){fb=[lo,hi,title,desc];break;}}
+  document.getElementById('spFeedback').innerHTML=`<strong>${fb[2]}</strong><br>${fb[3]}`;
+  // breakdown
+  const bd=document.getElementById('spBreakdown');bd.innerHTML='';
+  allQids.forEach(id=>{
+    const row=document.createElement('div');row.className='sp-bk-row';
+    const correct=answers[id];
+    row.innerHTML=`<span class="sp-bk-q">${qLabels[id]}</span><span class="sp-bk-result ${correct?'c':'w'}">${correct?'正確 +5':'錯誤 0'}</span>`;
+    bd.appendChild(row);
+  });
+  document.getElementById('scorePanel').classList.add('show');
+  setTimeout(()=>document.getElementById('scorePanel').scrollIntoView({behavior:'smooth',block:'start'}),300);
+}
+
+function retryExam(){
+  answers={};
+  document.getElementById('answeredCount').textContent='0';
+  document.getElementById('progressFill').style.width='85%';
+  document.getElementById('scorePanel').classList.remove('show');
+  allQids.forEach(id=>{
+    const item=document.getElementById(id);
+    item.classList.remove('answered-correct','answered-wrong');
+    item.querySelectorAll('.q-opt').forEach(o=>{o.disabled=false;o.classList.remove('sel-correct','sel-wrong','reveal-correct');});
+    const exp=document.getElementById(id+'-exp');if(exp)exp.textContent='';
+  });
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+</script>
+</body>
+</html>

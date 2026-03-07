@@ -1,0 +1,1206 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Day 15 — 交通與出行 · 韓文課程</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@300;400;700&family=Noto+Sans+KR:wght@300;400;500&family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Source+Serif+4:ital,wght@0,300;0,400;0,600;1,300;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#1a1a1a;--paper:#f5f0e8;--red:#c0392b;
+  --paper-dark:#e8e0d0;--paper-mid:#ede8dc;
+  --ink-light:#5a5450;--ink-faint:#9a918a;
+  --t-subway:#1a2e4a;
+  --t-bus:#1a3a1a;
+  --t-taxi:#3a2a10;
+  --t-walk:#2a1a3a;
+  --t-verb:#3a1a1a;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{background:var(--paper);color:var(--ink);font-family:'Source Serif 4','Noto Serif KR',serif;min-height:100vh;overflow-x:hidden;}
+body::before{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='400' height='400' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");pointer-events:none;z-index:0;}
+
+/* NAV */
+.topnav{background:var(--ink);padding:14px 5vw;display:flex;align-items:center;gap:16px;position:sticky;top:0;z-index:100;border-bottom:2px solid #333;}
+.back-link{color:#888;text-decoration:none;font-size:11px;letter-spacing:3px;text-transform:uppercase;transition:color .2s;}
+.back-link:hover{color:var(--red);}
+.nav-sep{color:#444;}
+.nav-day{color:var(--red);font-family:'Playfair Display',serif;font-size:13px;font-weight:700;letter-spacing:2px;}
+.nav-title{color:#aaa;font-size:13px;font-style:italic;margin-left:4px;}
+.nav-right{margin-left:auto;display:flex;gap:8px;align-items:center;}
+.nav-btn{color:#666;text-decoration:none;font-size:11px;letter-spacing:2px;text-transform:uppercase;padding:6px 14px;border:1px solid #444;transition:all .2s;}
+.nav-btn:hover{color:var(--paper);border-color:#888;}
+.voice-switcher{display:flex;align-items:center;border:1px solid #444;overflow:hidden;}
+.voice-btn{background:none;border:none;color:#666;font-family:'Source Serif 4',serif;font-size:11px;letter-spacing:2px;padding:6px 14px;cursor:pointer;transition:all .2s;border-right:1px solid #444;text-transform:uppercase;}
+.voice-btn:last-of-type{border-right:none;}
+.voice-btn:hover{background:#2a2a2a;color:#ccc;}
+.voice-btn.active{background:var(--red);color:white;}
+.voice-status{font-size:10px;letter-spacing:1px;color:#555;padding:0 10px;white-space:nowrap;font-style:italic;}
+
+/* HEADER */
+.day-header{background:var(--ink);padding:60px 5vw 50px;position:relative;overflow:hidden;}
+.day-header::after{content:'지하철';position:absolute;right:-1vw;top:50%;transform:translateY(-50%);font-family:'Noto Serif KR',serif;font-size:clamp(40px,9vw,120px);font-weight:700;opacity:.05;line-height:1;pointer-events:none;color:var(--paper);white-space:nowrap;}
+.header-inner{max-width:1000px;margin:0 auto;position:relative;}
+.day-label{font-size:11px;letter-spacing:4px;text-transform:uppercase;color:var(--red);margin-bottom:16px;font-style:italic;}
+.day-h1{font-family:'Playfair Display',serif;font-size:clamp(32px,5vw,64px);font-weight:900;color:var(--paper);line-height:1;letter-spacing:-1px;margin-bottom:12px;}
+.day-h1 em{font-style:italic;color:var(--red);}
+.day-kr-title{font-family:'Noto Serif KR',serif;font-size:20px;font-weight:300;color:#888;margin-bottom:20px;letter-spacing:2px;}
+.day-meta{display:flex;gap:10px;flex-wrap:wrap;}
+.meta-pill{font-size:11px;letter-spacing:2px;text-transform:uppercase;padding:5px 14px;border:1px solid #444;color:#888;}
+.meta-pill.accent{border-color:var(--red);color:var(--red);}
+
+/* PROGRESS */
+.progress-bar{height:3px;background:#333;}
+.progress-fill{height:100%;background:var(--red);transition:width .5s ease;}
+
+/* LAYOUT */
+.page-body{max-width:1000px;margin:0 auto;padding:60px 5vw 100px;position:relative;z-index:1;}
+.module{margin-bottom:70px;animation:fadeUp .5s ease both;}
+.module:nth-child(1){animation-delay:.08s}.module:nth-child(2){animation-delay:.16s}
+.module:nth-child(3){animation-delay:.24s}.module:nth-child(4){animation-delay:.32s}
+.module:nth-child(5){animation-delay:.40s}
+.module-head{display:flex;align-items:baseline;gap:16px;margin-bottom:32px;padding-bottom:16px;border-bottom:2px solid var(--ink);}
+.module-num{font-family:'Playfair Display',serif;font-size:13px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--red);}
+.module-title{font-family:'Playfair Display',serif;font-size:24px;font-weight:700;}
+.module-sub{font-size:13px;color:var(--ink-faint);font-style:italic;margin-left:auto;}
+
+/* ── TRANSPORT TYPE PANELS ── */
+.transport-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--ink);border:2px solid var(--ink);margin-bottom:32px;}
+.tg-panel{padding:24px 16px;cursor:pointer;transition:opacity .15s;}
+.tg-panel.subway{background:var(--t-subway);}
+.tg-panel.bus   {background:var(--t-bus);}
+.tg-panel.taxi  {background:var(--t-taxi);}
+.tg-panel.walk  {background:var(--t-walk);}
+.tg-panel:hover{opacity:.85;}
+.tp-icon{font-size:36px;display:block;margin-bottom:12px;line-height:1;}
+.tp-tag{font-size:10px;letter-spacing:3px;text-transform:uppercase;margin-bottom:6px;}
+.subway .tp-tag{color:#6ea8df;}
+.bus    .tp-tag{color:#8ad8a8;}
+.taxi   .tp-tag{color:#dfb86e;}
+.walk   .tp-tag{color:#b06edf;}
+.tp-kr{font-family:'Noto Serif KR',serif;font-size:28px;font-weight:300;color:var(--paper);display:block;margin-bottom:4px;}
+.tp-zh{font-size:13px;font-weight:700;color:var(--paper);margin-bottom:10px;}
+.tp-rule{font-size:12px;line-height:1.8;margin-bottom:10px;}
+.subway .tp-rule{color:#8ab8d8;}
+.bus    .tp-rule{color:#8ad8a8;}
+.taxi   .tp-rule{color:#d8b88a;}
+.walk   .tp-rule{color:#a88ad8;}
+.tp-ex{font-family:'Noto Serif KR',serif;font-size:15px;font-weight:300;display:block;margin-bottom:3px;}
+.subway .tp-ex{color:#aaccee;}
+.bus    .tp-ex{color:#aaeebb;}
+.taxi   .tp-ex{color:#eeddaa;}
+.walk   .tp-ex{color:#ccaaee;}
+.tp-ex-zh{font-size:11px;}
+.subway .tp-ex-zh{color:#6ea8df;}
+.bus    .tp-ex-zh{color:#6ed4a0;}
+.taxi   .tp-ex-zh{color:#dfb86e;}
+.walk   .tp-ex-zh{color:#b06edf;}
+
+/* ── VERB CARDS ── */
+.verb-section-title{font-family:'Playfair Display',serif;font-size:18px;font-weight:700;margin-bottom:18px;padding-bottom:10px;border-bottom:1px solid var(--paper-dark);}
+.verb-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--ink);border:2px solid var(--ink);margin-bottom:28px;}
+.verb-card{background:var(--paper-mid);padding:20px 16px;cursor:pointer;transition:background .15s;}
+.verb-card:hover{background:var(--paper-dark);}
+.vc-kr{font-family:'Noto Serif KR',serif;font-size:26px;font-weight:300;display:block;margin-bottom:6px;line-height:1.3;}
+.vc-zh{font-size:13px;font-weight:700;color:var(--ink-light);margin-bottom:4px;}
+.vc-rom{font-size:11px;color:var(--ink-faint);font-style:italic;margin-bottom:6px;}
+.vc-ex{font-family:'Noto Serif KR',serif;font-size:14px;font-weight:300;color:var(--ink-light);line-height:1.6;}
+.vc-ex-zh{font-size:12px;color:var(--ink-faint);}
+.vc-badge{font-size:10px;letter-spacing:2px;text-transform:uppercase;padding:2px 8px;border:1px solid var(--paper-dark);color:var(--ink-faint);margin-bottom:8px;display:inline-block;}
+
+/* ── PARTICLE FOCUS BOX ── */
+.particle-box{border:2px solid var(--ink);margin-bottom:28px;overflow:hidden;}
+.pb-head{background:var(--ink);color:var(--paper);padding:14px 22px;font-size:11px;letter-spacing:3px;text-transform:uppercase;}
+.pb-head span{color:var(--red);}
+.pb-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--paper-dark);}
+.pb-cell{background:var(--paper);padding:18px 16px;}
+.pb-particle{font-family:'Noto Serif KR',serif;font-size:32px;font-weight:300;display:block;margin-bottom:6px;cursor:pointer;transition:color .15s;}
+.pb-particle:hover{color:var(--red);}
+.pb-func{font-size:12px;font-weight:700;color:var(--ink-light);margin-bottom:6px;}
+.pb-example{font-family:'Noto Serif KR',serif;font-size:16px;font-weight:300;cursor:pointer;transition:color .15s;display:block;margin-bottom:3px;line-height:1.5;}
+.pb-example:hover{color:var(--red);}
+.pb-ex-zh{font-size:12px;color:var(--ink-faint);}
+
+/* ── ROUTE PLANNER ── */
+.route-box{border:2px solid var(--ink);margin-bottom:28px;overflow:hidden;}
+.rb-head{background:var(--ink);color:var(--paper);padding:14px 22px;font-size:11px;letter-spacing:3px;text-transform:uppercase;display:flex;justify-content:space-between;}
+.rb-head span{color:var(--red);}
+.rb-body{padding:26px 22px;}
+.rb-scenario{background:var(--paper-mid);border-left:3px solid var(--red);padding:14px 18px;margin-bottom:20px;}
+.rb-sc-title{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--red);margin-bottom:6px;}
+.rb-sc-text{font-size:14px;color:var(--ink-light);line-height:1.7;}
+.rb-steps{display:flex;flex-direction:column;gap:1px;margin-bottom:18px;}
+.rb-step{
+  display:grid;grid-template-columns:44px 1fr auto;
+  background:var(--paper);border:1px solid var(--paper-dark);
+}
+.rb-step-num{
+  background:var(--paper-mid);border-right:1px solid var(--paper-dark);
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Playfair Display',serif;font-size:18px;font-weight:700;color:var(--red);
+}
+.rb-step-body{padding:14px 16px;}
+.rb-step-kr{font-family:'Noto Serif KR',serif;font-size:19px;font-weight:300;cursor:pointer;transition:color .15s;display:block;margin-bottom:3px;line-height:1.5;}
+.rb-step-kr:hover{color:var(--red);}
+.rb-verb-hl{font-weight:700;color:#1a4a7a;}
+.rb-step-zh{font-size:12px;color:var(--ink-light);}
+.rb-step-play{padding:12px;display:flex;align-items:center;}
+.mini-play{background:none;border:1px solid var(--paper-dark);padding:5px 12px;font-size:10px;letter-spacing:1px;text-transform:uppercase;cursor:pointer;color:var(--ink-faint);transition:all .15s;font-family:'Source Serif 4',serif;}
+.mini-play:hover{background:var(--ink);color:var(--paper);border-color:var(--ink);}
+.rb-total{display:flex;gap:20px;padding:14px 16px;background:var(--paper-mid);border:1px solid var(--paper-dark);font-size:13px;color:var(--ink-light);}
+.rb-total strong{color:var(--ink);}
+.rb-nav{display:flex;gap:10px;margin-top:18px;}
+.rb-btn{background:none;border:1px solid var(--paper-dark);padding:8px 18px;font-family:'Source Serif 4',serif;font-size:11px;letter-spacing:2px;text-transform:uppercase;cursor:pointer;color:var(--ink-light);transition:all .15s;}
+.rb-btn:hover{background:var(--ink);color:var(--paper);border-color:var(--ink);}
+.rb-counter{font-size:12px;color:var(--ink-faint);font-style:italic;padding:8px 0;}
+
+/* ── DIALOGUE ── */
+.dialogue-box{border:2px solid var(--ink);margin-bottom:24px;}
+.dialogue-header{background:var(--ink);color:var(--paper);padding:12px 20px;font-size:11px;letter-spacing:3px;text-transform:uppercase;display:flex;align-items:center;gap:12px;}
+.dh-label{color:var(--red);}
+.dh-desc{color:#888;font-style:italic;}
+.dialogue-line{display:grid;grid-template-columns:56px 1fr auto;border-bottom:1px solid var(--paper-dark);}
+.dialogue-line:last-child{border-bottom:none;}
+.dl-speaker{background:var(--paper-mid);border-right:1px solid var(--paper-dark);padding:16px 10px;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--ink-faint);text-align:center;}
+.sp-dot{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Noto Serif KR',serif;font-size:13px;font-weight:300;margin-bottom:4px;}
+.sp-dot.a{background:var(--ink);color:var(--paper);}
+.sp-dot.b{background:var(--red);color:white;}
+.dl-content{padding:14px 20px;}
+.dl-tag{font-size:9px;letter-spacing:2px;text-transform:uppercase;padding:2px 8px;margin-bottom:6px;display:inline-block;border:1px solid var(--paper-dark);color:var(--ink-faint);background:var(--paper-mid);}
+.dl-kr{font-family:'Noto Serif KR',serif;font-size:19px;font-weight:300;margin-bottom:4px;cursor:pointer;transition:color .2s;display:inline-block;line-height:1.7;}
+.dl-kr:hover{color:var(--red);}
+.dl-hl{font-weight:700;color:#1a4a7a;}
+.dl-rom{font-size:11px;color:var(--ink-faint);font-style:italic;margin-bottom:3px;}
+.dl-zh{font-size:13px;color:var(--ink-light);}
+.dl-play{padding:14px 14px;display:flex;align-items:flex-start;}
+.speak-btn{background:none;border:1px solid var(--paper-dark);padding:6px 14px;font-family:'Source Serif 4',serif;font-size:11px;letter-spacing:2px;text-transform:uppercase;cursor:pointer;color:var(--ink-light);transition:all .2s;white-space:nowrap;}
+.speak-btn:hover{background:var(--ink);color:var(--paper);border-color:var(--ink);}
+
+/* ── VOCAB ── */
+.vocab-intro{font-size:14px;color:var(--ink-light);line-height:1.7;margin-bottom:24px;font-style:italic;padding-left:16px;border-left:3px solid var(--red);}
+.vocab-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--paper-dark);border:2px solid var(--ink);margin-bottom:8px;}
+.vocab-item{background:var(--paper);padding:14px 16px;cursor:pointer;transition:background .15s;}
+.vocab-item:hover{background:var(--ink);}
+.vocab-item:hover .vi-kr,.vocab-item:hover .vi-zh,.vocab-item:hover .vi-rom{color:var(--paper);}
+.vocab-item:hover .vi-tag{color:var(--red);}
+.vi-kr{font-family:'Noto Serif KR',serif;font-size:19px;font-weight:300;display:block;margin-bottom:3px;transition:color .15s;line-height:1.4;}
+.vi-zh{font-size:13px;font-weight:600;margin-bottom:2px;transition:color .15s;}
+.vi-rom{font-size:11px;color:var(--ink-faint);font-style:italic;transition:color .15s;}
+.vi-tag{font-size:10px;letter-spacing:1px;text-transform:uppercase;margin-top:3px;transition:color .15s;color:var(--red);}
+.vocab-hint{font-size:11px;color:var(--ink-faint);text-align:right;font-style:italic;margin-bottom:30px;}
+
+/* ── READING ── */
+.reading-box{border:2px solid var(--ink);margin-bottom:24px;}
+.reading-header{background:var(--paper-dark);padding:14px 20px;font-size:11px;letter-spacing:3px;text-transform:uppercase;color:var(--ink-light);display:flex;justify-content:space-between;align-items:center;}
+.reading-body{padding:28px 24px;}
+.reading-text{font-family:'Noto Serif KR',serif;font-size:20px;font-weight:300;line-height:2.8;letter-spacing:1px;margin-bottom:18px;cursor:pointer;}
+.reading-text:hover{color:var(--red);}
+.r-verb{font-weight:700;color:#1a4a7a;}
+.r-transport{font-weight:700;color:#1a5a30;}
+.reading-rom{font-size:12px;color:var(--ink-faint);font-style:italic;line-height:2.2;margin-bottom:14px;}
+.reading-zh{font-size:14px;color:var(--ink-light);line-height:2;padding-top:14px;border-top:1px solid var(--paper-dark);}
+
+/* ── WRITING ── */
+.writing-intro{font-size:14px;color:var(--ink-light);line-height:1.7;margin-bottom:24px;}
+.trace-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:14px;margin-bottom:30px;}
+.trace-card{border:1px solid var(--paper-dark);background:white;text-align:center;overflow:hidden;}
+.trace-top{background:var(--paper-mid);padding:10px;border-bottom:1px solid var(--paper-dark);font-family:'Noto Serif KR',serif;font-size:13px;font-weight:300;line-height:1.6;}
+.trace-canvas-wrap{position:relative;padding:10px;}
+canvas.trace-canvas{border:1px dashed var(--paper-dark);width:100%;height:88px;cursor:crosshair;touch-action:none;display:block;}
+.trace-guide{position:absolute;inset:10px;display:flex;align-items:center;justify-content:center;pointer-events:none;}
+.trace-guide-char{font-family:'Noto Serif KR',serif;font-size:34px;font-weight:300;color:rgba(200,190,180,.3);line-height:1;}
+.trace-actions{display:flex;gap:4px;padding:6px 10px;border-top:1px solid var(--paper-dark);background:var(--paper-mid);}
+.trace-btn{flex:1;background:none;border:1px solid var(--paper-dark);padding:5px;font-size:10px;letter-spacing:1px;text-transform:uppercase;cursor:pointer;color:var(--ink-light);transition:all .15s;}
+.trace-btn:hover{background:var(--ink);color:var(--paper);border-color:var(--ink);}
+
+/* ── RECORDER ── */
+.recorder-box{border:2px solid var(--paper-dark);padding:24px;margin-top:20px;background:var(--paper-mid);}
+.recorder-title{font-family:'Playfair Display',serif;font-size:16px;font-weight:700;margin-bottom:14px;}
+.recorder-controls{display:flex;gap:10px;align-items:center;flex-wrap:wrap;}
+.rec-btn{padding:10px 20px;border:none;font-family:'Source Serif 4',serif;font-size:12px;letter-spacing:2px;text-transform:uppercase;cursor:pointer;transition:all .2s;}
+.rec-btn.record{background:var(--red);color:white;}
+.rec-btn.record.recording{background:#8b0000;}
+.rec-btn.play-rec{background:var(--ink);color:var(--paper);}
+.rec-btn:disabled{opacity:.4;cursor:default;}
+.rec-status{font-size:12px;color:var(--ink-faint);font-style:italic;}
+
+/* ── QUIZ ── */
+.quiz-intro{font-size:14px;color:var(--ink-light);line-height:1.7;margin-bottom:28px;padding:16px 20px;background:var(--paper-mid);border-left:3px solid var(--ink);}
+.quiz-item{border:2px solid var(--paper-dark);margin-bottom:20px;}
+.quiz-item.correct{border-color:#27ae60;}
+.quiz-item.wrong{border-color:var(--red);}
+.quiz-q{padding:20px 22px 16px;background:var(--paper-mid);border-bottom:1px solid var(--paper-dark);}
+.quiz-num{font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--red);margin-bottom:8px;}
+.quiz-question{font-family:'Playfair Display',serif;font-size:17px;font-weight:700;line-height:1.4;}
+.quiz-kr{font-family:'Noto Serif KR',serif;font-size:22px;font-weight:300;margin:10px 0 0;display:inline-block;cursor:pointer;transition:color .2s;line-height:1.6;}
+.quiz-kr:hover{color:var(--red);}
+.quiz-options{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--paper-dark);}
+.quiz-opt{background:var(--paper);padding:16px 20px;cursor:pointer;font-size:14px;transition:background .15s;display:flex;align-items:center;gap:12px;border:none;width:100%;text-align:left;font-family:'Source Serif 4',serif;color:var(--ink);}
+.quiz-opt:hover:not(:disabled){background:var(--paper-dark);}
+.quiz-opt:disabled{cursor:default;}
+.quiz-opt.selected-correct{background:#eafaf1;}
+.quiz-opt.selected-wrong  {background:#fdecea;}
+.quiz-opt.reveal-correct  {background:#eafaf1;}
+.opt-letter{width:26px;height:26px;border:1px solid var(--paper-dark);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:600;flex-shrink:0;}
+.quiz-opt.selected-correct .opt-letter{background:#27ae60;color:white;border-color:#27ae60;}
+.quiz-opt.selected-wrong   .opt-letter{background:var(--red);color:white;border-color:var(--red);}
+.quiz-opt.reveal-correct   .opt-letter{background:#27ae60;color:white;border-color:#27ae60;}
+.quiz-opt-kr{font-family:'Noto Serif KR',serif;font-size:18px;font-weight:300;margin-right:6px;}
+.quiz-feedback{padding:14px 22px;font-size:13px;line-height:1.7;display:none;border-top:1px solid var(--paper-dark);}
+.quiz-item.correct .quiz-feedback{display:block;background:#eafaf1;color:#1a6b3c;}
+.quiz-item.wrong   .quiz-feedback{display:block;background:#fdecea;color:#8b1a1a;}
+.score-display{background:var(--ink);color:var(--paper);padding:24px 28px;display:none;align-items:center;gap:24px;margin-top:24px;}
+.score-display.show{display:flex;}
+.score-num{font-family:'Playfair Display',serif;font-size:48px;font-weight:900;color:var(--red);line-height:1;}
+.score-label strong{color:var(--paper);display:block;font-size:18px;margin-bottom:4px;}
+.score-label{font-size:13px;color:#aaa;line-height:1.6;}
+.retry-btn{margin-left:auto;background:none;border:1px solid #555;color:#888;padding:10px 20px;font-family:'Source Serif 4',serif;font-size:12px;letter-spacing:2px;text-transform:uppercase;cursor:pointer;transition:all .2s;}
+.retry-btn:hover{border-color:var(--paper);color:var(--paper);}
+
+/* BOTTOM NAV */
+.bottom-nav{background:var(--ink);padding:24px 5vw;display:flex;align-items:center;justify-content:space-between;position:relative;z-index:1;}
+.bnav-back{text-decoration:none;color:#666;font-size:12px;letter-spacing:2px;text-transform:uppercase;padding:10px 20px;border:1px solid #444;transition:all .2s;}
+.bnav-back:hover{color:var(--paper);border-color:#888;}
+.bnav-center{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#555;}
+.bnav-next{text-decoration:none;background:var(--red);color:white;font-size:12px;letter-spacing:2px;text-transform:uppercase;padding:12px 28px;transition:opacity .2s;}
+.bnav-next:hover{opacity:.85;}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:760px){
+  .transport-grid{grid-template-columns:1fr 1fr;}
+  .verb-grid{grid-template-columns:1fr 1fr;}
+  .pb-grid{grid-template-columns:1fr 1fr;}
+  .rb-step{grid-template-columns:36px 1fr;}
+  .rb-step-play{display:none;}
+  .vocab-grid{grid-template-columns:1fr 1fr;}
+  .quiz-options{grid-template-columns:1fr;}
+  .dialogue-line{grid-template-columns:44px 1fr;}
+  .dl-play{display:none;}
+}
+@media(max-width:480px){
+  .transport-grid{grid-template-columns:1fr;}
+  .verb-grid{grid-template-columns:1fr;}
+  .pb-grid{grid-template-columns:1fr;}
+  .vocab-grid{grid-template-columns:1fr;}
+}
+</style>
+</head>
+<body>
+
+<nav class="topnav">
+  <a class="back-link" href="index.html">課程首頁</a>
+  <span class="nav-sep">/</span>
+  <span class="nav-day">Day 15</span>
+  <span class="nav-title">— 交通與出行</span>
+  <div class="nav-right">
+    <div class="voice-switcher">
+      <button class="voice-btn active" id="btnFemale" onclick="setGender('female')">女聲</button>
+      <button class="voice-btn" id="btnMale" onclick="setGender('male')">男聲</button>
+      <span class="voice-status" id="voiceStatus">載入中...</span>
+    </div>
+    <a class="nav-btn" href="day14.html">Day 14</a>
+    <a class="nav-btn" href="day16.html">Day 16</a>
+  </div>
+</nav>
+
+<header class="day-header">
+  <div class="header-inner">
+    <div class="day-label">Day 15 · Vocabulary & Grammar · TOPIK I Preparation</div>
+    <h1 class="day-h1">交通<em>與出行</em></h1>
+    <div class="day-kr-title">지하철 · 버스 · 택시 · 타다 · 내리다 · 갈아타다</div>
+    <div class="day-meta">
+      <span class="meta-pill accent">詞彙 30 個</span>
+      <span class="meta-pill">聽</span><span class="meta-pill">說</span>
+      <span class="meta-pill">讀</span><span class="meta-pill">寫</span>
+      <span class="meta-pill accent">動詞 9 個</span>
+      <span class="meta-pill accent">路線規劃器</span>
+    </div>
+  </div>
+</header>
+<div class="progress-bar"><div class="progress-fill" id="progressFill" style="width:75%"></div></div>
+
+<main class="page-body">
+
+<!-- ══════════════════════════════
+     MODULE 1 · 聽
+════════════════════════════════ -->
+<section class="module">
+  <div class="module-head">
+    <span class="module-num">01</span>
+    <span class="module-title">聽 — 交通工具與出行動詞</span>
+    <span class="module-sub">四大交通工具 · 九個核心動詞 · 助詞搭配</span>
+  </div>
+
+  <p style="font-size:14px;color:var(--ink-light);line-height:1.8;margin-bottom:28px;padding-left:16px;border-left:3px solid var(--red)">
+    交通是 TOPIK I 聽力和閱讀的超高頻情境。核心公式：
+    <strong>교통수단 + 을/를 타다</strong>（搭乘交通工具）、
+    <strong>교통수단 + 에서 내리다</strong>（在某處下車）、
+    <strong>교통수단 + 으로 갈아타다</strong>（換乘某交通工具）。
+    助詞 <strong>로/으로</strong> 在交通情境中表「手段、方向」，是本課的語法重點。
+  </p>
+
+  <!-- 四大交通工具 -->
+  <div class="transport-grid">
+    <div class="tg-panel subway" onclick="speak('지하철을 타요')">
+      <span class="tp-icon">지하철</span>
+      <div class="tp-tag">地鐵 · Subway</div>
+      <span class="tp-kr">지하철</span>
+      <div class="tp-zh">地下鐵</div>
+      <div class="tp-rule">지하철을 <strong>타다</strong><br>지하철에서 <strong>내리다</strong><br>지하철로 <strong>갈아타다</strong></div>
+      <span class="tp-ex" onclick="event.stopPropagation();speak('지하철을 타고 가요')">지하철을 타고 가요</span>
+      <div class="tp-ex-zh">搭地鐵去</div>
+    </div>
+    <div class="tg-panel bus" onclick="speak('버스를 타요')">
+      <span class="tp-icon">버스</span>
+      <div class="tp-tag">公車 · Bus</div>
+      <span class="tp-kr">버스</span>
+      <div class="tp-zh">公共汽車</div>
+      <div class="tp-rule">버스를 <strong>타다</strong><br>버스에서 <strong>내리다</strong><br>버스 <strong>정류장</strong>에서 타다</div>
+      <span class="tp-ex" onclick="event.stopPropagation();speak('버스를 타고 왔어요')">버스를 타고 왔어요</span>
+      <div class="tp-ex-zh">搭公車來的</div>
+    </div>
+    <div class="tg-panel taxi" onclick="speak('택시를 타요')">
+      <span class="tp-icon">택시</span>
+      <div class="tp-tag">計程車 · Taxi</div>
+      <span class="tp-kr">택시</span>
+      <div class="tp-zh">計程車</div>
+      <div class="tp-rule">택시를 <strong>타다</strong><br>택시에서 <strong>내리다</strong><br>택시 <strong>요금</strong>을 내다</div>
+      <span class="tp-ex" onclick="event.stopPropagation();speak('택시로 갔어요')">택시로 갔어요</span>
+      <div class="tp-ex-zh">搭計程車去的</div>
+    </div>
+    <div class="tg-panel walk" onclick="speak('걸어서 가요')">
+      <span class="tp-icon">도보</span>
+      <div class="tp-tag">步行 · Walking</div>
+      <span class="tp-kr">걷다 / 걸어서</span>
+      <div class="tp-zh">走路 / 步行</div>
+      <div class="tp-rule">걸어서 <strong>가다/오다</strong><br>걸어서 <strong>N분</strong> 걸리다<br>도보로 이동하다</div>
+      <span class="tp-ex" onclick="event.stopPropagation();speak('걸어서 5분이에요')">걸어서 5분이에요</span>
+      <div class="tp-ex-zh">走路5分鐘</div>
+    </div>
+  </div>
+
+  <!-- 九大出行動詞 -->
+  <div class="verb-section-title">교통 동사 9개 — 九個核心出行動詞</div>
+  <div class="verb-grid">
+    <div class="verb-card" onclick="speak('지하철을 타요')">
+      <span class="vc-badge">핵심 동사</span>
+      <span class="vc-kr">타다</span>
+      <div class="vc-zh">搭乘、上車</div>
+      <div class="vc-rom">ta-da</div>
+      <div class="vc-ex">지하철을 타요.<br><span class="vc-ex-zh">搭地鐵。（目的語+을/를）</span></div>
+    </div>
+    <div class="verb-card" onclick="speak('다음 역에서 내려요')">
+      <span class="vc-badge">핵심 동사</span>
+      <span class="vc-kr">내리다</span>
+      <div class="vc-zh">下車、下站</div>
+      <div class="vc-rom">nae-ri-da</div>
+      <div class="vc-ex">다음 역에서 내려요.<br><span class="vc-ex-zh">在下一站下車。（장소+에서）</span></div>
+    </div>
+    <div class="verb-card" onclick="speak('2호선으로 갈아타요')">
+      <span class="vc-badge">핵심 동사</span>
+      <span class="vc-kr">갈아타다</span>
+      <div class="vc-zh">換乘、轉乘</div>
+      <div class="vc-rom">ga-ra-ta-da</div>
+      <div class="vc-ex">2호선으로 갈아타요.<br><span class="vc-ex-zh">換乘2號線。（교통+으로）</span></div>
+    </div>
+    <div class="verb-card" onclick="speak('30분 걸려요')">
+      <span class="vc-badge">시간 동사</span>
+      <span class="vc-kr">걸리다</span>
+      <div class="vc-zh">花費（時間）</div>
+      <div class="vc-rom">geol-li-da</div>
+      <div class="vc-ex">30분 걸려요.<br><span class="vc-ex-zh">花30分鐘。（시간+이/가 걸리다）</span></div>
+    </div>
+    <div class="verb-card" onclick="speak('학교에 도착했어요')">
+      <span class="vc-badge">이동 동사</span>
+      <span class="vc-kr">도착하다</span>
+      <div class="vc-zh">抵達、到達</div>
+      <div class="vc-rom">do-chak-a-da</div>
+      <div class="vc-ex">학교에 도착했어요.<br><span class="vc-ex-zh">到達學校了。（장소+에）</span></div>
+    </div>
+    <div class="verb-card" onclick="speak('집을 출발해요')">
+      <span class="vc-badge">이동 동사</span>
+      <span class="vc-kr">출발하다</span>
+      <div class="vc-zh">出發、啟程</div>
+      <div class="vc-rom">chul-bal-a-da</div>
+      <div class="vc-ex">집에서 출발해요.<br><span class="vc-ex-zh">從家裡出發。（장소+에서）</span></div>
+    </div>
+    <div class="verb-card" onclick="speak('버스를 놓쳤어요')">
+      <span class="vc-badge">상황 동사</span>
+      <span class="vc-kr">놓치다</span>
+      <div class="vc-zh">錯過（車）</div>
+      <div class="vc-rom">not-chi-da</div>
+      <div class="vc-ex">버스를 놓쳤어요.<br><span class="vc-ex-zh">錯過公車了。（교통+을/를）</span></div>
+    </div>
+    <div class="verb-card" onclick="speak('지하철을 잘못 탔어요')">
+      <span class="vc-badge">상황 동사</span>
+      <span class="vc-kr">잘못 타다</span>
+      <div class="vc-zh">搭錯（車）</div>
+      <div class="vc-rom">jal-mot ta-da</div>
+      <div class="vc-ex">지하철을 잘못 탔어요.<br><span class="vc-ex-zh">搭錯地鐵了。</span></div>
+    </div>
+    <div class="verb-card" onclick="speak('교통 카드로 요금을 내요')">
+      <span class="vc-badge">요금 동사</span>
+      <span class="vc-kr">요금을 내다</span>
+      <div class="vc-zh">付車費</div>
+      <div class="vc-rom">yo-geu-meul nae-da</div>
+      <div class="vc-ex">교통 카드로 내요.<br><span class="vc-ex-zh">用交通卡付費。（수단+으로）</span></div>
+    </div>
+  </div>
+
+  <!-- 助詞重點：로/으로 -->
+  <div class="particle-box">
+    <div class="pb-head">조사 포인트 — 교통 관련 조사 3가지 <span>TOPIK 必考助詞用法</span></div>
+    <div class="pb-grid">
+      <div class="pb-cell">
+        <span class="pb-particle" onclick="speak('을 를 타다')">을 / 를</span>
+        <div class="pb-func">動作對象（搭乘什麼）</div>
+        <span class="pb-example" onclick="speak('버스를 타요')">버스를 타요</span>
+        <div class="pb-ex-zh">搭公車（버스 = 目的語）</div>
+        <span class="pb-example" onclick="speak('지하철을 타요')">지하철을 타요</span>
+        <div class="pb-ex-zh">搭地鐵（지하철 = 目的語）</div>
+      </div>
+      <div class="pb-cell">
+        <span class="pb-particle" onclick="speak('에서 내리다')">에서</span>
+        <div class="pb-func">動作發生的場所（在哪裡下/出發）</div>
+        <span class="pb-example" onclick="speak('다음 역에서 내려요')">다음 역에서 내려요</span>
+        <div class="pb-ex-zh">在下一站下車</div>
+        <span class="pb-example" onclick="speak('서울역에서 출발해요')">서울역에서 출발해요</span>
+        <div class="pb-ex-zh">從首爾站出發</div>
+      </div>
+      <div class="pb-cell">
+        <span class="pb-particle" onclick="speak('로 으로 갈아타다')">로 / 으로</span>
+        <div class="pb-func">手段/方向（換乘什麼、往哪邊）</div>
+        <span class="pb-example" onclick="speak('2호선으로 갈아타요')">2호선으로 갈아타요</span>
+        <div class="pb-ex-zh">換乘2號線（手段）</div>
+        <span class="pb-example" onclick="speak('택시로 갔어요')">택시로 갔어요</span>
+        <div class="pb-ex-zh">搭計程車去（手段）</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════
+     MODULE 2 · 說
+════════════════════════════════ -->
+<section class="module">
+  <div class="module-head">
+    <span class="module-num">02</span>
+    <span class="module-title">說 — 交通對話與互動路線規劃器</span>
+    <span class="module-sub">問路對話 + 首爾路線情境練習</span>
+  </div>
+
+  <div class="dialogue-box">
+    <div class="dialogue-header">
+      <span class="dh-label">情境</span>
+      <span class="dh-desc">在首爾，向路人問路去景福宮的方法</span>
+    </div>
+    <div class="dialogue-body">
+      <div class="dialogue-line">
+        <div class="dl-speaker"><div class="sp-dot a">A</div>나나</div>
+        <div class="dl-content">
+          <span class="dl-tag">길 묻기</span>
+          <div class="dl-kr" onclick="speak('실례합니다. 경복궁에 어떻게 가요?')">실례합니다. 경복궁에 어떻게 <span class="dl-hl">가요</span>?</div>
+          <div class="dl-rom">sil-lye-ham-ni-da. gyeong-bok-gung-e eo-tteo-ke ga-yo?</div>
+          <div class="dl-zh">打擾了。請問景福宮怎麼去？</div>
+        </div>
+        <div class="dl-play"><button class="speak-btn" onclick="speak('실례합니다. 경복궁에 어떻게 가요?')">播放</button></div>
+      </div>
+      <div class="dialogue-line">
+        <div class="dl-speaker"><div class="sp-dot b">B</div>행인</div>
+        <div class="dl-content">
+          <span class="dl-tag">교통 안내</span>
+          <div class="dl-kr" onclick="speak('지하철 3호선을 타세요. 경복궁역에서 내리시면 돼요.')">지하철 3호선을 <span class="dl-hl">타세요</span>. 경복궁역에서 <span class="dl-hl">내리시면</span> 돼요.</div>
+          <div class="dl-rom">ji-ha-cheol sam-ho-seo-neul ta-se-yo. gyeong-bok-gung-yeok-e-seo nae-ri-si-myeon dwae-yo.</div>
+          <div class="dl-zh">請搭地鐵3號線。在景福宮站下車就可以了。</div>
+        </div>
+        <div class="dl-play"><button class="speak-btn" onclick="speak('지하철 3호선을 타세요. 경복궁역에서 내리시면 돼요.')">播放</button></div>
+      </div>
+      <div class="dialogue-line">
+        <div class="dl-speaker"><div class="sp-dot a">A</div>나나</div>
+        <div class="dl-content">
+          <span class="dl-tag">확인 질문</span>
+          <div class="dl-kr" onclick="speak('갈아타야 해요?')"><span class="dl-hl">갈아타야</span> 해요?</div>
+          <div class="dl-rom">ga-ra-ta-ya hae-yo?</div>
+          <div class="dl-zh">需要換車嗎？</div>
+        </div>
+        <div class="dl-play"><button class="speak-btn" onclick="speak('갈아타야 해요?')">播放</button></div>
+      </div>
+      <div class="dialogue-line">
+        <div class="dl-speaker"><div class="sp-dot b">B</div>행인</div>
+        <div class="dl-content">
+          <span class="dl-tag">환승 안내</span>
+          <div class="dl-kr" onclick="speak('네, 종각역에서 3호선으로 갈아타세요. 두 정거장이에요.')">네, 종각역에서 3호선으로 <span class="dl-hl">갈아타세요</span>. 두 정거장이에요.</div>
+          <div class="dl-rom">ne, jong-gak-yeok-e-seo sam-ho-seo-neu-ro ga-ra-ta-se-yo. du jeong-geo-jang-i-e-yo.</div>
+          <div class="dl-zh">是的，在鐘閣站換乘3號線。兩站而已。</div>
+        </div>
+        <div class="dl-play"><button class="speak-btn" onclick="speak('네, 종각역에서 3호선으로 갈아타세요. 두 정거장이에요.')">播放</button></div>
+      </div>
+      <div class="dialogue-line">
+        <div class="dl-speaker"><div class="sp-dot a">A</div>나나</div>
+        <div class="dl-content">
+          <span class="dl-tag">시간 확인</span>
+          <div class="dl-kr" onclick="speak('얼마나 걸려요?')">얼마나 <span class="dl-hl">걸려요</span>?</div>
+          <div class="dl-rom">eol-ma-na geol-lyeo-yo?</div>
+          <div class="dl-zh">需要多久？</div>
+        </div>
+        <div class="dl-play"><button class="speak-btn" onclick="speak('얼마나 걸려요?')">播放</button></div>
+      </div>
+      <div class="dialogue-line">
+        <div class="dl-speaker"><div class="sp-dot b">B</div>행인</div>
+        <div class="dl-content">
+          <span class="dl-tag">소요시간</span>
+          <div class="dl-kr" onclick="speak('약 20분 걸려요. 경복궁역 5번 출구로 나오시면 바로 보여요.')">약 20분 <span class="dl-hl">걸려요</span>. 경복궁역 5번 출구로 나오시면 바로 보여요.</div>
+          <div class="dl-rom">yak i-sip-bun geol-lyeo-yo. gyeong-bok-gung-yeok o-beon chul-gu-ro na-o-si-myeon ba-ro bo-yeo-yo.</div>
+          <div class="dl-zh">大約需要20分鐘。從景福宮站5號出口出來就能看到了。</div>
+        </div>
+        <div class="dl-play"><button class="speak-btn" onclick="speak('약 20분 걸려요. 경복궁역 5번 출구로 나오시면 바로 보여요.')">播放</button></div>
+      </div>
+      <div class="dialogue-line">
+        <div class="dl-speaker"><div class="sp-dot a">A</div>나나</div>
+        <div class="dl-content">
+          <span class="dl-tag">감사</span>
+          <div class="dl-kr" onclick="speak('감사합니다! 교통 카드로 탈 수 있어요?')">감사합니다! 교통 카드로 탈 수 있어요?</div>
+          <div class="dl-rom">gam-sa-ham-ni-da! gyo-tong ka-deu-ro tal su i-sseo-yo?</div>
+          <div class="dl-zh">謝謝！可以用交通卡搭乘嗎？</div>
+        </div>
+        <div class="dl-play"><button class="speak-btn" onclick="speak('감사합니다! 교통 카드로 탈 수 있어요?')">播放</button></div>
+      </div>
+      <div class="dialogue-line">
+        <div class="dl-speaker"><div class="sp-dot b">B</div>행인</div>
+        <div class="dl-content">
+          <span class="dl-tag">교통 카드</span>
+          <div class="dl-kr" onclick="speak('네, 지하철이랑 버스 모두 교통 카드로 탈 수 있어요.')">네, 지하철이랑 버스 모두 교통 카드로 탈 수 있어요.</div>
+          <div class="dl-rom">ne, ji-ha-cheo-ri-rang beo-seu mo-du gyo-tong ka-deu-ro tal su i-sseo-yo.</div>
+          <div class="dl-zh">是的，地鐵和公車都可以用交通卡搭乘。</div>
+        </div>
+        <div class="dl-play"><button class="speak-btn" onclick="speak('네, 지하철이랑 버스 모두 교통 카드로 탈 수 있어요.')">播放</button></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 路線規劃器 -->
+  <div class="route-box">
+    <div class="rb-head">
+      <div>首爾路線情境練習 — 閱讀並朗讀完整路線說明</div>
+      <span id="rb-count">1 / 5</span>
+    </div>
+    <div class="rb-body">
+      <div class="rb-scenario">
+        <div class="rb-sc-title">情境</div>
+        <div class="rb-sc-text" id="rb-scenario-text">從弘大（홍대입구역）出發，前往明洞（명동역）</div>
+      </div>
+      <div class="rb-steps" id="rb-steps"></div>
+      <div class="rb-total" id="rb-total"></div>
+      <div class="rb-nav">
+        <button class="rb-btn" onclick="speakAllSteps()">朗讀全程</button>
+        <button class="rb-btn" onclick="nextRoute()">下一路線</button>
+        <span class="rb-counter" id="rb-counter">共 5 條路線情境</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="recorder-box">
+    <div class="recorder-title">問路句型跟讀練習</div>
+    <p style="font-size:13px;color:var(--ink-light);margin-bottom:16px;line-height:1.7">播放示範後跟讀，特別練習「타다/내리다/갈아타다/걸리다」四個核心動詞的語調，以及數字＋분 걸려요（需要幾分鐘）的表達。</p>
+    <div class="recorder-controls">
+      <button class="rec-btn record" id="recBtn" onclick="toggleRecord()">開始錄音</button>
+      <button class="rec-btn play-rec" id="playRecBtn" onclick="playRecording()" disabled>播放錄音</button>
+      <button class="speak-btn" onclick="speak('지하철을 타요. 다음 역에서 내려요. 2호선으로 갈아타요. 30분 걸려요.')">播放示範</button>
+      <span class="rec-status" id="recStatus">尚未錄音</span>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════
+     MODULE 3 · 讀
+════════════════════════════════ -->
+<section class="module">
+  <div class="module-head">
+    <span class="module-num">03</span>
+    <span class="module-title">讀 — 交通出行詞彙 30 個</span>
+    <span class="module-sub">交通工具 · 出行動詞 · 站點設施 · 高頻短語</span>
+  </div>
+
+  <p class="vocab-intro">
+    以下 30 個詞彙涵蓋交通工具名稱、出行動詞、站點設施（출구/환승/정거장）以及常見問路短語。TOPIK I 聽力第1~4題常以「搭什麼車、在哪站下車、花多少時間」為主題，全部都是本課詞彙。
+  </p>
+
+  <div class="vocab-grid">
+    <div class="vocab-item" onclick="speak('지하철')">
+      <span class="vi-kr">지하철</span><div class="vi-zh">地下鐵、地鐵</div>
+      <div class="vi-rom">ji-ha-cheol</div><div class="vi-tag">교통수단</div>
+    </div>
+    <div class="vocab-item" onclick="speak('버스')">
+      <span class="vi-kr">버스</span><div class="vi-zh">公車、巴士</div>
+      <div class="vi-rom">beo-seu</div><div class="vi-tag">교통수단</div>
+    </div>
+    <div class="vocab-item" onclick="speak('택시')">
+      <span class="vi-kr">택시</span><div class="vi-zh">計程車</div>
+      <div class="vi-rom">taek-si</div><div class="vi-tag">교통수단</div>
+    </div>
+    <div class="vocab-item" onclick="speak('기차')">
+      <span class="vi-kr">기차</span><div class="vi-zh">火車</div>
+      <div class="vi-rom">gi-cha</div><div class="vi-tag">교통수단</div>
+    </div>
+    <div class="vocab-item" onclick="speak('비행기')">
+      <span class="vi-kr">비행기</span><div class="vi-zh">飛機</div>
+      <div class="vi-rom">bi-haeng-gi</div><div class="vi-tag">교통수단</div>
+    </div>
+    <div class="vocab-item" onclick="speak('자전거')">
+      <span class="vi-kr">자전거</span><div class="vi-zh">自行車</div>
+      <div class="vi-rom">ja-jeon-geo</div><div class="vi-tag">교통수단</div>
+    </div>
+    <div class="vocab-item" onclick="speak('타다')">
+      <span class="vi-kr">타다</span><div class="vi-zh">搭乘、上車</div>
+      <div class="vi-rom">ta-da</div><div class="vi-tag">핵심 동사</div>
+    </div>
+    <div class="vocab-item" onclick="speak('내리다')">
+      <span class="vi-kr">내리다</span><div class="vi-zh">下車、下站</div>
+      <div class="vi-rom">nae-ri-da</div><div class="vi-tag">핵심 동사</div>
+    </div>
+    <div class="vocab-item" onclick="speak('갈아타다')">
+      <span class="vi-kr">갈아타다</span><div class="vi-zh">換乘、轉乘</div>
+      <div class="vi-rom">ga-ra-ta-da</div><div class="vi-tag">핵심 동사</div>
+    </div>
+    <div class="vocab-item" onclick="speak('걸리다')">
+      <span class="vi-kr">걸리다</span><div class="vi-zh">花費（時間）</div>
+      <div class="vi-rom">geol-li-da</div><div class="vi-tag">시간 동사</div>
+    </div>
+    <div class="vocab-item" onclick="speak('도착하다')">
+      <span class="vi-kr">도착하다</span><div class="vi-zh">抵達</div>
+      <div class="vi-rom">do-chak-a-da</div><div class="vi-tag">이동 동사</div>
+    </div>
+    <div class="vocab-item" onclick="speak('출발하다')">
+      <span class="vi-kr">출발하다</span><div class="vi-zh">出發、啟程</div>
+      <div class="vi-rom">chul-bal-a-da</div><div class="vi-tag">이동 동사</div>
+    </div>
+    <div class="vocab-item" onclick="speak('역')">
+      <span class="vi-kr">역</span><div class="vi-zh">車站（地鐵站）</div>
+      <div class="vi-rom">yeok</div><div class="vi-tag">시설</div>
+    </div>
+    <div class="vocab-item" onclick="speak('정류장')">
+      <span class="vi-kr">정류장</span><div class="vi-zh">（公車）站</div>
+      <div class="vi-rom">jeong-nyu-jang</div><div class="vi-tag">시설</div>
+    </div>
+    <div class="vocab-item" onclick="speak('출구')">
+      <span class="vi-kr">출구</span><div class="vi-zh">出口</div>
+      <div class="vi-rom">chul-gu</div><div class="vi-tag">시설</div>
+    </div>
+    <div class="vocab-item" onclick="speak('환승')">
+      <span class="vi-kr">환승</span><div class="vi-zh">換乘（名詞）</div>
+      <div class="vi-rom">hwan-seung</div><div class="vi-tag">시설</div>
+    </div>
+    <div class="vocab-item" onclick="speak('정거장')">
+      <span class="vi-kr">정거장</span><div class="vi-zh">停靠站（站數）</div>
+      <div class="vi-rom">jeong-geo-jang</div><div class="vi-tag">시설</div>
+    </div>
+    <div class="vocab-item" onclick="speak('교통 카드')">
+      <span class="vi-kr">교통 카드</span><div class="vi-zh">交通卡（T-money等）</div>
+      <div class="vi-rom">gyo-tong ka-deu</div><div class="vi-tag">시설</div>
+    </div>
+    <div class="vocab-item" onclick="speak('요금')">
+      <span class="vi-kr">요금</span><div class="vi-zh">費用、票價</div>
+      <div class="vi-rom">yo-geum</div><div class="vi-tag">요금</div>
+    </div>
+    <div class="vocab-item" onclick="speak('노선')">
+      <span class="vi-kr">노선 / 호선</span><div class="vi-zh">路線 / 號線</div>
+      <div class="vi-rom">no-seon / ho-seon</div><div class="vi-tag">노선</div>
+    </div>
+    <div class="vocab-item" onclick="speak('어떻게 가요')">
+      <span class="vi-kr">어떻게 가요?</span><div class="vi-zh">怎麼去？</div>
+      <div class="vi-rom">eo-tteo-ke ga-yo?</div><div class="vi-tag">핵심 표현</div>
+    </div>
+    <div class="vocab-item" onclick="speak('얼마나 걸려요')">
+      <span class="vi-kr">얼마나 걸려요?</span><div class="vi-zh">需要多久？</div>
+      <div class="vi-rom">eol-ma-na geol-lyeo-yo?</div><div class="vi-tag">핵심 표현</div>
+    </div>
+    <div class="vocab-item" onclick="speak('몇 번 버스예요')">
+      <span class="vi-kr">몇 번 버스예요?</span><div class="vi-zh">幾號公車？</div>
+      <div class="vi-rom">myeot beon beo-seu-ye-yo?</div><div class="vi-tag">핵심 표현</div>
+    </div>
+    <div class="vocab-item" onclick="speak('다음 역')">
+      <span class="vi-kr">다음 역</span><div class="vi-zh">下一站</div>
+      <div class="vi-rom">da-eum yeok</div><div class="vi-tag">핵심 표현</div>
+    </div>
+    <div class="vocab-item" onclick="speak('걸어서 가다')">
+      <span class="vi-kr">걸어서 가다</span><div class="vi-zh">走路去</div>
+      <div class="vi-rom">geo-reo-seo ga-da</div><div class="vi-tag">도보</div>
+    </div>
+    <div class="vocab-item" onclick="speak('막히다')">
+      <span class="vi-kr">막히다</span><div class="vi-zh">塞車、堵塞</div>
+      <div class="vi-rom">mak-i-da</div><div class="vi-tag">상황</div>
+    </div>
+    <div class="vocab-item" onclick="speak('빠르다')">
+      <span class="vi-kr">빠르다</span><div class="vi-zh">快速</div>
+      <div class="vi-rom">ppa-reu-da</div><div class="vi-tag">형용사</div>
+    </div>
+    <div class="vocab-item" onclick="speak('편리하다')">
+      <span class="vi-kr">편리하다</span><div class="vi-zh">方便、便利</div>
+      <div class="vi-rom">pyeol-li-ha-da</div><div class="vi-tag">형용사</div>
+    </div>
+    <div class="vocab-item" onclick="speak('놓치다')">
+      <span class="vi-kr">놓치다</span><div class="vi-zh">錯過（車）</div>
+      <div class="vi-rom">not-chi-da</div><div class="vi-tag">상황 동사</div>
+    </div>
+    <div class="vocab-item" onclick="speak('몇 호선이에요')">
+      <span class="vi-kr">몇 호선이에요?</span><div class="vi-zh">幾號線？</div>
+      <div class="vi-rom">myeot ho-seo-ni-e-yo?</div><div class="vi-tag">핵심 표현</div>
+    </div>
+  </div>
+  <p class="vocab-hint">共 30 個詞彙 · 交通工具 + 出行動詞 + 站點設施 + 高頻問路短語 · TOPIK 聽力必備</p>
+
+  <div class="reading-box">
+    <div class="reading-header">
+      <span>閱讀練習 — 台灣朋友的首爾地鐵初體驗</span>
+      <button class="speak-btn" onclick="speak('어제 처음으로 서울 지하철을 탔어요. 먼저 교통 카드를 샀어요. 그리고 2호선을 탔어요. 합정역에서 5호선으로 갈아탔어요. 광화문역에서 내렸어요. 약 25분 걸렸어요. 지하철이 정말 빠르고 편리해요! 다음에는 버스도 타보고 싶어요.')">播放全文</button>
+    </div>
+    <div class="reading-body">
+      <div class="reading-text" onclick="speak('어제 처음으로 서울 지하철을 탔어요. 먼저 교통 카드를 샀어요. 그리고 2호선을 탔어요. 합정역에서 5호선으로 갈아탔어요. 광화문역에서 내렸어요. 약 25분 걸렸어요. 지하철이 정말 빠르고 편리해요! 다음에는 버스도 타보고 싶어요.')">
+        어제 처음으로 서울 <span class="r-transport">지하철</span>을 <span class="r-verb">탔어요</span>.<br>
+        먼저 교통 카드를 샀어요.<br>
+        그리고 <span class="r-transport">2호선</span>을 <span class="r-verb">탔어요</span>.<br>
+        합정역에서 <span class="r-transport">5호선</span>으로 <span class="r-verb">갈아탔어요</span>.<br>
+        광화문역에서 <span class="r-verb">내렸어요</span>.<br>
+        약 25분 <span class="r-verb">걸렸어요</span>.<br>
+        지하철이 정말 빠르고 편리해요!<br>
+        다음에는 <span class="r-transport">버스</span>도 <span class="r-verb">타보고 싶어요</span>.
+      </div>
+      <div class="reading-rom">
+        eo-je cheo-eu-meu-ro seo-ul ji-ha-cheo-reul ta-sseo-yo.<br>
+        meon-jeo gyo-tong ka-deu-reul sa-sseo-yo.<br>
+        geu-ri-go i-ho-seo-neul ta-sseo-yo.<br>
+        hap-jeong-yeok-e-seo o-ho-seo-neu-ro ga-ra-ta-sseo-yo.<br>
+        gwang-hwa-mun-yeok-e-seo nae-ryeo-sseo-yo.<br>
+        yak i-si-bo-bun geol-lyeo-sseo-yo.<br>
+        ji-ha-cheo-ri jeong-mal ppa-reu-go pyeol-li-hae-yo!<br>
+        da-eu-me-neun beo-seu-do ta-bo-go si-peo-yo.
+      </div>
+      <div class="reading-zh">
+        昨天第一次搭了首爾地鐵。<br>
+        首先買了交通卡。<br>
+        然後搭乘了2號線。<br>
+        在合井站換乘了5號線。<br>
+        在光化門站下車了。<br>
+        大約花了25分鐘。<br>
+        地鐵真的又快又方便！<br>
+        下次也想試著搭公車。
+        <div style="margin-top:10px;font-size:12px;color:var(--red)">
+          ▸ <span style="color:#1a4a7a">藍色動詞</span>：탔다/갈아탔다/내렸다/걸렸다 — 出行四大動詞過去形<br>
+          ▸ <span style="color:#1a5a30">綠色交通工具</span>：지하철/2호선/5호선/버스 — 注意助詞：을/를（目的語）vs 으로（換乘）
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════
+     MODULE 4 · 寫
+════════════════════════════════ -->
+<section class="module">
+  <div class="module-head">
+    <span class="module-num">04</span>
+    <span class="module-title">寫 — 交通動詞與句型描摹</span>
+    <span class="module-sub">8組完整交通句，強化動詞字形記憶</span>
+  </div>
+  <div class="writing-intro">
+    描摹時留意「타다/내리다/갈아타다」三個核心動詞的字形變化（活用後的形態：타요/내려요/갈아타요），以及로/으로助詞的搭配（子音結尾→으로，母音/ㄹ結尾→로）。
+  </div>
+
+  <div class="trace-grid">
+    <div class="trace-card">
+      <div class="trace-top">버스를 타요<br><span style="font-size:10px;color:var(--ink-faint)">搭公車</span></div>
+      <div class="trace-canvas-wrap"><div class="trace-guide"><span class="trace-guide-char">타요</span></div><canvas class="trace-canvas" width="200" height="88"></canvas></div>
+      <div class="trace-actions"><button class="trace-btn" onclick="clearCanvas(this)">清除</button><button class="trace-btn" onclick="speak('버스를 타요')">發音</button></div>
+    </div>
+    <div class="trace-card">
+      <div class="trace-top">내려요<br><span style="font-size:10px;color:var(--ink-faint)">下車</span></div>
+      <div class="trace-canvas-wrap"><div class="trace-guide"><span class="trace-guide-char">내려요</span></div><canvas class="trace-canvas" width="200" height="88"></canvas></div>
+      <div class="trace-actions"><button class="trace-btn" onclick="clearCanvas(this)">清除</button><button class="trace-btn" onclick="speak('내려요')">發音</button></div>
+    </div>
+    <div class="trace-card">
+      <div class="trace-top">갈아타요<br><span style="font-size:10px;color:var(--ink-faint)">換乘</span></div>
+      <div class="trace-canvas-wrap"><div class="trace-guide"><span class="trace-guide-char" style="font-size:22px">갈아타</span></div><canvas class="trace-canvas" width="200" height="88"></canvas></div>
+      <div class="trace-actions"><button class="trace-btn" onclick="clearCanvas(this)">清除</button><button class="trace-btn" onclick="speak('갈아타요')">發音</button></div>
+    </div>
+    <div class="trace-card">
+      <div class="trace-top">걸려요<br><span style="font-size:10px;color:var(--ink-faint)">花費時間</span></div>
+      <div class="trace-canvas-wrap"><div class="trace-guide"><span class="trace-guide-char">걸려요</span></div><canvas class="trace-canvas" width="200" height="88"></canvas></div>
+      <div class="trace-actions"><button class="trace-btn" onclick="clearCanvas(this)">清除</button><button class="trace-btn" onclick="speak('걸려요')">發音</button></div>
+    </div>
+    <div class="trace-card">
+      <div class="trace-top">도착했어요<br><span style="font-size:10px;color:var(--ink-faint)">抵達了</span></div>
+      <div class="trace-canvas-wrap"><div class="trace-guide"><span class="trace-guide-char" style="font-size:18px">도착</span></div><canvas class="trace-canvas" width="200" height="88"></canvas></div>
+      <div class="trace-actions"><button class="trace-btn" onclick="clearCanvas(this)">清除</button><button class="trace-btn" onclick="speak('도착했어요')">發音</button></div>
+    </div>
+    <div class="trace-card">
+      <div class="trace-top">3호선으로<br><span style="font-size:10px;color:var(--ink-faint)">換3號線（으로）</span></div>
+      <div class="trace-canvas-wrap"><div class="trace-guide"><span class="trace-guide-char" style="font-size:18px">호선으로</span></div><canvas class="trace-canvas" width="200" height="88"></canvas></div>
+      <div class="trace-actions"><button class="trace-btn" onclick="clearCanvas(this)">清除</button><button class="trace-btn" onclick="speak('3호선으로 갈아타요')">發音</button></div>
+    </div>
+    <div class="trace-card">
+      <div class="trace-top">몇 분 걸려요?<br><span style="font-size:10px;color:var(--ink-faint)">需要幾分鐘？</span></div>
+      <div class="trace-canvas-wrap"><div class="trace-guide"><span class="trace-guide-char" style="font-size:18px">몇 분</span></div><canvas class="trace-canvas" width="200" height="88"></canvas></div>
+      <div class="trace-actions"><button class="trace-btn" onclick="clearCanvas(this)">清除</button><button class="trace-btn" onclick="speak('몇 분 걸려요?')">發音</button></div>
+    </div>
+    <div class="trace-card">
+      <div class="trace-top">어떻게 가요?<br><span style="font-size:10px;color:var(--ink-faint)">怎麼去？</span></div>
+      <div class="trace-canvas-wrap"><div class="trace-guide"><span class="trace-guide-char" style="font-size:18px">어떻게</span></div><canvas class="trace-canvas" width="200" height="88"></canvas></div>
+      <div class="trace-actions"><button class="trace-btn" onclick="clearCanvas(this)">清除</button><button class="trace-btn" onclick="speak('어떻게 가요?')">發音</button></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════
+     MODULE 5 · TOPIK 模擬
+════════════════════════════════ -->
+<section class="module">
+  <div class="module-head">
+    <span class="module-num">05</span>
+    <span class="module-title">TOPIK 模擬考題</span>
+    <span class="module-sub">5 題 · 動詞選擇 · 助詞用法 · 路線理解 · 聽力情境</span>
+  </div>
+
+  <div class="quiz-intro">
+    交通是 TOPIK I 聽力第1~2題的超高頻情境，閱讀也常出現路線說明。解題策略：① 熟悉「타다/내리다/갈아타다」三大動詞及其助詞搭配；② 注意 로/으로（子音結尾→으로，母音/ㄹ→로）；③ 걸리다（花費時間）是時間題的關鍵動詞。
+  </div>
+
+  <div class="quiz-item" id="q1">
+    <div class="quiz-q">
+      <div class="quiz-num">第 1 題 · 動詞選擇</div>
+      <div class="quiz-question">「다음 역에서 ___.（在下一站下車。）」動詞應選？</div>
+      <div class="quiz-kr" onclick="speak('다음 역에서 내려요.')">다음 역에서 ___.</div>
+    </div>
+    <div class="quiz-options">
+      <button class="quiz-opt" onclick="answer('q1',this,false,'타요는搭乘，다음 역에서 타요是在下一站上車，語意與題目「下車」相反。')">
+        <span class="opt-letter">A</span><span class="quiz-opt-kr">타요</span>（上車）
+      </button>
+      <button class="quiz-opt" onclick="answer('q1',this,true,'正確！내려요（내리다的해요體）= 下車。다음 역에서 내려요 = 在下一站下車。장소+에서+내리다是標準搭配。')">
+        <span class="opt-letter">B</span><span class="quiz-opt-kr">내려요</span>（下車）
+      </button>
+      <button class="quiz-opt" onclick="answer('q1',this,false,'갈아타요는換乘，갈아타다通常搭配「교통수단+으로 갈아타다」，不與「다음 역에서」構成下車語意。')">
+        <span class="opt-letter">C</span><span class="quiz-opt-kr">갈아타요</span>（換乘）
+      </button>
+      <button class="quiz-opt" onclick="answer('q1',this,false,'도착해요是到達，다음 역에서 도착해요語意不自然，到達通常搭配목적지+에 도착하다。')">
+        <span class="opt-letter">D</span><span class="quiz-opt-kr">도착해요</span>（到達）
+      </button>
+    </div>
+    <div class="quiz-feedback" id="q1-fb"></div>
+  </div>
+
+  <div class="quiz-item" id="q2">
+    <div class="quiz-q">
+      <div class="quiz-num">第 2 題 · 助詞 로/으로</div>
+      <div class="quiz-question">「종각역에서 3호선___ 갈아타세요.」空格應填哪個助詞？</div>
+      <div class="quiz-kr" onclick="speak('종각역에서 3호선으로 갈아타세요.')">종각역에서 3호선___ 갈아타세요.</div>
+    </div>
+    <div class="quiz-options">
+      <button class="quiz-opt" onclick="answer('q2',this,false,'을是目的語助詞，3호선을 갈아타다語法上不正確，갈아타다的換乘對象用「으로/로」表手段，不用을/를。')">
+        <span class="opt-letter">A</span><span class="quiz-opt-kr">을</span>（目的語）
+      </button>
+      <button class="quiz-opt" onclick="answer('q2',this,false,'에는위치助詞，3호선에 갈아타다不自然，에用於靜態位置或到達，換乘動作用으로/로。')">
+        <span class="opt-letter">B</span><span class="quiz-opt-kr">에</span>（位置）
+      </button>
+      <button class="quiz-opt" onclick="answer('q2',this,true,'正確！3호선（3號線）以子音ㄴ結尾，接手段/方向助詞時用으로：3호선+으로=3호선으로 갈아타세요。母音/ㄹ結尾才用로（例：버스로）。')">
+        <span class="opt-letter">C</span><span class="quiz-opt-kr">으로</span>（手段，子音後）
+      </button>
+      <button class="quiz-opt" onclick="answer('q2',this,false,'로는母音或ㄹ結尾後使用的手段助詞，3호선以ㄴ結尾（子音），應用으로而非로。')">
+        <span class="opt-letter">D</span><span class="quiz-opt-kr">로</span>（手段，母音後）
+      </button>
+    </div>
+    <div class="quiz-feedback" id="q2-fb"></div>
+  </div>
+
+  <div class="quiz-item" id="q3">
+    <div class="quiz-q">
+      <div class="quiz-num">第 3 題 · 걸리다 用法</div>
+      <div class="quiz-question">「집에서 학교까지 지하철로 ___ 30분 걸려요.」這句的主語是？</div>
+      <div class="quiz-kr" onclick="speak('집에서 학교까지 지하철로 30분 걸려요.')">집에서 학교까지 지하철로 30분 걸려요.</div>
+    </div>
+    <div class="quiz-options">
+      <button class="quiz-opt" onclick="answer('q3',this,false,'학교가 주어가 아니에요，학교는 목적지（目的地），是助詞까지（到~）的修飾語，不是걸리다的主語。')">
+        <span class="opt-letter">A</span>學校（학교）
+      </button>
+      <button class="quiz-opt" onclick="answer('q3',this,false,'지하철이 주어가 아니에요，지하철은 수단（手段），用로助詞表示，不是걸리다的主語。')">
+        <span class="opt-letter">B</span>地鐵（지하철）
+      </button>
+      <button class="quiz-opt" onclick="answer('q3',this,true,'正確！30분（30分鐘）是걸리다的主語：30분이 걸려요 = 30分鐘花費。걸리다的句型是 시간+이/가 걸리다，時間是主語。TOPIK 常考！')">
+        <span class="opt-letter">C</span>30分鐘（30분）
+      </button>
+      <button class="quiz-opt" onclick="answer('q3',this,false,'나（我）不是主語，이 문장은 나는/저는이 생략된 것이 아니라，시간이 주어인 문장이에요。')">
+        <span class="opt-letter">D</span>我（나/저）
+      </button>
+    </div>
+    <div class="quiz-feedback" id="q3-fb"></div>
+  </div>
+
+  <div class="quiz-item" id="q4">
+    <div class="quiz-q">
+      <div class="quiz-num">第 4 題 · 路線閱讀</div>
+      <div class="quiz-question">閱讀路線說明，這個人搭了幾次地鐵（換乘幾次）？</div>
+      <div class="quiz-kr" onclick="speak('서울역에서 1호선을 탔어요. 시청역에서 2호선으로 갈아탔어요. 홍대입구역에서 내렸어요.')">서울역에서 1호선을 탔어요.<br>시청역에서 2호선으로 갈아탔어요.<br>홍대입구역에서 내렸어요.</div>
+    </div>
+    <div class="quiz-options">
+      <button class="quiz-opt" onclick="answer('q4',this,false,'한 번은 不正確，탄 횟수는 두 번（1호선과 2호선），갈아탔다는 한 번의 환승을 의미해요。')">
+        <span class="opt-letter">A</span>搭了1次，無換乘
+      </button>
+      <button class="quiz-opt" onclick="answer('q4',this,true,'正確！1호선을 탔어요（搭了1號線）→ 시청역에서 2호선으로 갈아탔어요（在市廳站換乘2號線）→ 홍대입구역에서 내렸어요（在弘大站下車）。搭了2次，換乘1次。')">
+        <span class="opt-letter">B</span>搭了2次，換乘1次
+      </button>
+      <button class="quiz-opt" onclick="answer('q4',this,false,'세 번은 不正確，文中只提到1호선과 2호선，沒有第三次換乘。')">
+        <span class="opt-letter">C</span>搭了3次，換乘2次
+      </button>
+      <button class="quiz-opt" onclick="answer('q4',this,false,'갈아타지 않았다는 不正確，시청역에서 2호선으로 갈아탔어요가 환승을 명확히 나타내요。')">
+        <span class="opt-letter">D</span>搭了1次，無換乘（走路）
+      </button>
+    </div>
+    <div class="quiz-feedback" id="q4-fb"></div>
+  </div>
+
+  <div class="quiz-item" id="q5">
+    <div class="quiz-q">
+      <div class="quiz-num">第 5 題 · 綜合聽力情境</div>
+      <div class="quiz-question">閱讀對話，判斷女生最後決定怎麼去明洞？</div>
+      <div class="quiz-kr" onclick="speak('가: 명동에 어떻게 가요? 나: 지하철 4호선을 타세요. 가: 버스로는 못 가요? 나: 버스도 있지만 지하철이 더 빨라요. 막히면 30분 더 걸려요. 가: 그럼 지하철로 갈게요.')">가: 명동에 어떻게 가요?<br>나: 지하철 4호선을 타세요.<br>가: 버스로는 못 가요?<br>나: 버스도 있지만 지하철이 더 빨라요. 막히면 30분 더 걸려요.<br>가: 그럼 지하철로 갈게요.</div>
+    </div>
+    <div class="quiz-options">
+      <button class="quiz-opt" onclick="answer('q5',this,false,'버스로 간다는 틀렸어요，여자가 마지막에 그럼 지하철로 갈게요라고 했어요。')">
+        <span class="opt-letter">A</span>搭公車去
+      </button>
+      <button class="quiz-opt" onclick="answer('q5',this,true,'正確！대화의 마지막 줄：그럼 지하철로 갈게요 = 那麼搭地鐵去吧。-(으)ㄹ게요表示承諾/意圖，여자가 지하철을 선택했어요。')">
+        <span class="opt-letter">B</span>搭地鐵去（4號線）
+      </button>
+      <button class="quiz-opt" onclick="answer('q5',this,false,'걸어서 간다는 대화에서 언급되지 않았어요。')">
+        <span class="opt-letter">C</span>走路去
+      </button>
+      <button class="quiz-opt" onclick="answer('q5',this,false,'택시는 이 대화에서 전혀 언급되지 않았어요。')">
+        <span class="opt-letter">D</span>搭計程車去
+      </button>
+    </div>
+    <div class="quiz-feedback" id="q5-fb"></div>
+  </div>
+
+  <div class="score-display" id="scoreDisplay">
+    <div class="score-num" id="scoreNum">0/5</div>
+    <div class="score-label">
+      <strong id="scoreMsg">測驗完成</strong>
+      <span id="scoreDetail">Day 16 將學習購物與點餐，TOPIK 生活情境最高頻場景之一！</span>
+    </div>
+    <button class="retry-btn" onclick="retryQuiz()">重新作答</button>
+  </div>
+</section>
+
+</main>
+
+<nav class="bottom-nav">
+  <a class="bnav-back" href="day14.html">Day 14 — 場所與位置</a>
+  <span class="bnav-center">Day 15 / 20</span>
+  <a class="bnav-next" href="day16.html">Day 16 — 購物與點餐</a>
+</nav>
+
+<script>
+/* ══ VOICE ══ */
+let allVoices=[],femaleVoices=[],maleVoices=[],currentGender='female';
+const FKW=['female','woman','girl','heami','yuna','ji-ho','joowon','sun hi','google 한국의 여성','seoyeon','yu-ri','nari'];
+const MKW=['male','man','boy','daniel','hyun','junho','google 한국의 남성','in-jun','ji-hun'];
+function cv(v){const n=v.name.toLowerCase();if(MKW.some(k=>n.includes(k)))return'male';if(FKW.some(k=>n.includes(k)))return'female';return null;}
+function loadVoices(){
+  allVoices=window.speechSynthesis.getVoices().filter(v=>v.lang.startsWith('ko'));
+  femaleVoices=[];maleVoices=[];
+  allVoices.forEach(v=>{const g=cv(v);if(g==='female')femaleVoices.push(v);else if(g==='male')maleVoices.push(v);});
+  if(!femaleVoices.length&&allVoices.length)femaleVoices.push(allVoices[0]);
+  if(!maleVoices.length&&allVoices.length>1)maleVoices.push(allVoices[1]);
+  if(!maleVoices.length&&allVoices.length)maleVoices.push(allVoices[0]);
+  updateVoiceStatus();
+}
+function updateVoiceStatus(){
+  const el=document.getElementById('voiceStatus');if(!el)return;
+  if(!allVoices.length){el.textContent='無韓語語音';el.style.color='#c0392b';return;}
+  const pool=currentGender==='female'?femaleVoices:maleVoices;
+  el.textContent=pool[0]?pool[0].name.substring(0,18):'預設';
+  document.getElementById('btnFemale').textContent=`女聲 (${femaleVoices.length})`;
+  document.getElementById('btnMale').textContent=`男聲 (${maleVoices.length})`;
+}
+function setGender(g){
+  currentGender=g;
+  document.getElementById('btnFemale').classList.toggle('active',g==='female');
+  document.getElementById('btnMale').classList.toggle('active',g==='male');
+  updateVoiceStatus();speak('안녕하세요');
+}
+if('speechSynthesis'in window){
+  window.speechSynthesis.getVoices().length?loadVoices():window.speechSynthesis.addEventListener('voiceschanged',loadVoices);
+  setTimeout(loadVoices,800);
+}
+function speak(text,rate){
+  if(!('speechSynthesis'in window))return;
+  window.speechSynthesis.cancel();
+  const u=new SpeechSynthesisUtterance(text);
+  u.lang='ko-KR';u.rate=rate||0.82;
+  const pool=currentGender==='male'?maleVoices:femaleVoices;
+  if(pool.length)u.voice=pool[0];
+  u.pitch=currentGender==='male'?0.85:1.1;
+  window.speechSynthesis.speak(u);
+}
+
+/* ══ ROUTE PLANNER ══ */
+const routes=[
+  {
+    scenario:'從弘大（홍대입구역）出發，前往明洞（명동역）',
+    steps:[
+      {kr:'홍대입구역에서 2호선을 타요.',verb:'타요',zh:'在弘大入口站搭乘2號線。'},
+      {kr:'시청역에서 내려요.',verb:'내려요',zh:'在市廳站下車。'},
+      {kr:'시청역에서 4호선으로 갈아타요.',verb:'갈아타요',zh:'在市廳站換乘4號線。'},
+      {kr:'명동역에서 내려요.',verb:'내려요',zh:'在明洞站下車。'},
+    ],
+    total:'약 25분 걸려요. 환승 1번.',totalZh:'大約25分鐘，換乘1次。'
+  },
+  {
+    scenario:'從首爾站（서울역）前往景福宮（경복궁역）',
+    steps:[
+      {kr:'서울역에서 1호선을 타요.',verb:'타요',zh:'在首爾站搭乘1號線。'},
+      {kr:'종각역에서 내려요.',verb:'내려요',zh:'在鐘閣站下車。'},
+      {kr:'종각역에서 3호선으로 갈아타요.',verb:'갈아타요',zh:'在鐘閣站換乘3號線。'},
+      {kr:'경복궁역에서 내려요. 5번 출구로 나와요.',verb:'내려요',zh:'在景福宮站下車，從5號出口出來。'},
+    ],
+    total:'약 20분 걸려요. 환승 1번.',totalZh:'大約20分鐘，換乘1次。'
+  },
+  {
+    scenario:'從江南（강남역）前往東大門（동대문역사문화공원역）',
+    steps:[
+      {kr:'강남역에서 2호선을 타요.',verb:'타요',zh:'在江南站搭乘2號線。'},
+      {kr:'을지로4가역에서 내려요.',verb:'내려요',zh:'在乙支路4街站下車。'},
+      {kr:'을지로4가역에서 5호선으로 갈아타요.',verb:'갈아타요',zh:'在乙支路4街站換乘5號線。'},
+      {kr:'동대문역사문화공원역에서 내려요.',verb:'내려요',zh:'在東大門歷史文化公園站下車。'},
+    ],
+    total:'약 35분 걸려요. 환승 1번.',totalZh:'大約35分鐘，換乘1次。'
+  },
+  {
+    scenario:'從仁川機場（인천공항）前往市中心',
+    steps:[
+      {kr:'인천공항에서 공항철도를 타요.',verb:'타요',zh:'在仁川機場搭乘機場鐵路。'},
+      {kr:'서울역까지 직통으로 가요.',verb:'가요',zh:'直達到首爾站。'},
+      {kr:'서울역에서 내려요.',verb:'내려요',zh:'在首爾站下車。'},
+      {kr:'서울역에서 지하철로 갈아탈 수 있어요.',verb:'갈아탈',zh:'可以在首爾站換乘地鐵。'},
+    ],
+    total:'약 43분 걸려요. 직통이에요.',totalZh:'大約43分鐘，為直達車。'
+  },
+  {
+    scenario:'沒有直達，搭計程車去北村韓屋村',
+    steps:[
+      {kr:'지하철이 불편해서 택시를 타요.',verb:'타요',zh:'因為地鐵不方便，搭計程車。'},
+      {kr:'북촌한옥마을까지 가 주세요.',verb:'가주세요',zh:'請送我到北村韓屋村。'},
+      {kr:'기사님, 얼마나 걸려요?',verb:'걸려요',zh:'師傅，需要多久？'},
+      {kr:'약 15분 걸려요. 요금은 만 원쯤이에요.',verb:'걸려요',zh:'大約15分鐘，費用大約1萬韓元。'},
+    ],
+    total:'약 15분 걸려요. 요금 약 10,000원.',totalZh:'大約15分鐘，費用約10,000韓元。'
+  },
+];
+let routeIdx=0;
+function renderRoute(){
+  const r=routes[routeIdx];
+  document.getElementById('rb-scenario-text').textContent=r.scenario;
+  document.getElementById('rb-count').textContent=`${routeIdx+1} / ${routes.length}`;
+  const stepsEl=document.getElementById('rb-steps');
+  stepsEl.innerHTML='';
+  r.steps.forEach((s,i)=>{
+    const div=document.createElement('div');
+    div.className='rb-step';
+    div.innerHTML=`
+      <div class="rb-step-num">${i+1}</div>
+      <div class="rb-step-body">
+        <span class="rb-step-kr" onclick="speak('${s.kr.replace(/'/g,"\\'")}')">
+          ${s.kr.replace(s.verb,`<span class="rb-verb-hl">${s.verb}</span>`)}
+        </span>
+        <div class="rb-step-zh">${s.zh}</div>
+      </div>
+      <div class="rb-step-play"><button class="mini-play" onclick="speak('${s.kr.replace(/'/g,"\\'")}')">▶</button></div>
+    `;
+    stepsEl.appendChild(div);
+  });
+  document.getElementById('rb-total').innerHTML=
+    `<strong>총 소요시간：</strong>${r.total} &nbsp;|&nbsp; <strong>中文：</strong>${r.totalZh}`;
+}
+function nextRoute(){routeIdx=(routeIdx+1)%routes.length;renderRoute();}
+function speakAllSteps(){
+  const r=routes[routeIdx];
+  const full=r.steps.map(s=>s.kr).join(' ');
+  speak(full,0.78);
+}
+renderRoute();
+
+/* ══ CANVAS ══ */
+let isDrawing=false,lastX=0,lastY=0;
+function initCanvas(canvas){
+  const ctx=canvas.getContext('2d');
+  ctx.strokeStyle='#1a1a1a';ctx.lineWidth=3;ctx.lineCap='round';ctx.lineJoin='round';
+  const gp=e=>{const r=canvas.getBoundingClientRect(),sx=canvas.width/r.width,sy=canvas.height/r.height;return e.touches?[(e.touches[0].clientX-r.left)*sx,(e.touches[0].clientY-r.top)*sy]:[(e.clientX-r.left)*sx,(e.clientY-r.top)*sy];};
+  const draw=e=>{if(!isDrawing)return;const[x,y]=gp(e);ctx.beginPath();ctx.moveTo(lastX,lastY);ctx.lineTo(x,y);ctx.stroke();[lastX,lastY]=[x,y];};
+  canvas.addEventListener('mousedown',e=>{isDrawing=true;[lastX,lastY]=gp(e);});
+  canvas.addEventListener('mousemove',draw);
+  canvas.addEventListener('mouseup',()=>isDrawing=false);
+  canvas.addEventListener('mouseleave',()=>isDrawing=false);
+  canvas.addEventListener('touchstart',e=>{e.preventDefault();isDrawing=true;[lastX,lastY]=gp(e);},{passive:false});
+  canvas.addEventListener('touchmove',e=>{e.preventDefault();draw(e);},{passive:false});
+  canvas.addEventListener('touchend',()=>isDrawing=false);
+}
+function clearCanvas(btn){const c=btn.closest('.trace-card').querySelector('canvas');c.getContext('2d').clearRect(0,0,c.width,c.height);}
+document.querySelectorAll('.trace-canvas').forEach(initCanvas);
+
+/* ══ QUIZ ══ */
+let answers={};
+const totalQ=5;
+function answer(qId,btn,isCorrect,explanation){
+  const item=document.getElementById(qId);
+  if(item.classList.contains('correct')||item.classList.contains('wrong'))return;
+  item.querySelectorAll('.quiz-opt').forEach(o=>o.disabled=true);
+  if(isCorrect){item.classList.add('correct');btn.classList.add('selected-correct');answers[qId]=true;}
+  else{item.classList.add('wrong');btn.classList.add('selected-wrong');answers[qId]=false;
+    item.querySelectorAll('.quiz-opt').forEach(o=>{if(o.getAttribute('onclick')?.includes('true'))o.classList.add('reveal-correct');});}
+  document.getElementById(qId+'-fb').textContent=explanation;
+  document.getElementById('progressFill').style.width=(75+Object.keys(answers).length/totalQ*25)+'%';
+  if(Object.keys(answers).length===totalQ)showScore();
+}
+function showScore(){
+  const c=Object.values(answers).filter(Boolean).length;
+  document.getElementById('scoreDisplay').classList.add('show');
+  document.getElementById('scoreNum').textContent=c+'/'+totalQ;
+  const msgs=[
+    ['需要加強','建議重新複習타다/내리다/갈아타다三個動詞和으로/로助詞的使用規則。'],
+    ['需要加強','걸리다的主語（시간이 걸리다）和로/으로的子音/母音判斷需要加強。'],
+    ['有所進步','不錯！路線閱讀和聽力情境判斷再多練習。'],
+    ['掌握基礎','很好！交通動詞和助詞掌握得不錯，TOPIK聽力交通題有信心！'],
+    ['表現良好','棒！交通動詞、助詞、路線閱讀幾乎完全掌握！'],
+    ['滿分！完美','完美！타다/내리다/갈아타다/걸리다全部精通，TOPIK交通情境必拿分！']
+  ];
+  document.getElementById('scoreMsg').textContent=msgs[c][0];
+  document.getElementById('scoreDetail').textContent=msgs[c][1];
+}
+function retryQuiz(){
+  answers={};
+  document.getElementById('progressFill').style.width='75%';
+  document.getElementById('scoreDisplay').classList.remove('show');
+  document.querySelectorAll('.quiz-item').forEach(item=>{
+    item.classList.remove('correct','wrong');
+    item.querySelectorAll('.quiz-opt').forEach(o=>{o.disabled=false;o.classList.remove('selected-correct','selected-wrong','reveal-correct');});
+    const fb=document.getElementById(item.id+'-fb');if(fb)fb.textContent='';
+  });
+}
+
+/* ══ RECORDER ══ */
+let mediaRecorder=null,audioChunks=[],audioBlob=null;
+async function toggleRecord(){
+  const btn=document.getElementById('recBtn'),st=document.getElementById('recStatus');
+  if(mediaRecorder?.state==='recording'){mediaRecorder.stop();btn.textContent='開始錄音';btn.classList.remove('recording');st.textContent='錄音完成，可播放對比';return;}
+  try{
+    const stream=await navigator.mediaDevices.getUserMedia({audio:true});
+    audioChunks=[];
+    mediaRecorder=new MediaRecorder(stream);
+    mediaRecorder.ondataavailable=e=>audioChunks.push(e.data);
+    mediaRecorder.onstop=()=>{audioBlob=new Blob(audioChunks,{type:'audio/webm'});document.getElementById('playRecBtn').disabled=false;stream.getTracks().forEach(t=>t.stop());};
+    mediaRecorder.start();btn.textContent='停止錄音';btn.classList.add('recording');st.textContent='錄音中...';
+  }catch(e){st.textContent='無法存取麥克風，請確認瀏覽器權限。';}
+}
+function playRecording(){if(audioBlob)new Audio(URL.createObjectURL(audioBlob)).play();}
+</script>
+</body>
+</html>

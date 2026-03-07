@@ -1,0 +1,1369 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Day 13 — 意願與計畫 · 韓文課程</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@300;400;700&family=Noto+Sans+KR:wght@300;400;500&family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Source+Serif+4:ital,wght@0,300;0,400;0,600;1,300;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#1a1a1a;--paper:#f5f0e8;--red:#c0392b;
+  --paper-dark:#e8e0d0;--paper-mid:#ede8dc;
+  --ink-light:#5a5450;--ink-faint:#9a918a;
+  --w-want:#1a2e4a;   /* -고 싶다 深藍 */
+  --w-plan:#2a3a1a;   /* -려고 하다 深橄欖 */
+  --w-fut:#3a2a10;    /* -(으)ㄹ 것이다 深琥珀 */
+  --w-must:#2a1a3a;   /* -아야/어야 하다 深紫 */
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{background:var(--paper);color:var(--ink);font-family:'Source Serif 4','Noto Serif KR',serif;min-height:100vh;overflow-x:hidden;}
+body::before{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='400' height='400' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");pointer-events:none;z-index:0;}
+
+/* NAV */
+.topnav{background:var(--ink);padding:14px 5vw;display:flex;align-items:center;gap:16px;position:sticky;top:0;z-index:100;border-bottom:2px solid #333;}
+.back-link{color:#888;text-decoration:none;font-size:11px;letter-spacing:3px;text-transform:uppercase;transition:color .2s;}
+.back-link:hover{color:var(--red);}
+.nav-sep{color:#444;}
+.nav-day{color:var(--red);font-family:'Playfair Display',serif;font-size:13px;font-weight:700;letter-spacing:2px;}
+.nav-title{color:#aaa;font-size:13px;font-style:italic;margin-left:4px;}
+.nav-right{margin-left:auto;display:flex;gap:8px;align-items:center;}
+.nav-btn{color:#666;text-decoration:none;font-size:11px;letter-spacing:2px;text-transform:uppercase;padding:6px 14px;border:1px solid #444;transition:all .2s;}
+.nav-btn:hover{color:var(--paper);border-color:#888;}
+.voice-switcher{display:flex;align-items:center;border:1px solid #444;overflow:hidden;}
+.voice-btn{background:none;border:none;color:#666;font-family:'Source Serif 4',serif;font-size:11px;letter-spacing:2px;padding:6px 14px;cursor:pointer;transition:all .2s;border-right:1px solid #444;text-transform:uppercase;}
+.voice-btn:last-of-type{border-right:none;}
+.voice-btn:hover{background:#2a2a2a;color:#ccc;}
+.voice-btn.active{background:var(--red);color:white;}
+.voice-status{font-size:10px;letter-spacing:1px;color:#555;padding:0 10px;white-space:nowrap;font-style:italic;}
+
+/* HEADER */
+.day-header{background:var(--ink);padding:60px 5vw 50px;position:relative;overflow:hidden;}
+.day-header::after{content:'싶어요';position:absolute;right:1vw;top:50%;transform:translateY(-50%);font-family:'Noto Serif KR',serif;font-size:clamp(40px,9vw,120px);font-weight:700;opacity:.05;line-height:1;pointer-events:none;color:var(--paper);white-space:nowrap;}
+.header-inner{max-width:1000px;margin:0 auto;position:relative;}
+.day-label{font-size:11px;letter-spacing:4px;text-transform:uppercase;color:var(--red);margin-bottom:16px;font-style:italic;}
+.day-h1{font-family:'Playfair Display',serif;font-size:clamp(32px,5vw,64px);font-weight:900;color:var(--paper);line-height:1;letter-spacing:-1px;margin-bottom:12px;}
+.day-h1 em{font-style:italic;color:var(--red);}
+.day-kr-title{font-family:'Noto Serif KR',serif;font-size:22px;font-weight:300;color:#888;margin-bottom:20px;letter-spacing:3px;}
+.day-meta{display:flex;gap:10px;flex-wrap:wrap;}
+.meta-pill{font-size:11px;letter-spacing:2px;text-transform:uppercase;padding:5px 14px;border:1px solid #444;color:#888;}
+.meta-pill.accent{border-color:var(--red);color:var(--red);}
+
+/* PROGRESS */
+.progress-bar{height:3px;background:#333;}
+.progress-fill{height:100%;background:var(--red);transition:width .5s ease;}
+
+/* LAYOUT */
+.page-body{max-width:1000px;margin:0 auto;padding:60px 5vw 100px;position:relative;z-index:1;}
+.module{margin-bottom:70px;animation:fadeUp .5s ease both;}
+.module:nth-child(1){animation-delay:.08s}.module:nth-child(2){animation-delay:.16s}
+.module:nth-child(3){animation-delay:.24s}.module:nth-child(4){animation-delay:.32s}
+.module:nth-child(5){animation-delay:.40s}
+.module-head{display:flex;align-items:baseline;gap:16px;margin-bottom:32px;padding-bottom:16px;border-bottom:2px solid var(--ink);}
+.module-num{font-family:'Playfair Display',serif;font-size:13px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--red);}
+.module-title{font-family:'Playfair Display',serif;font-size:24px;font-weight:700;}
+.module-sub{font-size:13px;color:var(--ink-faint);font-style:italic;margin-left:auto;}
+
+/* ── 4-PATTERN OVERVIEW ── */
+.pat-overview{
+  display:grid;grid-template-columns:repeat(4,1fr);
+  gap:1px;background:var(--ink);border:2px solid var(--ink);margin-bottom:32px;
+}
+.po-col{padding:24px 16px;}
+.po-col.want{background:var(--w-want);}
+.po-col.plan{background:var(--w-plan);}
+.po-col.fut{background:var(--w-fut);}
+.po-col.must{background:var(--w-must);}
+.po-tag{font-size:10px;letter-spacing:3px;text-transform:uppercase;margin-bottom:6px;}
+.want .po-tag{color:#6ea8df;}
+.plan .po-tag{color:#a8c86e;}
+.fut  .po-tag{color:#dfb86e;}
+.must .po-tag{color:#b06edf;}
+.po-pattern{font-family:'Noto Serif KR',serif;font-size:22px;font-weight:300;color:var(--paper);display:block;margin-bottom:5px;cursor:pointer;transition:opacity .15s;line-height:1.3;}
+.po-pattern:hover{opacity:.7;}
+.po-func{font-size:13px;font-weight:700;color:var(--paper);margin-bottom:8px;}
+.po-rule{font-size:12px;line-height:1.8;margin-bottom:10px;}
+.want .po-rule{color:#8ab8d8;}
+.plan .po-rule{color:#b8d88a;}
+.fut  .po-rule{color:#d8b88a;}
+.must .po-rule{color:#a88ad8;}
+.po-ex{font-family:'Noto Serif KR',serif;font-size:16px;font-weight:300;cursor:pointer;transition:opacity .15s;display:block;margin-bottom:2px;}
+.po-ex:hover{opacity:.7;}
+.want .po-ex{color:#aaccee;}
+.plan .po-ex{color:#cceeaa;}
+.fut  .po-ex{color:#eeddaa;}
+.must .po-ex{color:#ccaaee;}
+.po-zh{font-size:11px;margin-top:2px;}
+.want .po-zh{color:#6ea8df;}
+.plan .po-zh{color:#a8c86e;}
+.fut  .po-zh{color:#dfb86e;}
+.must .po-zh{color:#b06edf;}
+
+/* ── PATTERN DEEP DIVE ── */
+.pdd{border:2px solid var(--ink);margin-bottom:20px;overflow:hidden;}
+.pdd-head{padding:16px 22px;display:flex;align-items:center;gap:16px;cursor:pointer;user-select:none;}
+.pdd-head.want-h{background:var(--w-want);color:var(--paper);}
+.pdd-head.plan-h{background:var(--w-plan);color:var(--paper);}
+.pdd-head.fut-h {background:var(--w-fut); color:var(--paper);}
+.pdd-head.must-h{background:var(--w-must);color:var(--paper);}
+.pdd-badge{font-family:'Noto Serif KR',serif;font-size:20px;font-weight:300;padding:4px 12px;border:1px solid rgba(255,255,255,.3);}
+.pdd-title{font-family:'Playfair Display',serif;font-size:17px;font-weight:700;}
+.pdd-toggle{margin-left:auto;font-size:18px;transition:transform .3s;}
+.pdd-head.open .pdd-toggle{transform:rotate(180deg);}
+.pdd-body{padding:24px 22px;display:none;}
+.pdd-body.open{display:block;}
+.pdd-formula{
+  border-left:4px solid;padding:14px 18px;margin-bottom:18px;
+  font-size:14px;line-height:2;background:var(--paper-mid);
+}
+.want-h~.pdd-body .pdd-formula{border-color:#1a4a7a;}
+.plan-h~.pdd-body .pdd-formula{border-color:#3a5a1a;}
+.fut-h~.pdd-body  .pdd-formula{border-color:#5a3a10;}
+.must-h~.pdd-body .pdd-formula{border-color:#3a1a5a;}
+.pdd-formula strong{font-size:16px;}
+.pdd-grid{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--paper-dark);border:1px solid var(--paper-dark);margin-bottom:14px;}
+.pdd-ex{background:var(--paper);padding:14px 16px;cursor:pointer;transition:background .15s;}
+.pdd-ex:hover{background:var(--paper-dark);}
+.pdd-kr{font-family:'Noto Serif KR',serif;font-size:19px;font-weight:300;display:block;margin-bottom:4px;line-height:1.5;}
+.pdd-hl{font-weight:700;}
+.want-h~.pdd-body .pdd-hl{color:#1a4a7a;}
+.plan-h~.pdd-body .pdd-hl{color:#3a5a1a;}
+.fut-h~.pdd-body  .pdd-hl{color:#5a3a10;}
+.must-h~.pdd-body .pdd-hl{color:#3a1a5a;}
+.pdd-rom{font-size:11px;color:var(--ink-faint);font-style:italic;margin-bottom:3px;}
+.pdd-zh{font-size:13px;color:var(--ink-light);}
+.pdd-note{font-size:13px;color:var(--ink-light);line-height:1.8;padding:12px 16px;background:var(--paper-dark);border-top:1px solid var(--paper-dark);}
+
+/* ── NUANCE COMPARISON ── */
+.nuance-box{border:2px solid var(--ink);margin-bottom:28px;}
+.nb-head{background:var(--ink);color:var(--paper);padding:14px 22px;font-size:11px;letter-spacing:3px;text-transform:uppercase;}
+.nb-head span{color:var(--red);}
+.nb-rows{}
+.nb-row{display:grid;grid-template-columns:180px 1fr 1fr 1fr;gap:1px;background:var(--paper-dark);border-top:1px solid var(--paper-dark);}
+.nb-row:first-child{border-top:none;}
+.nb-row.header-row{background:var(--paper-mid);}
+.nb-cell{background:var(--paper);padding:14px 16px;}
+.nb-cell.header-row{background:var(--paper-mid);font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--ink-faint);}
+.nb-situation{background:var(--paper-mid);font-size:13px;color:var(--ink-light);line-height:1.6;display:flex;align-items:center;}
+.nb-kr{font-family:'Noto Serif KR',serif;font-size:17px;font-weight:300;cursor:pointer;transition:color .15s;display:block;margin-bottom:3px;}
+.nb-kr:hover{color:var(--red);}
+.nb-sub{font-size:11px;color:var(--ink-faint);font-style:italic;}
+
+/* ── INTENTION BUILDER ── */
+.ib-box{border:2px solid var(--ink);margin-bottom:28px;overflow:hidden;}
+.ib-head{background:var(--ink);color:var(--paper);padding:14px 22px;font-size:11px;letter-spacing:3px;text-transform:uppercase;display:flex;justify-content:space-between;}
+.ib-head span{color:var(--red);}
+.ib-body{padding:24px 22px;}
+.ib-cue{
+  font-family:'Noto Serif KR',serif;font-size:16px;font-weight:300;
+  padding:10px 16px;background:var(--paper-mid);border-left:3px solid var(--red);
+  margin-bottom:18px;color:var(--ink-light);
+}
+.ib-stem{
+  font-family:'Noto Serif KR',serif;font-size:44px;font-weight:300;
+  text-align:center;padding:18px;background:var(--paper-mid);border:1px solid var(--paper-dark);
+  margin-bottom:10px;cursor:pointer;transition:color .2s;letter-spacing:2px;
+}
+.ib-stem:hover{color:var(--red);}
+.ib-stem-sub{text-align:center;font-size:14px;color:var(--ink-light);margin-bottom:18px;}
+.ib-pat-sel{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:18px;}
+.ib-pat-btn{
+  background:none;border:2px solid var(--paper-dark);
+  padding:8px 14px;font-family:'Noto Serif KR',serif;font-size:16px;font-weight:300;
+  cursor:pointer;color:var(--ink);transition:all .18s;
+}
+.ib-pat-btn.sel-want{background:var(--w-want);color:var(--paper);border-color:var(--w-want);}
+.ib-pat-btn.sel-plan{background:var(--w-plan);color:var(--paper);border-color:var(--w-plan);}
+.ib-pat-btn.sel-fut {background:var(--w-fut); color:var(--paper);border-color:var(--w-fut);}
+.ib-pat-btn.sel-must{background:var(--w-must);color:var(--paper);border-color:var(--w-must);}
+.ib-result{
+  font-family:'Noto Serif KR',serif;font-size:30px;font-weight:300;
+  text-align:center;padding:18px;background:var(--ink);color:var(--red);
+  display:none;cursor:pointer;margin-bottom:8px;transition:opacity .15s;
+}
+.ib-result:hover{opacity:.75;}
+.ib-result.shown{display:block;}
+.ib-result-sub{text-align:center;font-size:12px;color:var(--ink-faint);font-style:italic;display:none;}
+.ib-result-sub.shown{display:block;}
+.ib-result-zh{text-align:center;font-size:14px;color:var(--ink-light);display:none;margin-bottom:14px;}
+.ib-result-zh.shown{display:block;}
+.ib-nav{display:flex;gap:10px;justify-content:center;}
+.ib-btn{background:none;border:1px solid var(--paper-dark);padding:8px 18px;font-family:'Source Serif 4',serif;font-size:11px;letter-spacing:2px;text-transform:uppercase;cursor:pointer;color:var(--ink-light);transition:all .15s;}
+.ib-btn:hover{background:var(--ink);color:var(--paper);border-color:var(--ink);}
+
+/* ── DIALOGUE ── */
+.dialogue-box{border:2px solid var(--ink);margin-bottom:24px;}
+.dialogue-header{background:var(--ink);color:var(--paper);padding:12px 20px;font-size:11px;letter-spacing:3px;text-transform:uppercase;display:flex;align-items:center;gap:12px;}
+.dh-label{color:var(--red);}
+.dh-desc{color:#888;font-style:italic;}
+.dialogue-line{display:grid;grid-template-columns:56px 1fr auto;border-bottom:1px solid var(--paper-dark);}
+.dialogue-line:last-child{border-bottom:none;}
+.dl-speaker{background:var(--paper-mid);border-right:1px solid var(--paper-dark);padding:16px 10px;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--ink-faint);text-align:center;}
+.sp-dot{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Noto Serif KR',serif;font-size:13px;font-weight:300;margin-bottom:4px;}
+.sp-dot.a{background:var(--ink);color:var(--paper);}
+.sp-dot.b{background:var(--red);color:white;}
+.dl-content{padding:14px 20px;}
+.dl-pat-tag{font-size:9px;letter-spacing:2px;text-transform:uppercase;padding:2px 8px;margin-bottom:6px;display:inline-block;border:1px solid;}
+.dl-pat-tag.t-want{border-color:#6ea8df;color:#1a2e4a;background:#e8f0f8;}
+.dl-pat-tag.t-plan{border-color:#a8c86e;color:#2a3a1a;background:#ecf3e4;}
+.dl-pat-tag.t-fut {border-color:#dfb86e;color:#3a2a10;background:#f5ece0;}
+.dl-pat-tag.t-must{border-color:#b06edf;color:#2a1a3a;background:#f0e8f8;}
+.dl-kr{font-family:'Noto Serif KR',serif;font-size:19px;font-weight:300;margin-bottom:4px;cursor:pointer;transition:color .2s;display:inline-block;line-height:1.7;}
+.dl-kr:hover{color:var(--red);}
+.dl-hl-want{font-weight:700;color:#1a4a7a;}
+.dl-hl-plan{font-weight:700;color:#3a5a1a;}
+.dl-hl-fut {font-weight:700;color:#5a3a10;}
+.dl-hl-must{font-weight:700;color:#3a1a5a;}
+.dl-rom{font-size:11px;color:var(--ink-faint);font-style:italic;margin-bottom:3px;}
+.dl-zh{font-size:13px;color:var(--ink-light);}
+.dl-play{padding:14px 14px;display:flex;align-items:flex-start;}
+.speak-btn{background:none;border:1px solid var(--paper-dark);padding:6px 14px;font-family:'Source Serif 4',serif;font-size:11px;letter-spacing:2px;text-transform:uppercase;cursor:pointer;color:var(--ink-light);transition:all .2s;white-space:nowrap;}
+.speak-btn:hover{background:var(--ink);color:var(--paper);border-color:var(--ink);}
+
+/* ── VOCAB ── */
+.vocab-intro{font-size:14px;color:var(--ink-light);line-height:1.7;margin-bottom:24px;font-style:italic;padding-left:16px;border-left:3px solid var(--red);}
+.vocab-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--paper-dark);border:2px solid var(--ink);margin-bottom:8px;}
+.vocab-item{background:var(--paper);padding:14px 16px;cursor:pointer;transition:background .15s;}
+.vocab-item:hover{background:var(--ink);}
+.vocab-item:hover .vi-kr,.vocab-item:hover .vi-zh,.vocab-item:hover .vi-rom{color:var(--paper);}
+.vocab-item:hover .vi-pat{color:var(--red);}
+.vi-kr{font-family:'Noto Serif KR',serif;font-size:19px;font-weight:300;display:block;margin-bottom:3px;transition:color .15s;line-height:1.4;}
+.vi-zh{font-size:13px;font-weight:600;margin-bottom:2px;transition:color .15s;}
+.vi-rom{font-size:11px;color:var(--ink-faint);font-style:italic;transition:color .15s;}
+.vi-pat{font-size:10px;letter-spacing:1px;text-transform:uppercase;margin-top:3px;transition:color .15s;}
+.vi-pat.p-want{color:#1a4a7a;}
+.vi-pat.p-plan{color:#3a5a1a;}
+.vi-pat.p-fut {color:#5a3a10;}
+.vi-pat.p-must{color:#3a1a5a;}
+.vocab-hint{font-size:11px;color:var(--ink-faint);text-align:right;font-style:italic;margin-bottom:30px;}
+
+/* ── READING ── */
+.reading-box{border:2px solid var(--ink);margin-bottom:24px;}
+.reading-header{background:var(--paper-dark);padding:14px 20px;font-size:11px;letter-spacing:3px;text-transform:uppercase;color:var(--ink-light);display:flex;justify-content:space-between;align-items:center;}
+.reading-body{padding:28px 24px;}
+.reading-text{font-family:'Noto Serif KR',serif;font-size:20px;font-weight:300;line-height:2.8;letter-spacing:1px;margin-bottom:18px;cursor:pointer;}
+.reading-text:hover{color:var(--red);}
+.r-want{font-weight:700;color:#1a4a7a;}
+.r-plan{font-weight:700;color:#3a5a1a;}
+.r-fut {font-weight:700;color:#5a3a10;}
+.r-must{font-weight:700;color:#3a1a5a;}
+.reading-rom{font-size:12px;color:var(--ink-faint);font-style:italic;line-height:2.2;margin-bottom:14px;}
+.reading-zh{font-size:14px;color:var(--ink-light);line-height:2;padding-top:14px;border-top:1px solid var(--paper-dark);}
+
+/* ── WRITING ── */
+.writing-intro{font-size:14px;color:var(--ink-light);line-height:1.7;margin-bottom:24px;}
+.trace-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:14px;margin-bottom:30px;}
+.trace-card{border:1px solid var(--paper-dark);background:white;text-align:center;overflow:hidden;}
+.trace-top{background:var(--paper-mid);padding:10px;border-bottom:1px solid var(--paper-dark);font-family:'Noto Serif KR',serif;font-size:13px;font-weight:300;line-height:1.6;}
+.trace-canvas-wrap{position:relative;padding:10px;}
+canvas.trace-canvas{border:1px dashed var(--paper-dark);width:100%;height:88px;cursor:crosshair;touch-action:none;display:block;}
+.trace-guide{position:absolute;inset:10px;display:flex;align-items:center;justify-content:center;pointer-events:none;}
+.trace-guide-char{font-family:'Noto Serif KR',serif;font-size:36px;font-weight:300;color:rgba(200,190,180,.3);line-height:1;}
+.trace-actions{display:flex;gap:4px;padding:6px 10px;border-top:1px solid var(--paper-dark);background:var(--paper-mid);}
+.trace-btn{flex:1;background:none;border:1px solid var(--paper-dark);padding:5px;font-size:10px;letter-spacing:1px;text-transform:uppercase;cursor:pointer;color:var(--ink-light);transition:all .15s;}
+.trace-btn:hover{background:var(--ink);color:var(--paper);border-color:var(--ink);}
+
+/* ── RECORDER ── */
+.recorder-box{border:2px solid var(--paper-dark);padding:24px;margin-top:20px;background:var(--paper-mid);}
+.recorder-title{font-family:'Playfair Display',serif;font-size:16px;font-weight:700;margin-bottom:14px;}
+.recorder-controls{display:flex;gap:10px;align-items:center;flex-wrap:wrap;}
+.rec-btn{padding:10px 20px;border:none;font-family:'Source Serif 4',serif;font-size:12px;letter-spacing:2px;text-transform:uppercase;cursor:pointer;transition:all .2s;}
+.rec-btn.record{background:var(--red);color:white;}
+.rec-btn.record.recording{background:#8b0000;}
+.rec-btn.play-rec{background:var(--ink);color:var(--paper);}
+.rec-btn:disabled{opacity:.4;cursor:default;}
+.rec-status{font-size:12px;color:var(--ink-faint);font-style:italic;}
+
+/* ── QUIZ ── */
+.quiz-intro{font-size:14px;color:var(--ink-light);line-height:1.7;margin-bottom:28px;padding:16px 20px;background:var(--paper-mid);border-left:3px solid var(--ink);}
+.quiz-item{border:2px solid var(--paper-dark);margin-bottom:20px;}
+.quiz-item.correct{border-color:#27ae60;}
+.quiz-item.wrong{border-color:var(--red);}
+.quiz-q{padding:20px 22px 16px;background:var(--paper-mid);border-bottom:1px solid var(--paper-dark);}
+.quiz-num{font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--red);margin-bottom:8px;}
+.quiz-question{font-family:'Playfair Display',serif;font-size:17px;font-weight:700;line-height:1.4;}
+.quiz-kr{font-family:'Noto Serif KR',serif;font-size:24px;font-weight:300;margin:10px 0 0;display:inline-block;cursor:pointer;transition:color .2s;}
+.quiz-kr:hover{color:var(--red);}
+.quiz-options{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--paper-dark);}
+.quiz-opt{background:var(--paper);padding:16px 20px;cursor:pointer;font-size:14px;transition:background .15s;display:flex;align-items:center;gap:12px;border:none;width:100%;text-align:left;font-family:'Source Serif 4',serif;color:var(--ink);}
+.quiz-opt:hover:not(:disabled){background:var(--paper-dark);}
+.quiz-opt:disabled{cursor:default;}
+.quiz-opt.selected-correct{background:#eafaf1;}
+.quiz-opt.selected-wrong{background:#fdecea;}
+.quiz-opt.reveal-correct{background:#eafaf1;}
+.opt-letter{width:26px;height:26px;border:1px solid var(--paper-dark);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:600;flex-shrink:0;}
+.quiz-opt.selected-correct .opt-letter{background:#27ae60;color:white;border-color:#27ae60;}
+.quiz-opt.selected-wrong .opt-letter{background:var(--red);color:white;border-color:var(--red);}
+.quiz-opt.reveal-correct .opt-letter{background:#27ae60;color:white;border-color:#27ae60;}
+.quiz-opt-kr{font-family:'Noto Serif KR',serif;font-size:18px;font-weight:300;margin-right:6px;}
+.quiz-feedback{padding:14px 22px;font-size:13px;line-height:1.7;display:none;border-top:1px solid var(--paper-dark);}
+.quiz-item.correct .quiz-feedback{display:block;background:#eafaf1;color:#1a6b3c;}
+.quiz-item.wrong .quiz-feedback{display:block;background:#fdecea;color:#8b1a1a;}
+.score-display{background:var(--ink);color:var(--paper);padding:24px 28px;display:none;align-items:center;gap:24px;margin-top:24px;}
+.score-display.show{display:flex;}
+.score-num{font-family:'Playfair Display',serif;font-size:48px;font-weight:900;color:var(--red);line-height:1;}
+.score-label strong{color:var(--paper);display:block;font-size:18px;margin-bottom:4px;}
+.score-label{font-size:13px;color:#aaa;line-height:1.6;}
+.retry-btn{margin-left:auto;background:none;border:1px solid #555;color:#888;padding:10px 20px;font-family:'Source Serif 4',serif;font-size:12px;letter-spacing:2px;text-transform:uppercase;cursor:pointer;transition:all .2s;}
+.retry-btn:hover{border-color:var(--paper);color:var(--paper);}
+
+/* BOTTOM NAV */
+.bottom-nav{background:var(--ink);padding:24px 5vw;display:flex;align-items:center;justify-content:space-between;position:relative;z-index:1;}
+.bnav-back{text-decoration:none;color:#666;font-size:12px;letter-spacing:2px;text-transform:uppercase;padding:10px 20px;border:1px solid #444;transition:all .2s;}
+.bnav-back:hover{color:var(--paper);border-color:#888;}
+.bnav-center{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#555;}
+.bnav-next{text-decoration:none;background:var(--red);color:white;font-size:12px;letter-spacing:2px;text-transform:uppercase;padding:12px 28px;transition:opacity .2s;}
+.bnav-next:hover{opacity:.85;}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:760px){
+  .pat-overview{grid-template-columns:1fr 1fr;}
+  .nb-row{grid-template-columns:120px 1fr 1fr 1fr;}
+  .pdd-grid{grid-template-columns:1fr;}
+  .vocab-grid{grid-template-columns:1fr 1fr;}
+  .quiz-options{grid-template-columns:1fr;}
+  .dialogue-line{grid-template-columns:44px 1fr;}
+  .dl-play{display:none;}
+}
+@media(max-width:480px){
+  .pat-overview{grid-template-columns:1fr;}
+  .nb-row{grid-template-columns:1fr;}
+  .vocab-grid{grid-template-columns:1fr;}
+}
+</style>
+</head>
+<body>
+
+<nav class="topnav">
+  <a class="back-link" href="index.html">課程首頁</a>
+  <span class="nav-sep">/</span>
+  <span class="nav-day">Day 13</span>
+  <span class="nav-title">— 意願與計畫</span>
+  <div class="nav-right">
+    <div class="voice-switcher">
+      <button class="voice-btn active" id="btnFemale" onclick="setGender('female')">女聲</button>
+      <button class="voice-btn" id="btnMale" onclick="setGender('male')">男聲</button>
+      <span class="voice-status" id="voiceStatus">載入中...</span>
+    </div>
+    <a class="nav-btn" href="day12.html">Day 12</a>
+    <a class="nav-btn" href="day14.html">Day 14</a>
+  </div>
+</nav>
+
+<header class="day-header">
+  <div class="header-inner">
+    <div class="day-label">Day 13 · Grammar · TOPIK I Preparation</div>
+    <h1 class="day-h1">意願<em>與計畫</em></h1>
+    <div class="day-kr-title">-고 싶다 · -려고 하다 · -(으)ㄹ 것이다 · -아야/어야 하다</div>
+    <div class="day-meta">
+      <span class="meta-pill accent">詞彙 30 個</span>
+      <span class="meta-pill">聽</span><span class="meta-pill">說</span>
+      <span class="meta-pill">讀</span><span class="meta-pill">寫</span>
+      <span class="meta-pill accent">4大意願句型</span>
+    </div>
+  </div>
+</header>
+<div class="progress-bar"><div class="progress-fill" id="progressFill" style="width:65%"></div></div>
+
+<main class="page-body">
+
+<!-- ══════════════════════════════
+     MODULE 1 · 聽
+════════════════════════════════ -->
+<section class="module">
+  <div class="module-head">
+    <span class="module-num">01</span>
+    <span class="module-title">聽 — 四大意願與計畫句型</span>
+    <span class="module-sub">願望·意圖·推測·義務，表達未來的四種語氣</span>
+  </div>
+
+  <p style="font-size:14px;color:var(--ink-light);line-height:1.8;margin-bottom:28px;padding-left:16px;border-left:3px solid var(--red)">
+    表達「想做/要做/會做/必須做」是日常韓語最核心的表達需求。TOPIK I 最常考的四個句型：
+    願望<strong style="color:#1a4a7a">-고 싶다</strong>（想要）、意圖<strong style="color:#3a5a1a">-려고 하다</strong>（打算）、
+    推測/未來<strong style="color:#5a3a10">-(으)ㄹ 것이다</strong>（將會/應該）、義務<strong style="color:#3a1a5a">-아야/어야 하다</strong>（必須）。
+    四者語氣強弱不同，選對句型才能表達準確的意圖。
+  </p>
+
+  <!-- 4句型概覽 -->
+  <div class="pat-overview">
+    <div class="po-col want">
+      <div class="po-tag">願望 · Desire</div>
+      <span class="po-pattern" onclick="speak('가고 싶어요')">-고 싶다</span>
+      <div class="po-func">想要（願望）</div>
+      <div class="po-rule">語幹 + <strong>고 싶다</strong><br>主語限定：主語自己的願望<br>他人用 -고 싶어하다</div>
+      <span class="po-ex" onclick="speak('한국에 가고 싶어요')">한국에 가고 싶어요</span>
+      <div class="po-zh">想去韓國</div>
+    </div>
+    <div class="po-col plan">
+      <div class="po-tag">意圖 · Intention</div>
+      <span class="po-pattern" onclick="speak('한국에 가려고 해요')">-려고 하다</span>
+      <div class="po-func">打算（具體計畫）</div>
+      <div class="po-rule">語幹 + <strong>려고 하다</strong><br>母音結尾語幹 → 려고<br>子音結尾語幹 → 으려고</div>
+      <span class="po-ex" onclick="speak('한국에 가려고 해요')">한국에 가려고 해요</span>
+      <div class="po-zh">打算去韓國</div>
+    </div>
+    <div class="po-col fut">
+      <div class="po-tag">推測/未來 · Future</div>
+      <span class="po-pattern" onclick="speak('한국에 갈 거예요')">-(으)ㄹ 거예요</span>
+      <div class="po-func">將會/推測</div>
+      <div class="po-rule">語幹 + <strong>(으)ㄹ 거예요</strong><br>母音/ㄹ結尾 → ㄹ 거예요<br>子音結尾 → 을 거예요</div>
+      <span class="po-ex" onclick="speak('한국에 갈 거예요')">한국에 갈 거예요</span>
+      <div class="po-zh">會去韓國（預定/推測）</div>
+    </div>
+    <div class="po-col must">
+      <div class="po-tag">義務 · Obligation</div>
+      <span class="po-pattern" onclick="speak('공부해야 해요')">-아야/어야 하다</span>
+      <div class="po-func">必須（義務）</div>
+      <div class="po-rule">陽性語幹 + <strong>아야 하다</strong><br>其他語幹 + <strong>어야 하다</strong><br>하다語幹 → <strong>해야 하다</strong></div>
+      <span class="po-ex" onclick="speak('공부해야 해요')">공부해야 해요</span>
+      <div class="po-zh">必須學習</div>
+    </div>
+  </div>
+
+  <!-- 深度解說 -고 싶다 -->
+  <div class="pdd" id="pdd-want">
+    <div class="pdd-head want-h" onclick="togglePDD('want')">
+      <span class="pdd-badge">-고 싶다</span>
+      <span class="pdd-title">表達個人願望 — 想要做某事</span>
+      <span class="pdd-toggle">▼</span>
+    </div>
+    <div class="pdd-body" id="pdd-body-want">
+      <div class="pdd-formula">
+        <strong>動詞語幹 + 고 싶다</strong>（싶어요 / 싶었어요 / 싶지 않아요）<br>
+        가다 → 가<strong>고 싶어요</strong>（想去）　｜　먹다 → 먹<strong>고 싶어요</strong>（想吃）<br>
+        <span style="color:var(--ink-faint);font-size:12px">他人願望：友達가 가<strong>고 싶어해요</strong>（朋友想去）— 第三人稱須用 -고 싶어하다</span>
+      </div>
+      <div class="pdd-grid">
+        <div class="pdd-ex" onclick="speak('한국 음식을 먹고 싶어요.')">
+          <span class="pdd-kr">한국 음식을 먹<span class="pdd-hl">고 싶어요</span>.</span>
+          <div class="pdd-rom">han-guk eum-si-geul meok-go si-peo-yo.</div>
+          <div class="pdd-zh">想吃韓國食物。</div>
+        </div>
+        <div class="pdd-ex" onclick="speak('새 휴대폰을 사고 싶어요.')">
+          <span class="pdd-kr">새 휴대폰을 사<span class="pdd-hl">고 싶어요</span>.</span>
+          <div class="pdd-rom">sae hyu-dae-po-neul sa-go si-peo-yo.</div>
+          <div class="pdd-zh">想買新手機。</div>
+        </div>
+        <div class="pdd-ex" onclick="speak('더 자고 싶었어요.')">
+          <span class="pdd-kr">더 자<span class="pdd-hl">고 싶었어요</span>.</span>
+          <div class="pdd-rom">deo ja-go si-peo-sseo-yo.</div>
+          <div class="pdd-zh">（以前）想多睡一點。（過去願望）</div>
+        </div>
+        <div class="pdd-ex" onclick="speak('집에 가고 싶지 않아요.')">
+          <span class="pdd-kr">집에 가<span class="pdd-hl">고 싶지 않아요</span>.</span>
+          <div class="pdd-rom">ji-be ga-go sip-ji a-na-yo.</div>
+          <div class="pdd-zh">不想回家。（否定願望）</div>
+        </div>
+      </div>
+      <div class="pdd-note"><strong>-고 싶다 常用疑問：</strong>뭐 먹고 싶어요?（想吃什麼？）、어디 가고 싶어요?（想去哪裡？）是日常口語最高頻問句，一定要記熟！</div>
+    </div>
+  </div>
+
+  <!-- 深度解說 -려고 하다 -->
+  <div class="pdd" id="pdd-plan">
+    <div class="pdd-head plan-h" onclick="togglePDD('plan')">
+      <span class="pdd-badge">-려고 하다</span>
+      <span class="pdd-title">表達具體計畫 — 打算做某事</span>
+      <span class="pdd-toggle">▼</span>
+    </div>
+    <div class="pdd-body" id="pdd-body-plan">
+      <div class="pdd-formula">
+        母音/ㄹ語幹 + <strong>려고 하다</strong>　｜　子音語幹（除ㄹ） + <strong>으려고 하다</strong><br>
+        가다 → 가<strong>려고 해요</strong>　｜　먹다 → 먹<strong>으려고 해요</strong>　｜　만들다 → 만들<strong>려고 해요</strong><br>
+        <span style="color:var(--ink-faint);font-size:12px">-려고 하다 比 -고 싶다 更具體，側重「正在準備/計畫中」的行動意圖</span>
+      </div>
+      <div class="pdd-grid">
+        <div class="pdd-ex" onclick="speak('내년에 한국에 가려고 해요.')">
+          <span class="pdd-kr">내년에 한국에 가<span class="pdd-hl">려고 해요</span>.</span>
+          <div class="pdd-rom">nae-nyeo-ne han-gu-ge ga-ryeo-go hae-yo.</div>
+          <div class="pdd-zh">打算明年去韓國。</div>
+        </div>
+        <div class="pdd-ex" onclick="speak('저녁에 운동하려고 해요.')">
+          <span class="pdd-kr">저녁에 운동하<span class="pdd-hl">려고 해요</span>.</span>
+          <div class="pdd-rom">jeo-nyeo-ge un-dong-ha-ryeo-go hae-yo.</div>
+          <div class="pdd-zh">打算晚上運動。</div>
+        </div>
+        <div class="pdd-ex" onclick="speak('밥을 먹으려고 식당에 갔어요.')">
+          <span class="pdd-kr">밥을 먹<span class="pdd-hl">으려고</span> 식당에 갔어요.</span>
+          <div class="pdd-rom">ba-beul meo-geu-ryeo-go sik-dang-e ga-sseo-yo.</div>
+          <div class="pdd-zh">為了吃飯，去了餐廳。（目的用法）</div>
+        </div>
+        <div class="pdd-ex" onclick="speak('한국어를 배우려고 학원에 다녀요.')">
+          <span class="pdd-kr">한국어를 배우<span class="pdd-hl">려고</span> 학원에 다녀요.</span>
+          <div class="pdd-rom">han-gu-geo-reul bae-u-ryeo-go ha-gwo-ne da-nyeo-yo.</div>
+          <div class="pdd-zh">為了學韓語，去補習班。（目的）</div>
+        </div>
+      </div>
+      <div class="pdd-note"><strong>-려고（하다 省略）</strong>後接行動時，하다 可省略，直接表目的：운동하려고 나갔어요（為了運動出去了）。此用法 TOPIK 常考！</div>
+    </div>
+  </div>
+
+  <!-- 深度解說 -(으)ㄹ 거예요 -->
+  <div class="pdd" id="pdd-fut">
+    <div class="pdd-head fut-h" onclick="togglePDD('fut')">
+      <span class="pdd-badge">-(으)ㄹ 거예요</span>
+      <span class="pdd-title">未來/推測 — 將會、應該會</span>
+      <span class="pdd-toggle">▼</span>
+    </div>
+    <div class="pdd-body" id="pdd-body-fut">
+      <div class="pdd-formula">
+        母音/ㄹ語幹 + <strong>ㄹ 거예요</strong>　｜　子音語幹（除ㄹ） + <strong>을 거예요</strong><br>
+        가다 → 가<strong>ㄹ 거예요</strong>（갈 거예요）　｜　먹다 → 먹<strong>을 거예요</strong>　｜　살다 → 살<strong>ㄹ 거예요</strong>（살 거예요）<br>
+        <span style="color:var(--ink-faint);font-size:12px">書面形：-(으)ㄹ 것이다　口語形：-(으)ㄹ 거예요 / -(으)ㄹ게요（承諾）</span>
+      </div>
+      <div class="pdd-grid">
+        <div class="pdd-ex" onclick="speak('내일 비가 올 거예요.')">
+          <span class="pdd-kr">내일 비가 올 <span class="pdd-hl">거예요</span>.</span>
+          <div class="pdd-rom">nae-il bi-ga ol geo-ye-yo.</div>
+          <div class="pdd-zh">明天應該會下雨。（推測）</div>
+        </div>
+        <div class="pdd-ex" onclick="speak('저는 내년에 졸업할 거예요.')">
+          <span class="pdd-kr">저는 내년에 졸업<span class="pdd-hl">할 거예요</span>.</span>
+          <div class="pdd-rom">jeo-neun nae-nyeo-ne jo-reo-pal geo-ye-yo.</div>
+          <div class="pdd-zh">我明年將會畢業。（計畫）</div>
+        </div>
+        <div class="pdd-ex" onclick="speak('이 식당은 맛있을 거예요.')">
+          <span class="pdd-kr">이 식당은 맛있<span class="pdd-hl">을 거예요</span>.</span>
+          <div class="pdd-rom">i sik-dang-eun ma-si-sseul geo-ye-yo.</div>
+          <div class="pdd-zh">這家餐廳應該很好吃。（推測）</div>
+        </div>
+        <div class="pdd-ex" onclick="speak('제가 도와줄게요.')">
+          <span class="pdd-kr">제가 도와줄<span class="pdd-hl">게요</span>.</span>
+          <div class="pdd-rom">je-ga do-wa-jul-ge-yo.</div>
+          <div class="pdd-zh">我來幫你吧。（承諾/意圖）</div>
+        </div>
+      </div>
+      <div class="pdd-note"><strong>-(으)ㄹ게요 vs -(으)ㄹ 거예요：</strong>-(으)ㄹ게요 帶有「向對方承諾」的語感（我會做～）；-(으)ㄹ 거예요 較中性，表預測或計畫（應該會～）。兩者都是 TOPIK 常考句型。</div>
+    </div>
+  </div>
+
+  <!-- 深度解說 -아야/어야 하다 -->
+  <div class="pdd" id="pdd-must">
+    <div class="pdd-head must-h" onclick="togglePDD('must')">
+      <span class="pdd-badge">-아야/어야 하다</span>
+      <span class="pdd-title">義務/必要 — 必須、應該要</span>
+      <span class="pdd-toggle">▼</span>
+    </div>
+    <div class="pdd-body" id="pdd-body-must">
+      <div class="pdd-formula">
+        陽性母音語幹 + <strong>아야 하다</strong>　｜　其他語幹 + <strong>어야 하다</strong>　｜　하다語幹 → <strong>해야 하다</strong><br>
+        가다 → 가<strong>야 해요</strong>　｜　먹다 → 먹<strong>어야 해요</strong>　｜　공부하다 → 공부<strong>해야 해요</strong><br>
+        <span style="color:var(--ink-faint);font-size:12px">口語縮短：아야→야 / 어야→여야 / 해야→해야（가야 해요 = 가야 해요）</span>
+      </div>
+      <div class="pdd-grid">
+        <div class="pdd-ex" onclick="speak('지금 가야 해요.')">
+          <span class="pdd-kr">지금 가<span class="pdd-hl">야 해요</span>.</span>
+          <div class="pdd-rom">ji-geum ga-ya hae-yo.</div>
+          <div class="pdd-zh">現在必須走了。</div>
+        </div>
+        <div class="pdd-ex" onclick="speak('야채를 먹어야 해요.')">
+          <span class="pdd-kr">야채를 먹<span class="pdd-hl">어야 해요</span>.</span>
+          <div class="pdd-rom">ya-chae-reul meo-geo-ya hae-yo.</div>
+          <div class="pdd-zh">必須吃蔬菜。</div>
+        </div>
+        <div class="pdd-ex" onclick="speak('내일까지 숙제를 해야 해요.')">
+          <span class="pdd-kr">내일까지 숙제를 해<span class="pdd-hl">야 해요</span>.</span>
+          <div class="pdd-rom">nae-il-kka-ji suk-je-reul hae-ya hae-yo.</div>
+          <div class="pdd-zh">必須在明天之前做作業。</div>
+        </div>
+        <div class="pdd-ex" onclick="speak('빨리 일어나야 해요.')">
+          <span class="pdd-kr">빨리 일어나<span class="pdd-hl">야 해요</span>.</span>
+          <div class="pdd-rom">ppal-li i-reo-na-ya hae-yo.</div>
+          <div class="pdd-zh">必須快點起床。</div>
+        </div>
+      </div>
+      <div class="pdd-note"><strong>-아야/어야 되다 vs 하다：</strong>두 형태는 거의 같은 의미로 쓰여요。口語中 -야 돼요（가야 돼요）更常見，書面或正式場合用 -야 해요。TOPIK 兩種都接受。</div>
+    </div>
+  </div>
+
+  <!-- 語氣強度對比表 -->
+  <div class="nuance-box">
+    <div class="nb-head">同一情境的四種表達 — 語氣強度對比 <span>TOPIK 判斷語意必備</span></div>
+    <div class="nb-rows">
+      <div class="nb-row header-row">
+        <div class="nb-cell header-row">情境</div>
+        <div class="nb-cell header-row" style="color:#1a4a7a">-고 싶다<br>願望</div>
+        <div class="nb-cell header-row" style="color:#3a5a1a">-려고 하다<br>意圖</div>
+        <div class="nb-cell header-row" style="color:#5a3a10">-(으)ㄹ 거예요<br>預測/計畫</div>
+      </div>
+      <div class="nb-row">
+        <div class="nb-cell nb-situation">旅行計畫</div>
+        <div class="nb-cell">
+          <span class="nb-kr" onclick="speak('제주도에 가고 싶어요')">제주도에 가고 싶어요</span>
+          <div class="nb-sub">想去濟州島（願望）</div>
+        </div>
+        <div class="nb-cell">
+          <span class="nb-kr" onclick="speak('제주도에 가려고 해요')">제주도에 가려고 해요</span>
+          <div class="nb-sub">打算去濟州島（計畫中）</div>
+        </div>
+        <div class="nb-cell">
+          <span class="nb-kr" onclick="speak('제주도에 갈 거예요')">제주도에 갈 거예요</span>
+          <div class="nb-sub">將會去濟州島（確定計畫）</div>
+        </div>
+      </div>
+      <div class="nb-row">
+        <div class="nb-cell nb-situation">飲食選擇</div>
+        <div class="nb-cell">
+          <span class="nb-kr" onclick="speak('비빔밥을 먹고 싶어요')">비빔밥을 먹고 싶어요</span>
+          <div class="nb-sub">想吃拌飯（願望）</div>
+        </div>
+        <div class="nb-cell">
+          <span class="nb-kr" onclick="speak('비빔밥을 먹으려고 해요')">비빔밥을 먹으려고 해요</span>
+          <div class="nb-sub">打算吃拌飯（點菜意圖）</div>
+        </div>
+        <div class="nb-cell">
+          <span class="nb-kr" onclick="speak('비빔밥을 먹을 거예요')">비빔밥을 먹을 거예요</span>
+          <div class="nb-sub">會吃拌飯（決定）</div>
+        </div>
+      </div>
+      <div class="nb-row">
+        <div class="nb-cell nb-situation">學習語言</div>
+        <div class="nb-cell">
+          <span class="nb-kr" onclick="speak('한국어를 배우고 싶어요')">한국어를 배우고 싶어요</span>
+          <div class="nb-sub">想學韓語（願望）</div>
+        </div>
+        <div class="nb-cell">
+          <span class="nb-kr" onclick="speak('한국어를 배우려고 해요')">한국어를 배우려고 해요</span>
+          <div class="nb-sub">打算學韓語（進行準備）</div>
+        </div>
+        <div class="nb-cell">
+          <span class="nb-kr" onclick="speak('한국어를 배울 거예요')">한국어를 배울 거예요</span>
+          <div class="nb-sub">將會學韓語（確定）</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════
+     MODULE 2 · 說
+════════════════════════════════ -->
+<section class="module">
+  <div class="module-head">
+    <span class="module-num">02</span>
+    <span class="module-title">說 — 計畫對話與意願句型練習</span>
+    <span class="module-sub">新年計畫討論 + 意願句型生成器</span>
+  </div>
+
+  <div class="dialogue-box">
+    <div class="dialogue-header">
+      <span class="dh-label">情境</span>
+      <span class="dh-desc">年末聚餐，討論新年計畫和願望</span>
+    </div>
+    <div class="dialogue-body">
+      <div class="dialogue-line">
+        <div class="dl-speaker"><div class="sp-dot a">A</div>지호</div>
+        <div class="dl-content">
+          <span class="dl-pat-tag t-want">-고 싶다</span>
+          <div class="dl-kr" onclick="speak('내년에는 뭘 하고 싶어요?')">내년에는 뭘 하<span class="dl-hl-want">고 싶어요</span>?</div>
+          <div class="dl-rom">nae-nyeo-ne-neun mwol ha-go si-peo-yo?</div>
+          <div class="dl-zh">明年想做什麼？</div>
+        </div>
+        <div class="dl-play"><button class="speak-btn" onclick="speak('내년에는 뭘 하고 싶어요?')">播放</button></div>
+      </div>
+      <div class="dialogue-line">
+        <div class="dl-speaker"><div class="sp-dot b">B</div>나나</div>
+        <div class="dl-content">
+          <span class="dl-pat-tag t-plan">-려고 하다</span>
+          <div class="dl-kr" onclick="speak('한국어 능력시험에 합격하려고 해요. 그래서 매일 공부하려고 해요.')">한국어 능력시험에 합격하<span class="dl-hl-plan">려고 해요</span>. 그래서 매일 공부하<span class="dl-hl-plan">려고 해요</span>.</div>
+          <div class="dl-rom">han-gu-geo neung-nyeok-si-heo-me hap-gyeo-ka-ryeo-go hae-yo. geu-rae-seo mae-il gong-bu-ha-ryeo-go hae-yo.</div>
+          <div class="dl-zh">打算通過韓語能力考試。所以打算每天學習。</div>
+        </div>
+        <div class="dl-play"><button class="speak-btn" onclick="speak('한국어 능력시험에 합격하려고 해요. 그래서 매일 공부하려고 해요.')">播放</button></div>
+      </div>
+      <div class="dialogue-line">
+        <div class="dl-speaker"><div class="sp-dot a">A</div>지호</div>
+        <div class="dl-content">
+          <span class="dl-pat-tag t-must">-아야 하다</span>
+          <div class="dl-kr" onclick="speak('와, 대단해요! TOPIK은 어렵지 않아요? 열심히 해야 할 것 같아요.')">와, 대단해요! TOPIK은 어렵지 않아요? 열심히 <span class="dl-hl-must">해야 할 것</span> 같아요.</div>
+          <div class="dl-rom">wa, dae-da-nae-yo! TOPIK-eun eo-ryeop-ji a-na-yo? yeol-sim-hi hae-ya hal geot ga-ta-yo.</div>
+          <div class="dl-zh">哇，好厲害！TOPIK 不難嗎？感覺必須努力學習呢。</div>
+        </div>
+        <div class="dl-play"><button class="speak-btn" onclick="speak('와, 대단해요! TOPIK은 어렵지 않아요? 열심히 해야 할 것 같아요.')">播放</button></div>
+      </div>
+      <div class="dialogue-line">
+        <div class="dl-speaker"><div class="sp-dot b">B</div>나나</div>
+        <div class="dl-content">
+          <span class="dl-pat-tag t-must">-어야 하다</span>
+          <div class="dl-kr" onclick="speak('네, 매일 단어를 외워야 하고 듣기 연습도 해야 해요. 쉽지 않아요.')">네, 매일 단어를 외워<span class="dl-hl-must">야 하고</span> 듣기 연습도 해<span class="dl-hl-must">야 해요</span>. 쉽지 않아요.</div>
+          <div class="dl-rom">ne, mae-il da-neo-reul oe-wo-ya ha-go deut-gi yeon-seu-bo-do hae-ya hae-yo. swip-ji a-na-yo.</div>
+          <div class="dl-zh">是的，必須每天背單字，也必須練習聽力。不容易的。</div>
+        </div>
+        <div class="dl-play"><button class="speak-btn" onclick="speak('네, 매일 단어를 외워야 하고 듣기 연습도 해야 해요. 쉽지 않아요.')">播放</button></div>
+      </div>
+      <div class="dialogue-line">
+        <div class="dl-speaker"><div class="sp-dot a">A</div>지호</div>
+        <div class="dl-content">
+          <span class="dl-pat-tag t-fut">-(으)ㄹ 거예요</span>
+          <div class="dl-kr" onclick="speak('나나 씨는 분명히 합격할 거예요! 저도 내년에는 운동을 시작할 거예요.')">나나 씨는 분명히 합격<span class="dl-hl-fut">할 거예요</span>! 저도 내년에는 운동을 시작<span class="dl-hl-fut">할 거예요</span>.</div>
+          <div class="dl-rom">na-na ssi-neun bun-myeong-hi hap-gyeo-kal geo-ye-yo! jeo-do nae-nyeo-ne-neun un-dong-eul si-jak-al geo-ye-yo.</div>
+          <div class="dl-zh">娜娜一定會通過的！我明年也將會開始運動。</div>
+        </div>
+        <div class="dl-play"><button class="speak-btn" onclick="speak('나나 씨는 분명히 합격할 거예요! 저도 내년에는 운동을 시작할 거예요.')">播放</button></div>
+      </div>
+      <div class="dialogue-line">
+        <div class="dl-speaker"><div class="sp-dot b">B</div>나나</div>
+        <div class="dl-content">
+          <span class="dl-pat-tag t-want">-고 싶다</span>
+          <div class="dl-kr" onclick="speak('좋아요! 저도 운동하고 싶어요. 같이 하고 싶어요!')">좋아요! 저도 운동하<span class="dl-hl-want">고 싶어요</span>. 같이 하<span class="dl-hl-want">고 싶어요</span>!</div>
+          <div class="dl-rom">jo-a-yo! jeo-do un-dong-ha-go si-peo-yo. ga-chi ha-go si-peo-yo!</div>
+          <div class="dl-zh">好！我也想運動。想一起做！</div>
+        </div>
+        <div class="dl-play"><button class="speak-btn" onclick="speak('좋아요! 저도 운동하고 싶어요. 같이 하고 싶어요!')">播放</button></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 意願句型生成器 -->
+  <div class="ib-box">
+    <div class="ib-head">
+      <div>意願句型生成器 — 選擇句型，組合完整句子</div>
+      <span id="ib-count">1 / 12</span>
+    </div>
+    <div class="ib-body">
+      <div class="ib-cue" id="ib-cue">中文提示：想去首爾</div>
+      <div class="ib-stem" id="ib-stem" onclick="speakIbStem()">서울에 가다</div>
+      <div class="ib-stem-sub" id="ib-stem-sub">動詞原形（點擊朗讀）</div>
+      <div class="ib-pat-sel">
+        <button class="ib-pat-btn" id="ib-btn-want" onclick="selectPat('want')">-고 싶다</button>
+        <button class="ib-pat-btn" id="ib-btn-plan" onclick="selectPat('plan')">-려고 하다</button>
+        <button class="ib-pat-btn" id="ib-btn-fut"  onclick="selectPat('fut')">-(으)ㄹ 거예요</button>
+        <button class="ib-pat-btn" id="ib-btn-must" onclick="selectPat('must')">-아야/어야 하다</button>
+      </div>
+      <div class="ib-result" id="ib-result" onclick="speakIbResult()"></div>
+      <div class="ib-result-sub" id="ib-result-sub"></div>
+      <div class="ib-result-zh" id="ib-result-zh"></div>
+      <div class="ib-nav">
+        <button class="ib-btn" onclick="showIbResult()">顯示結果</button>
+        <button class="ib-btn" onclick="nextIb()">下一題</button>
+        <button class="ib-btn" onclick="speakIbResult()">朗讀</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="recorder-box">
+    <div class="recorder-title">意願與計畫句型跟讀練習</div>
+    <p style="font-size:13px;color:var(--ink-light);margin-bottom:16px;line-height:1.7">播放示範後跟讀，注意各句型語調：-고 싶어요（平穩上揚）、-려고 해요（強調意圖）、-ㄹ 거예요（確定語感）。</p>
+    <div class="recorder-controls">
+      <button class="rec-btn record" id="recBtn" onclick="toggleRecord()">開始錄音</button>
+      <button class="rec-btn play-rec" id="playRecBtn" onclick="playRecording()" disabled>播放錄音</button>
+      <button class="speak-btn" onclick="speak('한국에 가고 싶어요. 내년에 가려고 해요. 꼭 갈 거예요. 매일 공부해야 해요.')">播放示範</button>
+      <span class="rec-status" id="recStatus">尚未錄音</span>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════
+     MODULE 3 · 讀
+════════════════════════════════ -->
+<section class="module">
+  <div class="module-head">
+    <span class="module-num">03</span>
+    <span class="module-title">讀 — 意願計畫詞彙 30 個</span>
+    <span class="module-sub">四大句型的固定搭配與高頻動詞組合</span>
+  </div>
+
+  <p class="vocab-intro">
+    以下 30 個詞彙涵蓋四大意願句型的常見動詞搭配，以及日常對話中表達意圖的高頻短語。TOPIK I 考試中，能快速識別句型標誌詞（싶다/려고/거예요/해야）對閱讀理解幫助極大。
+  </p>
+
+  <div class="vocab-grid">
+    <div class="vocab-item" onclick="speak('가고 싶어요')">
+      <span class="vi-kr">가고 싶어요</span><div class="vi-zh">想去</div>
+      <div class="vi-rom">ga-go si-peo-yo</div><div class="vi-pat p-want">-고 싶다</div>
+    </div>
+    <div class="vocab-item" onclick="speak('먹고 싶어요')">
+      <span class="vi-kr">먹고 싶어요</span><div class="vi-zh">想吃</div>
+      <div class="vi-rom">meok-go si-peo-yo</div><div class="vi-pat p-want">-고 싶다</div>
+    </div>
+    <div class="vocab-item" onclick="speak('자고 싶어요')">
+      <span class="vi-kr">자고 싶어요</span><div class="vi-zh">想睡</div>
+      <div class="vi-rom">ja-go si-peo-yo</div><div class="vi-pat p-want">-고 싶다</div>
+    </div>
+    <div class="vocab-item" onclick="speak('쉬고 싶어요')">
+      <span class="vi-kr">쉬고 싶어요</span><div class="vi-zh">想休息</div>
+      <div class="vi-rom">swi-go si-peo-yo</div><div class="vi-pat p-want">-고 싶다</div>
+    </div>
+    <div class="vocab-item" onclick="speak('만나고 싶어요')">
+      <span class="vi-kr">만나고 싶어요</span><div class="vi-zh">想見面</div>
+      <div class="vi-rom">man-na-go si-peo-yo</div><div class="vi-pat p-want">-고 싶다</div>
+    </div>
+    <div class="vocab-item" onclick="speak('배우고 싶어요')">
+      <span class="vi-kr">배우고 싶어요</span><div class="vi-zh">想學習</div>
+      <div class="vi-rom">bae-u-go si-peo-yo</div><div class="vi-pat p-want">-고 싶다</div>
+    </div>
+    <div class="vocab-item" onclick="speak('사고 싶어요')">
+      <span class="vi-kr">사고 싶어요</span><div class="vi-zh">想買</div>
+      <div class="vi-rom">sa-go si-peo-yo</div><div class="vi-pat p-want">-고 싶다</div>
+    </div>
+    <div class="vocab-item" onclick="speak('여행하고 싶어요')">
+      <span class="vi-kr">여행하고 싶어요</span><div class="vi-zh">想旅行</div>
+      <div class="vi-rom">yeo-haeng-ha-go si-peo-yo</div><div class="vi-pat p-want">-고 싶다</div>
+    </div>
+    <div class="vocab-item" onclick="speak('가려고 해요')">
+      <span class="vi-kr">가려고 해요</span><div class="vi-zh">打算去</div>
+      <div class="vi-rom">ga-ryeo-go hae-yo</div><div class="vi-pat p-plan">-려고 하다</div>
+    </div>
+    <div class="vocab-item" onclick="speak('먹으려고 해요')">
+      <span class="vi-kr">먹으려고 해요</span><div class="vi-zh">打算吃</div>
+      <div class="vi-rom">meo-geu-ryeo-go hae-yo</div><div class="vi-pat p-plan">-(으)려고 하다</div>
+    </div>
+    <div class="vocab-item" onclick="speak('배우려고 해요')">
+      <span class="vi-kr">배우려고 해요</span><div class="vi-zh">打算學</div>
+      <div class="vi-rom">bae-u-ryeo-go hae-yo</div><div class="vi-pat p-plan">-려고 하다</div>
+    </div>
+    <div class="vocab-item" onclick="speak('이사하려고 해요')">
+      <span class="vi-kr">이사하려고 해요</span><div class="vi-zh">打算搬家</div>
+      <div class="vi-rom">i-sa-ha-ryeo-go hae-yo</div><div class="vi-pat p-plan">-려고 하다</div>
+    </div>
+    <div class="vocab-item" onclick="speak('운동하려고 일찍 나왔어요')">
+      <span class="vi-kr">운동하려고</span><div class="vi-zh">為了運動（目的）</div>
+      <div class="vi-rom">un-dong-ha-ryeo-go</div><div class="vi-pat p-plan">-려고（目的）</div>
+    </div>
+    <div class="vocab-item" onclick="speak('배우려고 왔어요')">
+      <span class="vi-kr">배우려고 왔어요</span><div class="vi-zh">為了學習而來</div>
+      <div class="vi-rom">bae-u-ryeo-go wa-sseo-yo</div><div class="vi-pat p-plan">-려고（目的）</div>
+    </div>
+    <div class="vocab-item" onclick="speak('갈 거예요')">
+      <span class="vi-kr">갈 거예요</span><div class="vi-zh">會去（計畫）</div>
+      <div class="vi-rom">gal geo-ye-yo</div><div class="vi-pat p-fut">-(으)ㄹ 거예요</div>
+    </div>
+    <div class="vocab-item" onclick="speak('먹을 거예요')">
+      <span class="vi-kr">먹을 거예요</span><div class="vi-zh">會吃（計畫）</div>
+      <div class="vi-rom">meo-geul geo-ye-yo</div><div class="vi-pat p-fut">-(으)ㄹ 거예요</div>
+    </div>
+    <div class="vocab-item" onclick="speak('맛있을 거예요')">
+      <span class="vi-kr">맛있을 거예요</span><div class="vi-zh">應該很好吃（推測）</div>
+      <div class="vi-rom">ma-si-sseul geo-ye-yo</div><div class="vi-pat p-fut">-(으)ㄹ 거예요 推測</div>
+    </div>
+    <div class="vocab-item" onclick="speak('비쌀 거예요')">
+      <span class="vi-kr">비쌀 거예요</span><div class="vi-zh">應該很貴（推測）</div>
+      <div class="vi-rom">bi-ssal geo-ye-yo</div><div class="vi-pat p-fut">-(으)ㄹ 거예요 推測</div>
+    </div>
+    <div class="vocab-item" onclick="speak('도와줄게요')">
+      <span class="vi-kr">도와줄게요</span><div class="vi-zh">我來幫你（承諾）</div>
+      <div class="vi-rom">do-wa-jul-ge-yo</div><div class="vi-pat p-fut">-(으)ㄹ게요 承諾</div>
+    </div>
+    <div class="vocab-item" onclick="speak('전화할게요')">
+      <span class="vi-kr">전화할게요</span><div class="vi-zh">我來打電話（承諾）</div>
+      <div class="vi-rom">jeon-hwa-hal-ge-yo</div><div class="vi-pat p-fut">-(으)ㄹ게요 承諾</div>
+    </div>
+    <div class="vocab-item" onclick="speak('가야 해요')">
+      <span class="vi-kr">가야 해요</span><div class="vi-zh">必須去</div>
+      <div class="vi-rom">ga-ya hae-yo</div><div class="vi-pat p-must">-아야 하다</div>
+    </div>
+    <div class="vocab-item" onclick="speak('공부해야 해요')">
+      <span class="vi-kr">공부해야 해요</span><div class="vi-zh">必須學習</div>
+      <div class="vi-rom">gong-bu-hae-ya hae-yo</div><div class="vi-pat p-must">-해야 하다</div>
+    </div>
+    <div class="vocab-item" onclick="speak('먹어야 해요')">
+      <span class="vi-kr">먹어야 해요</span><div class="vi-zh">必須吃</div>
+      <div class="vi-rom">meo-geo-ya hae-yo</div><div class="vi-pat p-must">-어야 하다</div>
+    </div>
+    <div class="vocab-item" onclick="speak('자야 해요')">
+      <span class="vi-kr">자야 해요</span><div class="vi-zh">必須睡</div>
+      <div class="vi-rom">ja-ya hae-yo</div><div class="vi-pat p-must">-아야 하다</div>
+    </div>
+    <div class="vocab-item" onclick="speak('일찍 일어나야 해요')">
+      <span class="vi-kr">일찍 일어나야 해요</span><div class="vi-zh">必須早起</div>
+      <div class="vi-rom">il-jjik i-reo-na-ya hae-yo</div><div class="vi-pat p-must">-아야 하다</div>
+    </div>
+    <div class="vocab-item" onclick="speak('운동해야 돼요')">
+      <span class="vi-kr">운동해야 돼요</span><div class="vi-zh">必須運動（口語）</div>
+      <div class="vi-rom">un-dong-hae-ya dwae-yo</div><div class="vi-pat p-must">-야 되다 口語</div>
+    </div>
+    <div class="vocab-item" onclick="speak('가고 싶지 않아요')">
+      <span class="vi-kr">가고 싶지 않아요</span><div class="vi-zh">不想去</div>
+      <div class="vi-rom">ga-go sip-ji a-na-yo</div><div class="vi-pat p-want">-고 싶다 否定</div>
+    </div>
+    <div class="vocab-item" onclick="speak('안 가도 돼요')">
+      <span class="vi-kr">안 가도 돼요</span><div class="vi-zh">不必去（許可）</div>
+      <div class="vi-rom">an ga-do dwae-yo</div><div class="vi-pat p-must">-도 되다 許可</div>
+    </div>
+    <div class="vocab-item" onclick="speak('하려고 했어요')">
+      <span class="vi-kr">하려고 했어요</span><div class="vi-zh">本來打算做（未能實現）</div>
+      <div class="vi-rom">ha-ryeo-go hae-sseo-yo</div><div class="vi-pat p-plan">-려고 했다 過去意圖</div>
+    </div>
+    <div class="vocab-item" onclick="speak('갈 것 같아요')">
+      <span class="vi-kr">갈 것 같아요</span><div class="vi-zh">好像會去（弱推測）</div>
+      <div class="vi-rom">gal geot ga-ta-yo</div><div class="vi-pat p-fut">-(으)ㄹ 것 같다</div>
+    </div>
+  </div>
+  <p class="vocab-hint">共 30 個詞彙 · 藍=고싶다 橄欖=려고하다 琥珀=ㄹ거예요 紫=아야하다 · TOPIK 意願句型全覆蓋</p>
+
+  <div class="reading-box">
+    <div class="reading-header">
+      <span>閱讀練習 — 新年計畫日記</span>
+      <button class="speak-btn" onclick="speak('새해가 됐어요! 올해는 하고 싶은 것이 많아요. 먼저 한국어를 열심히 공부해서 TOPIK에 합격하려고 해요. 그래서 매일 한 시간 이상 공부해야 해요. 그리고 건강을 위해서 운동도 시작할 거예요. 주말마다 수영하러 가려고 해요. 또 새 친구들을 많이 사귀고 싶어요. 올해는 정말 열심히 할 거예요!')">播放全文</button>
+    </div>
+    <div class="reading-body">
+      <div class="reading-text" onclick="speak('새해가 됐어요! 올해는 하고 싶은 것이 많아요. 먼저 한국어를 열심히 공부해서 TOPIK에 합격하려고 해요. 그래서 매일 한 시간 이상 공부해야 해요. 그리고 건강을 위해서 운동도 시작할 거예요. 주말마다 수영하러 가려고 해요. 또 새 친구들을 많이 사귀고 싶어요. 올해는 정말 열심히 할 거예요!')">
+        새해가 됐어요! 올해는 하<span class="r-want">고 싶은</span> 것이 많아요.<br>
+        먼저 한국어를 열심히 공부해서 TOPIK에 합격하<span class="r-plan">려고 해요</span>.<br>
+        그래서 매일 한 시간 이상 공부<span class="r-must">해야 해요</span>.<br>
+        그리고 건강을 위해서 운동도 시작<span class="r-fut">할 거예요</span>.<br>
+        주말마다 수영하러 가<span class="r-plan">려고 해요</span>.<br>
+        또 새 친구들을 많이 사귀<span class="r-want">고 싶어요</span>.<br>
+        올해는 정말 열심히 <span class="r-fut">할 거예요</span>!
+      </div>
+      <div class="reading-rom">
+        sae-hae-ga dwaet-sseo-yo! ol-hae-neun ha-go si-peun geo-si ma-na-yo.<br>
+        meon-jeo han-gu-geo-reul yeol-sim-hi gong-bu-hae-seo TOPIK-e hap-gyeo-ka-ryeo-go hae-yo.<br>
+        geu-rae-seo mae-il han si-gan i-sang gong-bu-hae-ya hae-yo.<br>
+        geu-ri-go geon-gang-eul wi-hae-seo un-dong-do si-jak-al geo-ye-yo.<br>
+        ju-mal-ma-da su-yeong-ha-reo ga-ryeo-go hae-yo.<br>
+        tto sae chin-gu-deu-reul ma-ni sa-gwi-go si-peo-yo.<br>
+        ol-hae-neun jeong-mal yeol-sim-hi hal geo-ye-yo!
+      </div>
+      <div class="reading-zh">
+        新年到了！今年想做的事情很多。<br>
+        首先打算努力學韓語，通過 TOPIK 考試。<br>
+        所以必須每天學習一小時以上。<br>
+        而且為了健康，也將會開始運動。<br>
+        打算每個週末去游泳。<br>
+        還想交很多新朋友。<br>
+        今年一定會努力的！
+        <div style="margin-top:10px;font-size:12px;color:var(--red)">
+          ▸ <span style="color:#1a4a7a">藍-고 싶다</span>：想做（願望）｜<span style="color:#3a5a1a">橄欖-려고 하다</span>：打算做（意圖）<br>
+          ▸ <span style="color:#5a3a10">琥珀-(으)ㄹ 거예요</span>：會做（計畫）｜<span style="color:#3a1a5a">紫-아야/어야 하다</span>：必須做（義務）
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════
+     MODULE 4 · 寫
+════════════════════════════════ -->
+<section class="module">
+  <div class="module-head">
+    <span class="module-num">04</span>
+    <span class="module-title">寫 — 意願句型描摹練習</span>
+    <span class="module-sub">四大句型關鍵語尾字形練習</span>
+  </div>
+  <div class="writing-intro">
+    描摹時留意各句型的語尾形態：-고 싶어요（싶）、-려고 해요（려고）、-ㄹ 거예요（거예요）、-아야 해요（야 해요）。頂部色條提示句型類型，朗讀時感受四種語氣差異。
+  </div>
+
+  <div class="trace-grid">
+    <div class="trace-card">
+      <div class="trace-top" style="border-top:3px solid #1a4a7a">가고 싶어요<br><span style="font-size:10px;color:#1a4a7a">想去 (-고 싶다)</span></div>
+      <div class="trace-canvas-wrap"><div class="trace-guide"><span class="trace-guide-char" style="font-size:22px">싶어요</span></div><canvas class="trace-canvas" width="200" height="88"></canvas></div>
+      <div class="trace-actions"><button class="trace-btn" onclick="clearCanvas(this)">清除</button><button class="trace-btn" onclick="speak('가고 싶어요')">發音</button></div>
+    </div>
+    <div class="trace-card">
+      <div class="trace-top" style="border-top:3px solid #1a4a7a">먹고 싶지 않아요<br><span style="font-size:10px;color:#1a4a7a">不想吃（否定）</span></div>
+      <div class="trace-canvas-wrap"><div class="trace-guide"><span class="trace-guide-char" style="font-size:18px">싶지</span></div><canvas class="trace-canvas" width="200" height="88"></canvas></div>
+      <div class="trace-actions"><button class="trace-btn" onclick="clearCanvas(this)">清除</button><button class="trace-btn" onclick="speak('먹고 싶지 않아요')">發音</button></div>
+    </div>
+    <div class="trace-card">
+      <div class="trace-top" style="border-top:3px solid #3a5a1a">가려고 해요<br><span style="font-size:10px;color:#3a5a1a">打算去</span></div>
+      <div class="trace-canvas-wrap"><div class="trace-guide"><span class="trace-guide-char" style="font-size:22px">려고</span></div><canvas class="trace-canvas" width="200" height="88"></canvas></div>
+      <div class="trace-actions"><button class="trace-btn" onclick="clearCanvas(this)">清除</button><button class="trace-btn" onclick="speak('가려고 해요')">發音</button></div>
+    </div>
+    <div class="trace-card">
+      <div class="trace-top" style="border-top:3px solid #3a5a1a">먹으려고 해요<br><span style="font-size:10px;color:#3a5a1a">打算吃（子音語幹）</span></div>
+      <div class="trace-canvas-wrap"><div class="trace-guide"><span class="trace-guide-char" style="font-size:18px">으려고</span></div><canvas class="trace-canvas" width="200" height="88"></canvas></div>
+      <div class="trace-actions"><button class="trace-btn" onclick="clearCanvas(this)">清除</button><button class="trace-btn" onclick="speak('먹으려고 해요')">發音</button></div>
+    </div>
+    <div class="trace-card">
+      <div class="trace-top" style="border-top:3px solid #5a3a10">갈 거예요<br><span style="font-size:10px;color:#5a3a10">會去（母音語幹）</span></div>
+      <div class="trace-canvas-wrap"><div class="trace-guide"><span class="trace-guide-char" style="font-size:22px">갈 거</span></div><canvas class="trace-canvas" width="200" height="88"></canvas></div>
+      <div class="trace-actions"><button class="trace-btn" onclick="clearCanvas(this)">清除</button><button class="trace-btn" onclick="speak('갈 거예요')">發音</button></div>
+    </div>
+    <div class="trace-card">
+      <div class="trace-top" style="border-top:3px solid #5a3a10">먹을 거예요<br><span style="font-size:10px;color:#5a3a10">會吃（子音語幹）</span></div>
+      <div class="trace-canvas-wrap"><div class="trace-guide"><span class="trace-guide-char" style="font-size:18px">먹을 거</span></div><canvas class="trace-canvas" width="200" height="88"></canvas></div>
+      <div class="trace-actions"><button class="trace-btn" onclick="clearCanvas(this)">清除</button><button class="trace-btn" onclick="speak('먹을 거예요')">發音</button></div>
+    </div>
+    <div class="trace-card">
+      <div class="trace-top" style="border-top:3px solid #3a1a5a">가야 해요<br><span style="font-size:10px;color:#3a1a5a">必須去</span></div>
+      <div class="trace-canvas-wrap"><div class="trace-guide"><span class="trace-guide-char" style="font-size:22px">야 해요</span></div><canvas class="trace-canvas" width="200" height="88"></canvas></div>
+      <div class="trace-actions"><button class="trace-btn" onclick="clearCanvas(this)">清除</button><button class="trace-btn" onclick="speak('가야 해요')">發音</button></div>
+    </div>
+    <div class="trace-card">
+      <div class="trace-top" style="border-top:3px solid #3a1a5a">공부해야 해요<br><span style="font-size:10px;color:#3a1a5a">必須學習</span></div>
+      <div class="trace-canvas-wrap"><div class="trace-guide"><span class="trace-guide-char" style="font-size:16px">해야 해요</span></div><canvas class="trace-canvas" width="200" height="88"></canvas></div>
+      <div class="trace-actions"><button class="trace-btn" onclick="clearCanvas(this)">清除</button><button class="trace-btn" onclick="speak('공부해야 해요')">發音</button></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════
+     MODULE 5 · TOPIK 模擬
+════════════════════════════════ -->
+<section class="module">
+  <div class="module-head">
+    <span class="module-num">05</span>
+    <span class="module-title">TOPIK 模擬考題</span>
+    <span class="module-sub">5 題 · 句型選擇、-려고 活用、語意區別、閱讀</span>
+  </div>
+
+  <div class="quiz-intro">
+    意願句型是 TOPIK I 語法必考題型。解題策略：① 分辨「願望（싶다）」vs「計畫（려고 하다）」vs「推測（ㄹ 거예요）」的語意差別；② 注意 -려고 在子音語幹後加 -으；③ -(으)ㄹ 거예요 的母音/子音語幹活用規則。
+  </div>
+
+  <div class="quiz-item" id="q1">
+    <div class="quiz-q">
+      <div class="quiz-num">第 1 題 · 句型語意判斷</div>
+      <div class="quiz-question">「내일 친구를 만날 거예요.」這句話表達什麼意思？</div>
+      <div class="quiz-kr" onclick="speak('내일 친구를 만날 거예요.')">내일 친구를 만날 거예요.</div>
+    </div>
+    <div class="quiz-options">
+      <button class="quiz-opt" onclick="answer('q1',this,false,'만나고 싶어요是願望句型，表示「想見朋友」，不是「將會見」。')">
+        <span class="opt-letter">A</span>想和朋友見面（願望）
+      </button>
+      <button class="quiz-opt" onclick="answer('q1',this,false,'만나야 해요是義務句型，表示「必須見朋友」，不是這句的意思。')">
+        <span class="opt-letter">B</span>必須和朋友見面（義務）
+      </button>
+      <button class="quiz-opt" onclick="answer('q1',this,true,'正確！만날 거예요是-(으)ㄹ 거예요 句型，표示明天將會（計畫/預定）和朋友見面。만나다（母音語幹）→만날 거예요。')">
+        <span class="opt-letter">C</span>明天將會和朋友見面（計畫）
+      </button>
+      <button class="quiz-opt" onclick="answer('q1',this,false,'만나려고 해요是意圖句型，表示「打算見朋友」，略有不同語氣。')">
+        <span class="opt-letter">D</span>昨天見了朋友（過去）
+      </button>
+    </div>
+    <div class="quiz-feedback" id="q1-fb"></div>
+  </div>
+
+  <div class="quiz-item" id="q2">
+    <div class="quiz-q">
+      <div class="quiz-num">第 2 題 · -려고 活用（子音語幹）</div>
+      <div class="quiz-question">「책을 읽___ 도서관에 갔어요.（為了讀書，去了圖書館。）」空格應填？</div>
+    </div>
+    <div class="quiz-options">
+      <button class="quiz-opt" onclick="answer('q2',this,false,'읽려고는錯誤，읽다是子音結尾語幹，接-려고時需要插入으：읽+으려고=읽으려고。')">
+        <span class="opt-letter">A</span><span class="quiz-opt-kr">려고</span>（無媒介音）
+      </button>
+      <button class="quiz-opt" onclick="answer('q2',this,true,'正確！읽다語幹읽（子音ㄱ結尾），接-려고需加으：읽+으려고→읽으려고，再接도서관에 갔어요，構成目的用法。')">
+        <span class="opt-letter">B</span><span class="quiz-opt-kr">으려고</span>（加媒介音으）
+      </button>
+      <button class="quiz-opt" onclick="answer('q2',this,false,'고 싶어서는願望+因果，語義是「因為想讀書」，語氣和目的表達不同。')">
+        <span class="opt-letter">C</span><span class="quiz-opt-kr">고 싶어서</span>
+      </button>
+      <button class="quiz-opt" onclick="answer('q2',this,false,'아야 해서不是標準形式，-아야 하다不直接和-서搭配。')">
+        <span class="opt-letter">D</span><span class="quiz-opt-kr">아야 해서</span>
+      </button>
+    </div>
+    <div class="quiz-feedback" id="q2-fb"></div>
+  </div>
+
+  <div class="quiz-item" id="q3">
+    <div class="quiz-q">
+      <div class="quiz-num">第 3 題 · -아야/어야 하다 活用</div>
+      <div class="quiz-question">「내일 일찍 일어나___ 해요.（明天必須早起。）」空格？</div>
+    </div>
+    <div class="quiz-options">
+      <button class="quiz-opt" onclick="answer('q3',this,false,'일어나고 싶어서는願望+原因，不是義務表達。')">
+        <span class="opt-letter">A</span><span class="quiz-opt-kr">고 싶어서</span>
+      </button>
+      <button class="quiz-opt" onclick="answer('q3',this,false,'으려고는目的語尾，일어나으려고不自然（母音語幹後不加으）。')">
+        <span class="opt-letter">B</span><span class="quiz-opt-kr">으려고</span>
+      </button>
+      <button class="quiz-opt" onclick="answer('q3',this,false,'ㄹ 거예서不是標準語法形式，-ㄹ 거예요不接-서。')">
+        <span class="opt-letter">C</span><span class="quiz-opt-kr">ㄹ 거예서</span>
+      </button>
+      <button class="quiz-opt" onclick="answer('q3',this,true,'正確！일어나다語幹일어나（陽性母音ㅏ結尾），接-아야하다：일어나+아야→일어나야，일어나야 해요 = 必須起床。')">
+        <span class="opt-letter">D</span><span class="quiz-opt-kr">야</span>（-아야縮合）
+      </button>
+    </div>
+    <div class="quiz-feedback" id="q3-fb"></div>
+  </div>
+
+  <div class="quiz-item" id="q4">
+    <div class="quiz-q">
+      <div class="quiz-num">第 4 題 · 語意區別</div>
+      <div class="quiz-question">「한국에 가고 싶어요」vs「한국에 가려고 해요」，哪個表示「更積極、更具體的計畫」？</div>
+    </div>
+    <div class="quiz-options">
+      <button class="quiz-opt" onclick="answer('q4',this,false,'가고 싶어요(-고 싶다)表達的是內心願望，側重「想要」的感情，是較主觀的表達，不一定有具體計畫。')">
+        <span class="opt-letter">A</span><span class="quiz-opt-kr">가고 싶어요</span>（願望）
+      </button>
+      <button class="quiz-opt" onclick="answer('q4',this,true,'正確！가려고 해요(-려고 하다)表示已在計畫中、準備行動的意圖，比-고 싶다更積極具體，有「打算/正在準備」的語感，表示已接近行動階段。')">
+        <span class="opt-letter">B</span><span class="quiz-opt-kr">가려고 해요</span>（意圖）
+      </button>
+      <button class="quiz-opt" onclick="answer('q4',this,false,'두 표현은 비슷하지만 방향이 다릅니다，不是意思相同。')">
+        <span class="opt-letter">C</span>兩者意思完全相同
+      </button>
+      <button class="quiz-opt" onclick="answer('q4',this,false,'가고 싶어요不是義務表達（義務是 가야 해요），是願望表達。')">
+        <span class="opt-letter">D</span><span class="quiz-opt-kr">가고 싶어요</span>表示義務
+      </button>
+    </div>
+    <div class="quiz-feedback" id="q4-fb"></div>
+  </div>
+
+  <div class="quiz-item" id="q5">
+    <div class="quiz-q">
+      <div class="quiz-num">第 5 題 · 閱讀理解</div>
+      <div class="quiz-question">閱讀短文，判斷這個人「必須做什麼」？</div>
+      <div class="quiz-kr" onclick="speak('다음 달에 TOPIK 시험이 있어요. 그래서 매일 공부해야 해요. 단어도 외워야 하고 듣기 연습도 해야 해요.')">다음 달에 TOPIK 시험이 있어요.<br>그래서 매일 공부해야 해요.<br>단어도 외워야 하고 듣기 연습도 해야 해요.</div>
+    </div>
+    <div class="quiz-options">
+      <button class="quiz-opt" onclick="answer('q5',this,false,'TOPIK는 다음 달에 있으니까，短文說下個月有考試，不是這個月。')">
+        <span class="opt-letter">A</span>這個月參加 TOPIK 考試
+      </button>
+      <button class="quiz-opt" onclick="answer('q5',this,false,'여행하고 싶은 것은 언급되지 않았습니다，短文沒有提到旅行計畫。')">
+        <span class="opt-letter">B</span>打算去韓國旅行
+      </button>
+      <button class="quiz-opt" onclick="answer('q5',this,true,'正確！短文用了三個-아야/어야 하다：공부해야 해요（必須學習）、외워야 하고（必須背單字）、해야 해요（必須做聽力練習）。這三件事都是「必須做的事」。')">
+        <span class="opt-letter">C</span>必須每天學習、背單字、練習聽力
+      </button>
+      <button class="quiz-opt" onclick="answer('q5',this,false,'강사에게 연락하는 것은 短文에서 언급되지 않았습니다。')">
+        <span class="opt-letter">D</span>必須聯絡韓語老師
+      </button>
+    </div>
+    <div class="quiz-feedback" id="q5-fb"></div>
+  </div>
+
+  <div class="score-display" id="scoreDisplay">
+    <div class="score-num" id="scoreNum">0/5</div>
+    <div class="score-label">
+      <strong id="scoreMsg">測驗完成</strong>
+      <span id="scoreDetail">Day 14 將學習場所與位置表達，TOPIK 閱讀地圖題必備！</span>
+    </div>
+    <button class="retry-btn" onclick="retryQuiz()">重新作答</button>
+  </div>
+</section>
+
+</main>
+
+<nav class="bottom-nav">
+  <a class="bnav-back" href="day12.html">Day 12 — 連接語尾</a>
+  <span class="bnav-center">Day 13 / 20</span>
+  <a class="bnav-next" href="day14.html">Day 14 — 場所與位置</a>
+</nav>
+
+<script>
+/* ══ VOICE ══ */
+let allVoices=[],femaleVoices=[],maleVoices=[],currentGender='female';
+const FKW=['female','woman','girl','heami','yuna','ji-ho','joowon','sun hi','google 한국의 여성','seoyeon','yu-ri','nari'];
+const MKW=['male','man','boy','daniel','hyun','junho','google 한국의 남성','in-jun','ji-hun'];
+function cv(v){const n=v.name.toLowerCase();if(MKW.some(k=>n.includes(k)))return'male';if(FKW.some(k=>n.includes(k)))return'female';return null;}
+function loadVoices(){
+  allVoices=window.speechSynthesis.getVoices().filter(v=>v.lang.startsWith('ko'));
+  femaleVoices=[];maleVoices=[];
+  allVoices.forEach(v=>{const g=cv(v);if(g==='female')femaleVoices.push(v);else if(g==='male')maleVoices.push(v);});
+  if(!femaleVoices.length&&allVoices.length)femaleVoices.push(allVoices[0]);
+  if(!maleVoices.length&&allVoices.length>1)maleVoices.push(allVoices[1]);
+  if(!maleVoices.length&&allVoices.length)maleVoices.push(allVoices[0]);
+  updateVoiceStatus();
+}
+function updateVoiceStatus(){
+  const el=document.getElementById('voiceStatus');if(!el)return;
+  if(!allVoices.length){el.textContent='無韓語語音';el.style.color='#c0392b';return;}
+  const pool=currentGender==='female'?femaleVoices:maleVoices;
+  el.textContent=pool[0]?pool[0].name.substring(0,18):'預設';
+  document.getElementById('btnFemale').textContent=`女聲 (${femaleVoices.length})`;
+  document.getElementById('btnMale').textContent=`男聲 (${maleVoices.length})`;
+}
+function setGender(g){
+  currentGender=g;
+  document.getElementById('btnFemale').classList.toggle('active',g==='female');
+  document.getElementById('btnMale').classList.toggle('active',g==='male');
+  updateVoiceStatus();speak('안녕하세요');
+}
+if('speechSynthesis'in window){
+  window.speechSynthesis.getVoices().length?loadVoices():window.speechSynthesis.addEventListener('voiceschanged',loadVoices);
+  setTimeout(loadVoices,800);
+}
+function speak(text,rate){
+  if(!('speechSynthesis'in window))return;
+  window.speechSynthesis.cancel();
+  const u=new SpeechSynthesisUtterance(text);
+  u.lang='ko-KR';u.rate=rate||0.82;
+  const pool=currentGender==='male'?maleVoices:femaleVoices;
+  if(pool.length)u.voice=pool[0];
+  u.pitch=currentGender==='male'?0.85:1.1;
+  window.speechSynthesis.speak(u);
+}
+
+/* ══ ACCORDION ══ */
+function togglePDD(id){
+  const body=document.getElementById('pdd-body-'+id);
+  const head=body.previousElementSibling;
+  const isOpen=body.classList.contains('open');
+  body.classList.toggle('open',!isOpen);
+  head.classList.toggle('open',!isOpen);
+}
+togglePDD('want'); // open by default
+
+/* ══ INTENTION BUILDER ══ */
+const ibData=[
+  {cue:'想去首爾',stem:'서울에 가다',zh:'去首爾',
+   want:{text:'서울에 가고 싶어요.',rom:'seo-u-re ga-go si-peo-yo.',zh:'想去首爾。'},
+   plan:{text:'서울에 가려고 해요.',rom:'seo-u-re ga-ryeo-go hae-yo.',zh:'打算去首爾。'},
+   fut: {text:'서울에 갈 거예요.',rom:'seo-u-re gal geo-ye-yo.',zh:'將會去首爾。'},
+   must:{text:'서울에 가야 해요.',rom:'seo-u-re ga-ya hae-yo.',zh:'必須去首爾。'}},
+  {cue:'想吃韓國料理',stem:'한국 음식을 먹다',zh:'吃韓國料理',
+   want:{text:'한국 음식을 먹고 싶어요.',rom:'han-guk eum-si-geul meok-go si-peo-yo.',zh:'想吃韓國料理。'},
+   plan:{text:'한국 음식을 먹으려고 해요.',rom:'han-guk eum-si-geul meo-geu-ryeo-go hae-yo.',zh:'打算吃韓國料理。'},
+   fut: {text:'한국 음식을 먹을 거예요.',rom:'han-guk eum-si-geul meo-geul geo-ye-yo.',zh:'會吃韓國料理。'},
+   must:{text:'한국 음식을 먹어야 해요.',rom:'han-guk eum-si-geul meo-geo-ya hae-yo.',zh:'必須吃韓國料理。'}},
+  {cue:'打算學韓語',stem:'한국어를 배우다',zh:'學韓語',
+   want:{text:'한국어를 배우고 싶어요.',rom:'han-gu-geo-reul bae-u-go si-peo-yo.',zh:'想學韓語。'},
+   plan:{text:'한국어를 배우려고 해요.',rom:'han-gu-geo-reul bae-u-ryeo-go hae-yo.',zh:'打算學韓語。'},
+   fut: {text:'한국어를 배울 거예요.',rom:'han-gu-geo-reul bae-ul geo-ye-yo.',zh:'將會學韓語。'},
+   must:{text:'한국어를 배워야 해요.',rom:'han-gu-geo-reul bae-wo-ya hae-yo.',zh:'必須學韓語。'}},
+  {cue:'必須做作業',stem:'숙제를 하다',zh:'做作業',
+   want:{text:'숙제를 하고 싶어요.',rom:'suk-je-reul ha-go si-peo-yo.',zh:'想做作業（不情願）。'},
+   plan:{text:'숙제를 하려고 해요.',rom:'suk-je-reul ha-ryeo-go hae-yo.',zh:'打算做作業。'},
+   fut: {text:'숙제를 할 거예요.',rom:'suk-je-reul hal geo-ye-yo.',zh:'將會做作業。'},
+   must:{text:'숙제를 해야 해요.',rom:'suk-je-reul hae-ya hae-yo.',zh:'必須做作業。'}},
+  {cue:'打算運動',stem:'운동하다',zh:'運動',
+   want:{text:'운동하고 싶어요.',rom:'un-dong-ha-go si-peo-yo.',zh:'想運動。'},
+   plan:{text:'운동하려고 해요.',rom:'un-dong-ha-ryeo-go hae-yo.',zh:'打算運動。'},
+   fut: {text:'운동할 거예요.',rom:'un-dong-hal geo-ye-yo.',zh:'將會運動。'},
+   must:{text:'운동해야 해요.',rom:'un-dong-hae-ya hae-yo.',zh:'必須運動。'}},
+  {cue:'想睡覺',stem:'자다',zh:'睡覺',
+   want:{text:'자고 싶어요.',rom:'ja-go si-peo-yo.',zh:'想睡覺。'},
+   plan:{text:'자려고 해요.',rom:'ja-ryeo-go hae-yo.',zh:'打算睡覺。'},
+   fut: {text:'잘 거예요.',rom:'jal geo-ye-yo.',zh:'將會睡覺。'},
+   must:{text:'자야 해요.',rom:'ja-ya hae-yo.',zh:'必須睡覺。'}},
+  {cue:'必須早點回家',stem:'집에 가다',zh:'回家',
+   want:{text:'집에 가고 싶어요.',rom:'ji-be ga-go si-peo-yo.',zh:'想回家。'},
+   plan:{text:'집에 가려고 해요.',rom:'ji-be ga-ryeo-go hae-yo.',zh:'打算回家。'},
+   fut: {text:'집에 갈 거예요.',rom:'ji-be gal geo-ye-yo.',zh:'將會回家。'},
+   must:{text:'집에 가야 해요.',rom:'ji-be ga-ya hae-yo.',zh:'必須回家。'}},
+  {cue:'打算買新鞋',stem:'새 신발을 사다',zh:'買新鞋',
+   want:{text:'새 신발을 사고 싶어요.',rom:'sae sin-ba-reul sa-go si-peo-yo.',zh:'想買新鞋。'},
+   plan:{text:'새 신발을 사려고 해요.',rom:'sae sin-ba-reul sa-ryeo-go hae-yo.',zh:'打算買新鞋。'},
+   fut: {text:'새 신발을 살 거예요.',rom:'sae sin-ba-reul sal geo-ye-yo.',zh:'將會買新鞋。'},
+   must:{text:'새 신발을 사야 해요.',rom:'sae sin-ba-reul sa-ya hae-yo.',zh:'必須買新鞋。'}},
+  {cue:'想見朋友',stem:'친구를 만나다',zh:'見朋友',
+   want:{text:'친구를 만나고 싶어요.',rom:'chin-gu-reul man-na-go si-peo-yo.',zh:'想見朋友。'},
+   plan:{text:'친구를 만나려고 해요.',rom:'chin-gu-reul man-na-ryeo-go hae-yo.',zh:'打算見朋友。'},
+   fut: {text:'친구를 만날 거예요.',rom:'chin-gu-reul man-nal geo-ye-yo.',zh:'將會見朋友。'},
+   must:{text:'친구를 만나야 해요.',rom:'chin-gu-reul man-na-ya hae-yo.',zh:'必須見朋友。'}},
+  {cue:'打算讀書',stem:'책을 읽다',zh:'讀書',
+   want:{text:'책을 읽고 싶어요.',rom:'chae-geul ik-go si-peo-yo.',zh:'想讀書。'},
+   plan:{text:'책을 읽으려고 해요.',rom:'chae-geul il-geu-ryeo-go hae-yo.',zh:'打算讀書。'},
+   fut: {text:'책을 읽을 거예요.',rom:'chae-geul il-geul geo-ye-yo.',zh:'將會讀書。'},
+   must:{text:'책을 읽어야 해요.',rom:'chae-geul il-geo-ya hae-yo.',zh:'必須讀書。'}},
+  {cue:'想喝咖啡',stem:'커피를 마시다',zh:'喝咖啡',
+   want:{text:'커피를 마시고 싶어요.',rom:'keo-pi-reul ma-si-go si-peo-yo.',zh:'想喝咖啡。'},
+   plan:{text:'커피를 마시려고 해요.',rom:'keo-pi-reul ma-si-ryeo-go hae-yo.',zh:'打算喝咖啡。'},
+   fut: {text:'커피를 마실 거예요.',rom:'keo-pi-reul ma-sil geo-ye-yo.',zh:'將會喝咖啡。'},
+   must:{text:'커피를 마셔야 해요.',rom:'keo-pi-reul ma-syeo-ya hae-yo.',zh:'必須喝咖啡（不得不）。'}},
+  {cue:'必須早起',stem:'일찍 일어나다',zh:'早起',
+   want:{text:'일찍 일어나고 싶어요.',rom:'il-jjik i-reo-na-go si-peo-yo.',zh:'想早起。'},
+   plan:{text:'일찍 일어나려고 해요.',rom:'il-jjik i-reo-na-ryeo-go hae-yo.',zh:'打算早起。'},
+   fut: {text:'일찍 일어날 거예요.',rom:'il-jjik i-reo-nal geo-ye-yo.',zh:'將會早起。'},
+   must:{text:'일찍 일어나야 해요.',rom:'il-jjik i-reo-na-ya hae-yo.',zh:'必須早起。'}},
+];
+let ibIdx=0,ibSelPat=null;
+function renderIb(){
+  const d=ibData[ibIdx];
+  document.getElementById('ib-cue').textContent='中文提示：'+d.cue;
+  document.getElementById('ib-stem').textContent=d.stem;
+  document.getElementById('ib-stem-sub').textContent='動詞原形（點擊朗讀）';
+  document.getElementById('ib-result').classList.remove('shown');
+  document.getElementById('ib-result-sub').classList.remove('shown');
+  document.getElementById('ib-result-zh').classList.remove('shown');
+  document.getElementById('ib-count').textContent=`${ibIdx+1} / ${ibData.length}`;
+  ibSelPat=null;
+  ['want','plan','fut','must'].forEach(k=>{
+    document.getElementById('ib-btn-'+k).className='ib-pat-btn';
+  });
+}
+function selectPat(pat){
+  ibSelPat=pat;
+  ['want','plan','fut','must'].forEach(k=>{
+    document.getElementById('ib-btn-'+k).className='ib-pat-btn';
+  });
+  document.getElementById('ib-btn-'+pat).classList.add('sel-'+pat);
+}
+function showIbResult(){
+  if(!ibSelPat){alert('請先選擇句型！');return;}
+  const d=ibData[ibIdx][ibSelPat];
+  document.getElementById('ib-result').textContent=d.text;
+  document.getElementById('ib-result').classList.add('shown');
+  document.getElementById('ib-result-sub').textContent=d.rom;
+  document.getElementById('ib-result-sub').classList.add('shown');
+  document.getElementById('ib-result-zh').textContent=d.zh;
+  document.getElementById('ib-result-zh').classList.add('shown');
+  speak(d.text);
+}
+function nextIb(){ibIdx=(ibIdx+1)%ibData.length;renderIb();}
+function speakIbStem(){speak(ibData[ibIdx].stem);}
+function speakIbResult(){
+  const el=document.getElementById('ib-result');
+  if(el.classList.contains('shown'))speak(el.textContent);
+}
+renderIb();
+
+/* ══ CANVAS ══ */
+let isDrawing=false,lastX=0,lastY=0;
+function initCanvas(canvas){
+  const ctx=canvas.getContext('2d');
+  ctx.strokeStyle='#1a1a1a';ctx.lineWidth=3;ctx.lineCap='round';ctx.lineJoin='round';
+  const gp=e=>{const r=canvas.getBoundingClientRect(),sx=canvas.width/r.width,sy=canvas.height/r.height;return e.touches?[(e.touches[0].clientX-r.left)*sx,(e.touches[0].clientY-r.top)*sy]:[(e.clientX-r.left)*sx,(e.clientY-r.top)*sy];};
+  const draw=e=>{if(!isDrawing)return;const[x,y]=gp(e);ctx.beginPath();ctx.moveTo(lastX,lastY);ctx.lineTo(x,y);ctx.stroke();[lastX,lastY]=[x,y];};
+  canvas.addEventListener('mousedown',e=>{isDrawing=true;[lastX,lastY]=gp(e);});
+  canvas.addEventListener('mousemove',draw);
+  canvas.addEventListener('mouseup',()=>isDrawing=false);
+  canvas.addEventListener('mouseleave',()=>isDrawing=false);
+  canvas.addEventListener('touchstart',e=>{e.preventDefault();isDrawing=true;[lastX,lastY]=gp(e);},{passive:false});
+  canvas.addEventListener('touchmove',e=>{e.preventDefault();draw(e);},{passive:false});
+  canvas.addEventListener('touchend',()=>isDrawing=false);
+}
+function clearCanvas(btn){const c=btn.closest('.trace-card').querySelector('canvas');c.getContext('2d').clearRect(0,0,c.width,c.height);}
+document.querySelectorAll('.trace-canvas').forEach(initCanvas);
+
+/* ══ QUIZ ══ */
+let answers={};
+const totalQ=5;
+function answer(qId,btn,isCorrect,explanation){
+  const item=document.getElementById(qId);
+  if(item.classList.contains('correct')||item.classList.contains('wrong'))return;
+  item.querySelectorAll('.quiz-opt').forEach(o=>o.disabled=true);
+  if(isCorrect){item.classList.add('correct');btn.classList.add('selected-correct');answers[qId]=true;}
+  else{item.classList.add('wrong');btn.classList.add('selected-wrong');answers[qId]=false;
+    item.querySelectorAll('.quiz-opt').forEach(o=>{if(o.getAttribute('onclick')?.includes('true'))o.classList.add('reveal-correct');});}
+  document.getElementById(qId+'-fb').textContent=explanation;
+  document.getElementById('progressFill').style.width=(65+Object.keys(answers).length/totalQ*35)+'%';
+  if(Object.keys(answers).length===totalQ)showScore();
+}
+function showScore(){
+  const c=Object.values(answers).filter(Boolean).length;
+  document.getElementById('scoreDisplay').classList.add('show');
+  document.getElementById('scoreNum').textContent=c+'/'+totalQ;
+  const m=[
+    ['需要加強','建議重新複習四大意願句型的語義差別，特別是-려고的子音語幹加으的規則。'],
+    ['需要加強','-(으)ㄹ 거예요的活用（母音/子音語幹）和-아야 하다的縮合形需要多練習。'],
+    ['有所進步','不錯！-고 싶다（願望）和-려고 하다（意圖）的語氣差別再加強。'],
+    ['掌握基礎','很好！四大意願句型基本掌握，繼續往場所與位置前進！'],
+    ['表現良好','棒！意願與計畫句型幾乎完全掌握，TOPIK語法題有把握！'],
+    ['滿分！完美','完美！四大意願句型全面掌握，活用規則也沒問題，TOPIK必拿分！']
+  ];
+  document.getElementById('scoreMsg').textContent=m[c][0];
+  document.getElementById('scoreDetail').textContent=m[c][1];
+}
+function retryQuiz(){
+  answers={};
+  document.getElementById('progressFill').style.width='65%';
+  document.getElementById('scoreDisplay').classList.remove('show');
+  document.querySelectorAll('.quiz-item').forEach(item=>{
+    item.classList.remove('correct','wrong');
+    item.querySelectorAll('.quiz-opt').forEach(o=>{o.disabled=false;o.classList.remove('selected-correct','selected-wrong','reveal-correct');});
+    const fb=document.getElementById(item.id+'-fb');if(fb)fb.textContent='';
+  });
+}
+
+/* ══ RECORDER ══ */
+let mediaRecorder=null,audioChunks=[],audioBlob=null;
+async function toggleRecord(){
+  const btn=document.getElementById('recBtn'),st=document.getElementById('recStatus');
+  if(mediaRecorder?.state==='recording'){mediaRecorder.stop();btn.textContent='開始錄音';btn.classList.remove('recording');st.textContent='錄音完成，可播放對比';return;}
+  try{
+    const stream=await navigator.mediaDevices.getUserMedia({audio:true});
+    audioChunks=[];
+    mediaRecorder=new MediaRecorder(stream);
+    mediaRecorder.ondataavailable=e=>audioChunks.push(e.data);
+    mediaRecorder.onstop=()=>{audioBlob=new Blob(audioChunks,{type:'audio/webm'});document.getElementById('playRecBtn').disabled=false;stream.getTracks().forEach(t=>t.stop());};
+    mediaRecorder.start();btn.textContent='停止錄音';btn.classList.add('recording');st.textContent='錄音中...';
+  }catch(e){st.textContent='無法存取麥克風，請確認瀏覽器權限。';}
+}
+function playRecording(){if(audioBlob)new Audio(URL.createObjectURL(audioBlob)).play();}
+</script>
+</body>
+</html>
